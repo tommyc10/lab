@@ -1,0 +1,86 @@
+/* Hold to confirm. The fill is a solid copy of the button, clipped away from the right;
+ * holding reveals it over 2s (linear, like a timer), letting go snaps it back in 200ms. */
+
+.mn-hold {
+  position: relative;
+  flex: none;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--orange) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--orange) 45%, transparent);
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 500;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  overflow: hidden;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.mn-hold:active {
+  transform: scale(0.97);
+}
+
+.mn-hold:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.mn-hold-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mn-hold-fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: var(--hold-fg);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 200ms var(--ease-out);
+}
+
+.mn-hold[data-holding] .mn-hold-fill {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 2s linear;
+}
+
+.mn-hold[data-done] {
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 40%, transparent);
+  color: var(--green);
+}
+
+/* Done: the full fill stays where the hold left it and fades away, showing the green beneath. */
+.mn-hold[data-done] .mn-hold-fill {
+  clip-path: inset(0 0 0 0);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.mn-hold-label svg {
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-hold-label svg {
+    @starting-style {
+      transform: none;
+    }
+  }
+}

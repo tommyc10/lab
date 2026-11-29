@@ -1,0 +1,106 @@
+/* The directives behind the stream: one row each, with a thin bar on a shared scale. */
+
+.al-directives ul {
+  margin: 0 -10px;
+  padding: 0;
+  list-style: none;
+}
+
+.al-directives li {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 9px;
+}
+
+.al-directives li + li {
+  margin-top: 1px;
+}
+
+.al-directives li[data-selected] {
+  background: var(--l4);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.al-directive {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 4px 10px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 13px;
+  text-align: left;
+}
+
+.al-directive:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.al-directive .mn-dot {
+  width: 6px;
+  height: 6px;
+  box-shadow: none;
+}
+
+.al-directive .mn-dot[data-status='inactive'] {
+  box-shadow: inset 0 0 0 1.5px var(--fg-3);
+}
+
+.al-directive-name {
+  font-weight: 500;
+  color: var(--row-name);
+}
+
+.al-directive-count {
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--fg-3);
+}
+
+.al-directive-count b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+/* The bar sits under the name, in the name's column, so every bar starts at the same edge. */
+.al-directive-bar {
+  grid-column: 2 / -1;
+  display: flex;
+  gap: 2px;
+  height: 4px;
+}
+
+.al-directive-bar span {
+  min-width: 2px;
+  border-radius: 4px;
+  background: var(--al-hidden);
+}
+
+/* Petitioned: nothing is hidden yet, so the bar is an outline. */
+.al-directives li[data-status='petitioned'] .al-directive-bar span {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--al-folded);
+}
+
+.al-directives li[data-status='petitioned'] .al-directive-bar span[data-hailed] {
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.al-directives .mn-icon-btn {
+  flex: none;
+  margin-right: 6px;
+  color: var(--fg-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .al-directives li:hover:not([data-selected]) {
+    background: var(--l3);
+  }
+}

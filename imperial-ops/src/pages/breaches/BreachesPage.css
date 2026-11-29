@@ -1,0 +1,273 @@
+/* The breaches page: the pane, the bar, and the breach's heading. Each component's own
+ * styles sit beside it.
+ *
+ * The page lays itself out from its own width, not the window's, because the sidebar and
+ * list beside it can be tucked away: `breach` is a container, and the pieces ask it how
+ * wide it is (@container breach …). */
+
+.ic {
+  --mn-list-w: 380px;
+  /* A breach that was stopped on the way: the dim ink the other pages use for "hidden". */
+  --ic-stopped: #646464;
+}
+
+:root[data-mn-theme='light'] .ic {
+  --ic-stopped: #949494;
+}
+
+/* With nothing picked, the Halloween graveyard sits behind the pane. */
+.ic-detail {
+  isolation: isolate;
+}
+
+.ic-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  container: breach / inline-size;
+}
+
+/* The bar that stays at the top: the pane toggles, and which breach this is. */
+.ic-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  /* The same centred column as the page below it. */
+  padding: 0 max(40px, calc((100% - 1240px) / 2 + 40px));
+  background: var(--l2);
+}
+
+.ic-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--l3);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
+.ic-badge[data-tone='through'] {
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+}
+
+.ic-badge[data-tone='wait'] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 40%, transparent);
+  color: var(--amber);
+}
+
+.ic-badge[data-tone='bad'] {
+  background: var(--red-wash);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 35%, transparent);
+  color: var(--red);
+}
+
+/* Nothing picked: the pane says how to find one, and nothing else. */
+.ic-blank {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18vh 40px 96px;
+}
+
+.ic-blank h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.ic-blank p {
+  max-width: 62ch;
+  margin: 0;
+  line-height: 1.6;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+
+.ic-blank-keys {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px !important;
+  font-size: 12px;
+  color: var(--fg-3) !important;
+}
+
+.ic-blank-keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ic-page {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 40px 96px;
+}
+
+.ic-head h2 {
+  max-width: 22em;
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.ic-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 1.5em; /* a line of text tall, even while it holds only grey bars */
+  font-size: 13px;
+  color: var(--fg-2);
+}
+
+.ic-meta svg {
+  color: var(--fg-3);
+}
+
+.ic-sep {
+  width: 1px;
+  height: 12px;
+  margin: 0 6px;
+  background: var(--line-2);
+}
+
+/* The verdict: the whole journey in one sentence, set large enough to be the first thing read. */
+.ic-verdict {
+  max-width: 38em;
+  margin: 20px 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+  color: var(--fg-2);
+}
+
+.ic-verdict[data-tone='through'] {
+  color: var(--fg);
+}
+
+.ic-verdict[data-tone='bad'] {
+  color: var(--red);
+}
+
+/* ---------- while the journey is on its way ----------
+ * Shapes (mn-skel, styles/ui.css) where the words will land, each cut to the size of what
+ * replaces it, so nothing jumps when the journey arrives. The journey's and the sections'
+ * shapes live beside them (JourneySkeleton in Journey.css, StagesSkeleton in Stages.css). */
+
+/* A word-sized shape inside a line of text: it sits in the text's own line box, so the line
+   keeps its real height. */
+.ic-skel-text {
+  display: inline-block;
+  height: 0.72em;
+  vertical-align: middle;
+}
+
+.ic-shape-title {
+  width: min(520px, 70%);
+  height: 24px;
+  margin: 5px 0 13px; /* the height of a one-line title */
+}
+
+.ic-shape-meta {
+  width: min(320px, 60%);
+  height: 10px;
+}
+
+/* The verdict, at its 17px type's 1.62 line height: one line on a wide pane, two on a narrow
+ * one, as most verdicts take (measured over every mock breach). */
+.ic-shape-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.ic-shape-lines .mn-skel {
+  height: 12px;
+  margin: calc((1.62em - 12px) / 2) 0;
+}
+
+.ic-shape-lines .ic-shape-more {
+  display: none;
+}
+
+@container breach (max-width: 760px) {
+  .ic-shape-lines .ic-shape-more {
+    display: block;
+  }
+}
+
+/* The ending's badge, before it's known: its height, an average ending's width. */
+.ic-badge-shape {
+  width: 78px;
+  height: 22px;
+}
+
+/* Arriving after a pointer pick: the verdict and the sections rise in as the journey plays.
+ * Only what replaces the waiting state animates; the heading was there all along. */
+.ic-page[data-arrive] .ic-verdict:not([data-waiting]),
+.ic-page[data-arrive] .ic-stages {
+  animation: ic-rise 220ms var(--ease-out) both;
+}
+
+.ic-page[data-arrive] .ic-stages {
+  animation-delay: 80ms;
+}
+
+@keyframes ic-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-page[data-arrive] .ic-verdict:not([data-waiting]),
+  .ic-page[data-arrive] .ic-stages {
+    animation-name: ic-fade;
+  }
+}
+
+@keyframes ic-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+
+@container breach (max-width: 760px) {
+  .ic-top {
+    padding: 0 24px;
+  }
+  .ic-page {
+    gap: 28px;
+    padding: 6px 24px 80px;
+  }
+  .ic-head h2 {
+    font-size: 20px;
+  }
+  .ic-verdict {
+    font-size: 17px;
+  }
+}

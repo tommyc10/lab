@@ -1,0 +1,588 @@
+/* Small building blocks shared across the page: text helpers, keys, status dots,
+ * buttons, search boxes, tabs, links and empty states. */
+
+.mn-mono {
+  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.mn-subtle {
+  color: var(--fg-3);
+}
+
+.mn-bad {
+  color: var(--red);
+}
+
+.mn-truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mn kbd,
+.mn-palette kbd,
+.mn-tour kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
+.mn-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.mn-dot[data-status='active'] {
+  background: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 14%, transparent);
+}
+
+.mn-dot[data-status='petitioned'] {
+  background: var(--amber);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 14%, transparent);
+}
+
+.mn-dot[data-status='inactive'] {
+  box-shadow: inset 0 0 0 1.5px var(--fg-3);
+}
+
+/* Not a directive yet: a hollow amber ring, which fills in when it is petitioned. */
+.mn-dot[data-status='suggested'] {
+  box-shadow: inset 0 0 0 1.5px var(--amber);
+}
+
+/* A directive waiting for its window: a hollow green ring, which fills in when the window starts. */
+.mn-dot[data-status='scheduled'] {
+  box-shadow: inset 0 0 0 1.5px var(--green);
+}
+
+/* ---------- search box ---------- */
+
+.mn-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 8px 0 11px;
+  border-radius: 9px;
+  background: var(--l3);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--fg-3);
+  transition: box-shadow 150ms ease;
+}
+
+.mn-search:focus-within {
+  box-shadow:
+    inset 0 0 0 1px var(--line-3),
+    0 0 0 3px var(--focus-glow);
+}
+
+.mn-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font-size: 13px;
+}
+
+.mn-search input::placeholder {
+  color: var(--fg-3);
+}
+
+:root[data-mn-theme='light'] .mn-search {
+  background: var(--chip);
+}
+
+/* ---------- tabs ---------- */
+
+.mn-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.mn-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--fg-3);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.mn-tab span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.mn-tab[data-active] {
+  background: var(--l4);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--fg);
+}
+
+.mn-tab[data-active] span {
+  color: var(--fg-2);
+}
+
+.mn-tab[data-bad] span {
+  color: var(--red);
+}
+
+:root[data-mn-theme='light'] .mn-tab[data-active] {
+  background: var(--chip);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--shadow-chip);
+}
+
+/* ---------- icon button ---------- */
+
+.mn-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--fg-2);
+  transition:
+    background-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.mn-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.mn-icon-btn[data-popup-open] {
+  background: var(--l4);
+  color: var(--fg);
+}
+
+.mn-icon-btn[aria-pressed='false'] {
+  color: var(--fg-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mn-tab:hover:not([data-active]) {
+    color: var(--fg-2);
+  }
+  .mn-icon-btn:hover {
+    background: var(--l3);
+  }
+}
+
+/* The sidebar and list toggles, at the start of the detail pane's header row. */
+.mn-pane-toggles {
+  display: flex;
+  gap: 2px;
+  margin: -2px 2px -2px -6px;
+  padding-right: 8px;
+  border-right: 1px solid var(--line);
+}
+
+/* ---------- buttons ---------- */
+
+.mn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--l4);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.mn-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.mn-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Primary is white-on-black: the one high-contrast element on screen. */
+.mn-btn[data-variant='primary'] {
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+}
+
+.mn-btn[data-variant='primary'] kbd {
+  background: var(--primary-kbd);
+  box-shadow: inset 0 0 0 1px var(--primary-kbd-line);
+  color: var(--primary-kbd-fg);
+}
+
+.mn-btn[data-variant='danger'] {
+  background: var(--red-wash);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 35%, transparent);
+  color: var(--danger-fg);
+}
+
+.mn-btn[data-variant='danger'] kbd {
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  box-shadow: none;
+  color: var(--danger-fg);
+}
+
+.mn-btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--fg-2);
+}
+
+.mn-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mn-btn:hover:not(:disabled):not([data-variant]) {
+    background: var(--l5);
+  }
+  .mn-btn[data-variant='primary']:hover:not(:disabled) {
+    background: var(--primary-hover);
+  }
+  .mn-btn[data-variant='danger']:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--red) 14%, transparent);
+  }
+}
+
+/* ---------- link ---------- */
+
+.mn-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mn-link:hover {
+    color: var(--fg);
+  }
+}
+
+.mn-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- confidence, chips, empty states ---------- */
+
+.mn-row-conf {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
+.mn-row-conf[data-low] {
+  color: var(--orange);
+}
+
+.mn-chip-warn {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--orange-wash);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--orange) 20%, transparent);
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.mn-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  color: var(--fg-3);
+}
+
+/* ---------- metric well: a row of numbers in a sunken box ---------- */
+
+.mn-backtest {
+  position: relative; /* anchors the beam while a backtest runs */
+  display: flex;
+  flex: none;
+  min-height: 40px;
+  border-radius: 9px;
+  background: var(--well-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.mn-backtest > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 14px;
+}
+
+.mn-backtest > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.mn-backtest b {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mn-backtest span {
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.mn-backtest > div[data-bad] b {
+  color: var(--red);
+}
+
+/* ---------- beam: a light that travels round an element's edge ----------
+ * Two uses, and no others: the backtest well while the fleet computer is working, and the
+ * overnight block for as long as it has suggestions waiting. It runs while data-active is set.
+ *
+ * Put <span class="mn-beam" aria-hidden /> inside a positioned element; it takes that
+ * element's radius. The span is masked down to a 1px ring, and a short streak of light follows
+ * the ring's own outline (offset-path), so it keeps one steady pace along the sides and round
+ * the corners whatever the element's shape. The colours are text tokens, so it is grey on dark
+ * and grey on light. --mn-beam-lap is how long one trip round takes. */
+
+.mn-beam {
+  --mn-beam-lap: 9s;
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 600ms var(--ease-out);
+}
+
+/* The streak: bright at its head, fading to nothing behind it. */
+.mn-beam::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 24px;
+  background: linear-gradient(to right, transparent, var(--line-3) 55%, var(--fg));
+  offset-path: border-box;
+  offset-anchor: 100% 50%;
+  offset-rotate: auto;
+  /* Linear: it is travelling at a steady pace, not arriving anywhere. */
+  animation: mn-beam-travel var(--mn-beam-lap) linear infinite paused;
+}
+
+/* It holds its place while it fades, rather than jumping back to the start. */
+.mn-beam[data-active] {
+  opacity: 1;
+}
+
+.mn-beam[data-active]::before {
+  animation-play-state: running;
+}
+
+@keyframes mn-beam-travel {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Browsers that cannot follow a box's outline turn a gradient instead: the same light,
+ * a little quicker along the long sides than round the corners. */
+@supports not (offset-path: border-box) {
+  .mn-beam::before {
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: auto;
+    aspect-ratio: 1;
+    background: conic-gradient(transparent 0deg 250deg, var(--line-3) 310deg, var(--fg) 356deg, transparent 360deg);
+    transform: translate(-50%, -50%);
+    animation-name: mn-beam-turn;
+  }
+}
+
+@keyframes mn-beam-turn {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+
+/* The label beside it already says what is happening, so with reduced motion it just isn't there. */
+@media (prefers-reduced-motion: reduce) {
+  .mn-beam {
+    display: none;
+  }
+}
+
+/* ---------- heard, not seen ---------- */
+
+/* Words for a screen reader that the page already shows another way (e.g. what a sheen is waiting for). */
+.mn-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- sheen: what waiting looks like ----------
+ *
+ * A soft shape (mn-skel) wherever fetched content will land, cut to that content's size, and
+ * one band of light that crosses the window every 2.4s. Every shape on the page carries a
+ * window-wide slice of the same band, pinned to the window's left edge (useSheen sets
+ * --sheen-x, and --sheen-clock so later shapes join the beat already running), so a list and
+ * a pane waiting side by side shimmer as one surface, never two lights out of step.
+ *
+ * Content that's still on screen but about to be replaced (old rows during a search) keeps
+ * its place, sits back, and takes the same light: [data-sheen-stale].
+ *
+ * A shape is never a real component's own parts: a waiting thing must never look like a
+ * finished thing that broke. Only transform moves; asked for less motion, the band stops and
+ * the shapes breathe instead. */
+
+.mn-skel {
+  position: relative;
+  display: block;
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--tint);
+}
+
+.mn-skel[data-shape='pill'] {
+  border-radius: 999px;
+}
+
+/* A panel to come: lighter than a line of words, with a hairline, so it reads as "a panel",
+ * not as a block of grey content. */
+.mn-skel[data-shape='card'] {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--fg) 2.5%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+[data-sheen-stale] {
+  position: relative;
+  overflow: hidden;
+  opacity: 0.55;
+}
+
+.mn-skel::after,
+[data-sheen-stale]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--sheen-x, 0px));
+  width: 100vw;
+  background: linear-gradient(
+    90deg,
+    transparent 32%,
+    color-mix(in srgb, var(--sheen) 50%, transparent) 42%,
+    var(--sheen) 50%,
+    color-mix(in srgb, var(--sheen) 50%, transparent) 58%,
+    transparent 68%
+  );
+  transform: translateX(-62%);
+  animation: mn-sheen 2400ms linear infinite;
+  animation-delay: var(--sheen-clock, 0ms);
+  pointer-events: none;
+}
+
+/* Over words, the band is softer. */
+[data-sheen-stale]::after {
+  opacity: 0.6;
+}
+
+/* Constant motion, so linear: the band crosses the window at a steady pace, then rests. */
+@keyframes mn-sheen {
+  0% {
+    transform: translateX(-62%);
+  }
+  68%,
+  100% {
+    transform: translateX(62%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-skel::after,
+  [data-sheen-stale]::after {
+    display: none;
+  }
+  .mn-skel {
+    animation: mn-skel-breathe 1800ms ease-in-out infinite;
+    animation-delay: var(--sheen-clock, 0ms);
+  }
+}
+
+@keyframes mn-skel-breathe {
+  50% {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,586 @@
+/* The charts: everything they share (gridlines, axis text, lines, dots, tooltip, legend), the
+ * debrief's own charts, and the entrance that draws them. The projection page imports this file
+ * for the shared pieces and keeps its own charts' layout beside them.
+ *
+ * One grey ramp carries every series, brightest for what matters most. The only colours are
+ * status: red for a breach, orange for low confidence or a rise worth a look. */
+
+/* ---------- shared marks ---------- */
+
+.ol-svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ol-gridline {
+  stroke: var(--line);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.ol-gridline[data-base] {
+  stroke: var(--line-3);
+}
+
+.ol-axis {
+  font-size: 11px;
+  fill: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.ol-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ol-line[data-tone='1'] {
+  stroke: var(--tone-1);
+}
+.ol-line[data-tone='2'] {
+  stroke: var(--tone-2);
+}
+.ol-line[data-tone='3'] {
+  stroke: var(--tone-3);
+  stroke-width: 1.5;
+}
+.ol-line[data-dash='dash'] {
+  stroke-dasharray: 6 5;
+}
+.ol-line[data-dash='dot'] {
+  stroke-dasharray: 1 4;
+}
+
+/* A 2px ring of the card around every dot, so it sits clear of the line under it. */
+.ol-dot {
+  stroke: var(--l3);
+  stroke-width: 2;
+}
+
+.ol-dot[data-tone='1'] {
+  fill: var(--tone-1);
+}
+.ol-dot[data-tone='2'] {
+  fill: var(--tone-2);
+}
+.ol-dot[data-tone='3'] {
+  fill: var(--tone-3);
+}
+
+.ol-cross {
+  stroke: var(--line-3);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+/* Labels on the marks themselves, so the reader doesn't need the key. */
+.ol-direct {
+  font-size: 12px;
+  font-weight: 600;
+  /* A halo of the card behind the text, so a label can sit over a line and still read. */
+  paint-order: stroke;
+  stroke: var(--l3);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  fill: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.ol-direct[data-quiet] {
+  font-size: 11px;
+  font-weight: 400;
+  fill: var(--fg-3);
+}
+
+/* Div gridlines, for the bar charts: a hairline with its value in the gutter. */
+.ol-grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.ol-grid-line:first-child {
+  border-top-color: var(--line-3);
+}
+
+.ol-grid-line span {
+  position: absolute;
+  top: -8px;
+  right: calc(100% + 8px);
+  font-size: 11px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+
+/* ---------- tooltip ---------- */
+
+.ol-tip {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  z-index: 5;
+  transform: translateX(12px);
+  min-width: 176px;
+  max-width: 300px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--l4);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 0 0 1px var(--line-2),
+    var(--shadow-pop);
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--fg-2);
+  pointer-events: none;
+}
+
+.ol-tip[data-flip] {
+  transform: translateX(calc(-100% - 12px));
+}
+
+.ol-tip-title {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.ol-tip-row {
+  display: grid;
+  grid-template-columns: 10px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.ol-tip-row i {
+  width: 10px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.ol-tip-row b {
+  min-width: 3ch;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.ol-tip-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ol-tip-foot {
+  margin-top: 6px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+  color: var(--fg-3);
+}
+
+/* ---------- legend ---------- */
+
+.ol-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.ol-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ol-legend i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.ol-legend i[data-key='line'],
+.ol-legend i[data-key='dash'],
+.ol-legend i[data-key='dot'] {
+  width: 14px;
+  height: 0;
+  border-radius: 0;
+  border-top: 2px solid var(--tone-1);
+}
+
+.ol-legend i[data-key='dash'] {
+  border-top: 2px dashed var(--tone-2);
+}
+
+.ol-legend i[data-key='dot'] {
+  border-top: 2px dotted var(--tone-3);
+}
+
+.ol-legend i[data-key='band'] {
+  background: color-mix(in srgb, var(--tone-2) 26%, transparent);
+}
+
+/* ---------- weekly volume ---------- */
+
+.ol-vol {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.ol-vol-plot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 14px;
+  padding-left: 40px;
+}
+
+.ol-vol-bars {
+  position: relative;
+  flex: 1.9;
+  min-height: 0;
+  margin-top: 8px;
+}
+
+.ol-cols {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.ol-col {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 1;
+  height: 100%;
+}
+
+/* The week under the pointer: a soft band behind its column. */
+.ol-col[data-hover]::before {
+  content: '';
+  position: absolute;
+  inset: -8px 0 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--tint);
+}
+
+.ol-col-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse; /* breaches at the baseline, cancelled on top */
+  gap: 2px;
+  width: 64%;
+  max-width: 26px;
+  min-height: 2px;
+  transform-origin: bottom;
+}
+
+.ol-col-stack span {
+  flex-basis: 0;
+  min-height: 2px;
+}
+
+.ol-col-stack span:last-child {
+  border-radius: 2px 2px 0 0;
+}
+
+.ol-vol-sub {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 4px;
+}
+
+.ol-vol-sub-label {
+  margin-left: -40px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-3);
+}
+
+.ol-vol-sub-plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* One hit slot per week, over both charts. */
+.ol-hits {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40px;
+  right: 0;
+  display: flex;
+}
+
+.ol-hit {
+  flex: 1;
+  outline: none;
+}
+
+.ol-hit:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus-ring);
+  border-radius: 4px;
+}
+
+.ol-x {
+  display: flex;
+  height: 16px;
+  margin: 8px 0 0 40px;
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.ol-x span {
+  position: relative;
+  flex: 1;
+}
+
+.ol-x em {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* ---------- heatmap ---------- */
+
+.ol-heat {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 8px;
+}
+
+.ol-heat-grid {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 2px;
+}
+
+.ol-heat-row {
+  display: grid;
+  grid-template-columns: 28px repeat(24, minmax(0, 1fr));
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+}
+
+.ol-heat-day {
+  align-self: center;
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.ol-heat-cell {
+  position: relative;
+  min-height: 6px;
+  border-radius: 2px;
+  background: var(--tint);
+  outline: none;
+}
+
+.ol-heat-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tone-1);
+  opacity: calc(var(--heat) * 0.92);
+  /* A new scope fades each cell to its new shade, on the chart morph's duration. */
+  transition: opacity 420ms ease;
+}
+
+.ol-heat-cell[data-hover],
+.ol-heat-cell:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--focus-ring);
+  z-index: 1;
+}
+
+.ol-heat-hours {
+  flex: none;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--fg-3);
+}
+
+.ol-heat-hours span {
+  white-space: nowrap;
+}
+
+.ol-heat-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--fg-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ol-heat-foot b {
+  font-weight: 600;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.ol-heat-scale {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.ol-heat-scale i {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--tint);
+}
+
+.ol-heat-scale i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tone-1);
+  opacity: calc(var(--heat) * 0.92);
+}
+
+/* ---------- small line ---------- */
+
+.ol-spark {
+  display: block;
+  overflow: visible;
+}
+
+.ol-spark-line {
+  fill: none;
+  stroke: var(--tone-2);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ol-spark-line[data-ahead] {
+  stroke: var(--tone-1);
+  stroke-dasharray: 3 3;
+}
+
+/* ---------- the entrance: the page drawing itself ----------
+ *
+ * The full story plays only when the page first arrives ([data-animate='story'] on the grid).
+ * This is a data story, so it's allowed past the usual 300ms: panels rise in 220ms on a 40ms
+ * stagger, bars grow from their baseline, lines are drawn left to right, and the projection
+ * follows the history out past today. It plays once per load (hooks/useEntrance). After
+ * that, changing the scope keeps every panel in place and morphs its figures (hooks/useTween),
+ * and moving between the debrief and the projection shows the other page at once. Only
+ * transform, opacity, filter and clip-path move here. */
+
+[data-animate='story'] .ol-panel,
+[data-animate='story'] .ol-kpi {
+  animation: ol-arrive 220ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+[data-animate='story'] .ol-grow {
+  animation: ol-grow-y 560ms var(--ease-out) both;
+  animation-delay: calc(120ms + var(--i, 0) * 9ms);
+}
+
+[data-animate='story'] .ol-grow-x {
+  animation: ol-grow-x 520ms var(--ease-out) both;
+  animation-delay: calc(140ms + var(--i, 0) * 30ms);
+}
+
+[data-animate='story'] .ol-fade {
+  animation: ol-fade 360ms var(--ease-out) both;
+  animation-delay: calc(160ms + var(--i, 0) * 14ms);
+}
+
+[data-animate='story'] .ol-wipe {
+  animation: ol-wipe 900ms var(--ease-in-out) both;
+  animation-delay: 160ms;
+}
+
+[data-animate='story'] .ol-wipe[data-late] {
+  animation-duration: 520ms;
+  animation-delay: 960ms;
+}
+
+@keyframes ol-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+    filter: blur(4px);
+  }
+}
+
+@keyframes ol-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes ol-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ol-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ol-wipe {
+  from {
+    clip-path: inset(-20px 100% -20px 0);
+  }
+  to {
+    clip-path: inset(-20px -80px -20px 0);
+  }
+}
+
+/* Reduced motion: nothing moves. Panels and marks fade in, briefly, and that's all. */
+@media (prefers-reduced-motion: reduce) {
+  [data-animate='story'] .ol-panel,
+  [data-animate='story'] .ol-kpi,
+  [data-animate='story'] .ol-grow,
+  [data-animate='story'] .ol-grow-x,
+  [data-animate='story'] .ol-fade,
+  [data-animate='story'] .ol-wipe {
+    animation: ol-fade 150ms ease both;
+    animation-delay: 0ms;
+  }
+}

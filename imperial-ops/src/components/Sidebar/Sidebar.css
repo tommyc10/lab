@@ -1,0 +1,281 @@
+/* The sidebar: brand, ⌘K button, the pages in their sections, the pins, commander, user and theme switch. */
+
+.mn-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  padding: 14px 10px 12px;
+  background: var(--l0);
+  border-right: 1px solid var(--line);
+}
+
+.mn-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-decoration: none; /* it's a link to the bridge */
+}
+
+.mn-brand:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  border-radius: 7px;
+}
+
+.mn-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+.mn-jump {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  margin-bottom: 10px;
+  padding: 0 6px 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--l3);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--fg-3);
+  font-size: 13px;
+  text-align: left;
+  transition:
+    background-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.mn-jump span {
+  flex: 1;
+}
+
+.mn-jump:active {
+  transform: scale(0.98);
+}
+
+.mn-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.mn-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  color: var(--fg-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.mn-nav-item svg {
+  flex: none;
+  color: var(--fg-3);
+}
+
+.mn-nav-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- sections: a quiet label over a few pages ---------- */
+
+.mn-nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 16px;
+}
+
+.mn-nav-label {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-3);
+}
+
+/* A count asks something of a person. Only its number takes the status colour. */
+.mn-nav-count {
+  flex: none;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.mn-nav-count b {
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
+.mn-nav-count[data-tone='red'] b {
+  color: var(--red);
+}
+
+.mn-nav-count[data-tone='orange'] b {
+  color: var(--orange);
+}
+
+.mn-nav-count[data-tone='amber'] b {
+  color: var(--amber);
+}
+
+/* Command sits at the bottom, just above you. */
+.mn-nav-command {
+  flex: none;
+  padding-bottom: 10px;
+}
+
+.mn-nav-command .mn-nav-section {
+  margin-top: 10px;
+}
+
+.mn-nav-item[data-active] {
+  background: var(--l4);
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.mn-nav-item[data-active] svg {
+  color: var(--fg);
+}
+
+.mn-nav-item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* The pages and pins. It takes the room that's left, so commander and the user row stay at the
+ * bottom, and scrolls on a short window. */
+.mn-side-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin: 0 -4px;
+  padding: 0 4px 8px;
+  overflow-y: auto;
+  /* Scroll edge: rows fade out rather than meeting a hard line. */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent 100%);
+}
+
+.mn-user {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.mn-user-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+/* You, as a button that opens the account menu: bare until hovered, like a nav item. */
+.mn-user-me {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-left: -4px;
+  padding: 4px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  transition: background 120ms ease;
+}
+
+.mn-user-me:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.mn-user-me[data-popup-open] {
+  background: var(--tint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mn-user-me:hover {
+    background: var(--tint);
+  }
+}
+
+.mn-user-text > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mn-user-text .mn-subtle {
+  font-size: 12px;
+}
+
+.mn-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--avatar);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mn-nav-item:hover {
+    background: var(--l3);
+    color: var(--fg);
+  }
+  .mn-jump:hover {
+    background: var(--l4);
+  }
+}
+
+:root[data-mn-theme='light'] .mn-nav-item[data-active] {
+  background: var(--chip);
+  box-shadow: var(--shadow-chip), inset 0 0 0 1px var(--line);
+}
+
+:root[data-mn-theme='light'] .mn-jump {
+  background: var(--chip);
+}
+
+.mn-theme-btn svg {
+  transition: transform 300ms var(--ease-out);
+}
+
+.mn-theme-btn:active svg {
+  transform: rotate(-20deg) scale(0.92);
+}

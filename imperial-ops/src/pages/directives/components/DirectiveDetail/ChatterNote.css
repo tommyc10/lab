@@ -1,0 +1,91 @@
+/* The not-chatter note: a card under the decision in the rail, under the header in one column. */
+
+.mn-note {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--l3);
+  box-shadow:
+    inset 0 1px 0 var(--card-edge),
+    inset 0 0 0 1px var(--line);
+}
+
+.mn-note:focus {
+  outline: none;
+}
+
+.mn-note:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.mn-detail-scroll > .mn-note {
+  max-width: 960px;
+  margin-top: 24px;
+}
+
+.mn-note-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+}
+
+.mn-note-head svg {
+  flex: none;
+  color: var(--fg-3);
+}
+
+.mn-note-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mn-note-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.mn-note-tools kbd {
+  margin-left: 4px;
+}
+
+.mn-note-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.mn-note-by {
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.mn-note-help {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+
+.mn-note-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* The header's button: tab height, so it sits level with the toggles and the badge. */
+.mn-flag-btn {
+  height: 28px;
+  margin-left: auto;
+  padding: 0 8px 0 10px;
+  gap: 6px;
+}

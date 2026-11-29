@@ -1,0 +1,421 @@
+/* Sign-in page (lg-): one centred card on the page grey. */
+
+.mn.lg {
+  position: relative;
+  isolation: isolate; /* the Halloween scene sits behind the card, over the page grey */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px 16px;
+  overflow: auto;
+}
+
+.lg-theme {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.lg-theme:focus-visible,
+.lg-reveal:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.lg-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--l3);
+  box-shadow:
+    inset 0 1px 0 var(--card-edge),
+    inset 0 0 0 1px var(--line);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    filter 220ms var(--ease-out);
+}
+
+@starting-style {
+  .lg-card {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+    filter: blur(4px);
+  }
+}
+
+.lg-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.lg-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.lg-lead {
+  margin: 4px 0 20px;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+
+.lg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lg-field label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lg-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  outline: 0;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: 13px;
+  transition:
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+}
+
+.lg-input::placeholder {
+  color: var(--fg-3);
+}
+
+.lg-input:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px var(--line-3),
+    0 0 0 3px var(--focus-glow);
+}
+
+.lg-input[aria-invalid] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 60%, transparent);
+}
+
+.lg-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lg-pass {
+  position: relative;
+}
+
+.lg-pass .lg-input {
+  padding-right: 38px;
+}
+
+.lg-reveal {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+}
+
+.lg-reveal:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lg-err {
+  margin: 0;
+  font-size: 12px;
+  color: var(--danger-fg);
+}
+
+/* A failure from the system, above the fields: red for "you got it wrong", orange for
+ * "not your doing, wait or retry". */
+.lg-note {
+  display: flex;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.lg-note p {
+  margin: 0;
+}
+
+.lg-note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.lg-note[data-status='red'] {
+  background: var(--red-wash);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 20%, transparent);
+  color: var(--red-text);
+}
+
+.lg-note[data-status='orange'] {
+  background: var(--orange-wash);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--orange) 20%, transparent);
+  color: var(--orange-strong);
+}
+
+@starting-style {
+  .lg-note {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.lg-submit {
+  justify-content: center;
+  width: 100%;
+  margin-top: 4px;
+  padding: 0 14px;
+}
+
+.lg-submit[data-status='submitting'] {
+  cursor: progress;
+}
+
+.lg-submit[data-status='success'] svg {
+  color: var(--green);
+}
+
+.lg-spin {
+  animation: lg-spin 900ms linear infinite;
+}
+
+@keyframes lg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lg-demo {
+  margin: 0;
+  max-width: 360px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--fg-3);
+  text-align: center;
+}
+
+.lg-demo code {
+  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  color: var(--fg-2);
+}
+
+.lg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- sign-in as a loading screen (IdentLoading) ---------- */
+
+/* The brand mark, large, with nothing to fill in. It fades in late, so a cached token that
+ * answers at once never flashes it. */
+.lg-load {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  animation: lg-load-in 300ms var(--ease-out) 400ms forwards;
+}
+
+@keyframes lg-load-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* The sidebar's brand tile, at 56px: primary ground, the ring in primary-fg. */
+.lg-load-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+.lg-load-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.lg-load-status {
+  min-height: 20px;
+  color: var(--fg-2);
+  font-size: 13px;
+}
+
+/* Who the provider said this is, once it has said. */
+.lg-load-who {
+  min-height: 18px;
+  color: var(--fg-3);
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.lg-load-who[data-shown] {
+  opacity: 1;
+}
+
+/* The ring: an open arc going round while the work runs, closing into the mark when it lands. */
+.lg-ring {
+  flex: none;
+}
+
+.lg-ring-arc {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 0;
+  transform-origin: center;
+  transition: stroke-dashoffset 300ms var(--ease-out);
+}
+
+.lg-ring[data-spinning] .lg-ring-arc {
+  stroke-dashoffset: 62;
+  animation: lg-spin 900ms linear infinite;
+}
+
+.lg-fine {
+  margin: 12px 0 0;
+  color: var(--fg-2);
+  font-size: 12px;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* ---------- "Continue as" (ContinueAs) ---------- */
+
+.lg-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.lg-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--avatar);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lg-who-text {
+  min-width: 0;
+  font-weight: 500;
+}
+
+.lg-who-sub {
+  overflow: hidden;
+  color: var(--fg-3);
+  font-size: 12px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lg-mono {
+  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+}
+
+.lg-other {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--fg-3);
+  font-size: 12px;
+}
+
+.lg-other:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lg-other:not(:disabled):hover {
+    color: var(--fg-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-card,
+  .lg-note {
+    transition: opacity 150ms ease;
+  }
+  @starting-style {
+    .lg-card,
+    .lg-note {
+      transform: none;
+      filter: none;
+    }
+  }
+  .lg-spin,
+  .lg-ring[data-spinning] .lg-ring-arc {
+    animation-duration: 2.4s;
+  }
+  .lg-load {
+    animation-name: lg-load-fade;
+  }
+}
+
+@keyframes lg-load-fade {
+  to {
+    opacity: 1;
+  }
+}

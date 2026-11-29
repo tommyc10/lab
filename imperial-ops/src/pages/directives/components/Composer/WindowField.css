@@ -1,0 +1,103 @@
+/* How long: a segmented control (a sunken track, the choice raised in it), the two custom
+ * times, and the sentence that says when it runs. */
+
+.mn-window {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mn-window-label,
+.mn-window-times span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-3);
+}
+
+.mn-window-seg {
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--well-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.mn-window-seg .mn-tab {
+  flex: 1 1 auto;
+  justify-content: center;
+  height: 26px;
+  padding: 0 7px;
+}
+
+.mn-window-seg .mn-tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mn-window-seg .mn-tab:not([data-active]):hover {
+    color: var(--fg-2);
+  }
+}
+
+.mn-window-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.mn-window-times label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mn-window-times input {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  outline: none;
+  color: var(--fg);
+  color-scheme: dark;
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  transition: box-shadow 150ms ease;
+}
+
+:root[data-mn-theme='light'] .mn-window-times input {
+  color-scheme: light;
+}
+
+.mn-window-times input:focus {
+  box-shadow:
+    inset 0 0 0 1px var(--line-3),
+    0 0 0 3px var(--focus-glow);
+}
+
+.mn-window-times input[aria-invalid] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 60%, transparent);
+}
+
+.mn-window-says {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+
+.mn-window-says b {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.mn-window[data-applying] {
+  opacity: 0.6;
+}

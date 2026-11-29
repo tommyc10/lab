@@ -1,0 +1,154 @@
+/* The directive list: title, crew filter, search, status tabs, sort, the rows, and keyboard hints.
+ * It shows whatever `visible` it's given; filtering and sorting happen in useDirectiveView.
+ * `pinned` is whatever the page wants above the rows (the overnight suggestions), or in their
+ * place on the Unseen tab, which lists suggestions rather than directives. */
+
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { AlertTriangle, Clock, Flag, Search } from 'lucide-react';
+import { NOW } from '../../../../lib/clock';
+import { pct } from '../../../../lib/format';
+import type { Pin } from '../../hooks/usePinnedCrews';
+import { STATUS_TABS, crewName, type StatusFilter, type ViewState } from '../../model/browse';
+import { dotStatus, statusLabel } from '../../model/labels';
+import { isLowConfidence } from '../../model/policy';
+import type { Directive } from '../../model/types';
+import { countdown } from '../../model/window';
+import { CrewPicker } from '../CrewPicker/CrewPicker';
+import { SortMenu } from './SortMenu';
+import './DirectiveList.css';
+
+export function DirectiveList({
+  hidden,
+  directives,
+  view,
+  update,
+  pins,
+  onTogglePin,
+  visible,
+  counts,
+  selectedId,
+  onSelect,
+  searchRef,
+  pinned,
+  arrivedId,
+}: {
+  hidden: boolean;
+  /** Every directive, for the crew filter's counts. `visible` is what the list shows. */
+  directives: Directive[];
+  view: ViewState;
+  update: (patch: Partial<ViewState>) => void;
+  pins: Pin[];
+  onTogglePin: (pin: Pin) => void;
+  visible: Directive[];
+  counts: Record<StatusFilter, number>;
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+  searchRef: RefObject<HTMLInputElement | null>;
+  pinned?: ReactNode;
+  /** A directive that has just joined the list, petitioned from a suggestion with the pointer. */
+  arrivedId?: string | null;
+}) {
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // Keep the selected row in view when J/K moves past the edge of the list.
+  useEffect(() => {
+    listRef.current?.querySelector('[data-selected]')?.scrollIntoView({ block: 'nearest' });
+  }, [selectedId]);
+
+  return (
+    <section className="mn-list" inert={hidden}>
+      <header className="mn-list-head" data-tour="list-tools">
+        <div className="mn-list-title">
+          <h1>Directives</h1>
+          <CrewPicker directives={directives} view={view} update={update} pins={pins} onTogglePin={onTogglePin} />
+        </div>
+        <div className="mn-list-find">
+          <label className="mn-search">
+            <Search size={14} />
+            <input
+              ref={searchRef}
+              value={view.query}
+              onChange={(e) => update({ query: e.target.value })}
+              placeholder="Search directives, devices, sources"
+            />
+            <kbd>/</kbd>
+          </label>
+          <SortMenu sort={view.sort} dir={view.dir} onChange={update} />
+        </div>
+        <div className="mn-list-tools">
+          <div className="mn-tabs" role="tablist">
+            {STATUS_TABS.map((tab) => (
+              <button
+                key={tab.key}
+                role="tab"
+                aria-selected={view.status === tab.key}
+                className="mn-tab"
+                data-active={view.status === tab.key || undefined}
+                onClick={() => update({ status: tab.key })}
+              >
+                {tab.label}
+                <span>{counts[tab.key]}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      <div className="mn-rows" ref={listRef} data-tour="rows" role="listbox" aria-label="Directives">
+        {pinned}
+        {visible.map((directive) => (
+          <div
+            key={directive.id}
+            role="option"
+            aria-selected={directive.id === selectedId}
+            className="mn-row"
+            data-selected={directive.id === selectedId || undefined}
+            data-arrived={directive.id === arrivedId || undefined}
+            onClick={() => onSelect(directive.id)}
+          >
+            <span className="mn-dot" data-status={dotStatus(directive)} aria-label={statusLabel(directive)} />
+            <div className="mn-row-main">
+              <div className="mn-row-name">{directive.name}</div>
+              <div className="mn-row-meta">
+                <span className="mn-mono">{directive.id}</span>
+                {directive.window && (
+                  <span className="mn-row-mark">
+                    <Clock size={12} aria-hidden />
+                    {countdown(directive, NOW)}
+                  </span>
+                )}
+                {directive.flag && (
+                  <span className="mn-row-mark" title="Marked not chatter">
+                    <Flag size={12} aria-label="Marked not chatter" />
+                  </span>
+                )}
+                <span className="mn-truncate">{crewName(directive, view.groupBy)}</span>
+              </div>
+            </div>
+            <div className="mn-row-side">
+              <span className="mn-row-conf" data-low={isLowConfidence(directive) || undefined}>
+                {isLowConfidence(directive) && <AlertTriangle size={12} aria-label="Low confidence" />}
+                {pct(directive.confidence)}
+              </span>
+              <span className="mn-subtle">{directive.breachCount} inc</span>
+            </div>
+          </div>
+        ))}
+        {visible.length === 0 && !pinned && (
+          <div className="mn-empty">
+            <div>No directives match</div>
+            <button className="mn-btn" onClick={() => update({ query: '', status: 'all', crewId: 'all' })}>
+              Clear filters
+            </button>
+          </div>
+        )}
+      </div>
+
+      <footer className="mn-hints">
+        <span><kbd>J</kbd><kbd>K</kbd> Navigate</span>
+        <span><kbd>/</kbd> Search</span>
+        <span><kbd>⌘K</kbd> Commands</span>
+      </footer>
+    </section>
+  );
+}
