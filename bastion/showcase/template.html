@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bastion design system</title>
+<meta name="description" content="Bastion: the shared design system for Imperial Ops and Tarkin. Every token and piece, live, with the CSS and Tailwind that make it.">
+<!-- bastion.css is inlined here by build.mjs. The showcase reads this tag's text to show you each section's CSS. -->
+<style id="bastion-css">/*@@BASTION_CSS@@*/</style>
+<style>
+/* Showcase-only styles (sc-). Everything you see inside an example is Bastion itself. */
+:root { scroll-padding-top: 72px; }
+body { min-height: 100vh; background: var(--l2); }
+.sc-top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 12px;
+  height: 52px; padding: 0 16px 0 20px;
+  background: color-mix(in srgb, var(--l1) 82%, transparent);
+  box-shadow: inset 0 -1px 0 var(--line);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+.sc-mark {
+  display: grid; place-items: center; width: 24px; height: 24px;
+  border-radius: var(--radius-sm); background: var(--primary); color: var(--primary-fg);
+}
+.sc-mark svg { width: 14px; height: 14px; }
+.sc-top .bs-section { margin-right: auto; }
+.sc-top .bs-section span { color: var(--fg-3); font-weight: 400; }
+.sc-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
+.sc-toc { position: sticky; top: 52px; align-self: start; height: calc(100vh - 52px); overflow-y: auto; padding: 20px 12px 40px; }
+.sc-toc .bs-nav-item { height: 28px; }
+.sc-main { min-width: 0; padding: 40px 40px 120px; }
+.sc-chapter { padding: 56px 0 8px; border-top: 1px solid var(--line); margin-top: 56px; }
+.sc-chapter:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.sc-kicker { color: var(--fg-3); font-size: 12px; font-weight: 500; margin-bottom: 8px; }
+.sc-chapter > .bs-body, .sc-chapter > .bs-lead { margin-top: 10px; }
+.sc-h3 { margin: 36px 0 6px; }
+.sc-h3 + .bs-body { margin-bottom: 14px; }
+.sc-example { margin-top: 16px; border: 1px solid var(--line); border-radius: var(--radius-2xl); overflow: hidden; background: var(--l1); }
+.sc-stage { border-radius: var(--radius-2xl) var(--radius-2xl) 0 0; }
+.sc-example > .sc-stage:only-child { border-radius: var(--radius-2xl); box-shadow: none; }
+.sc-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 28px; background: var(--l2); box-shadow: inset 0 -1px 0 var(--line); }
+.sc-stage[data-col] { flex-direction: column; align-items: stretch; }
+.sc-stage[data-level='1'] { background: var(--l1); }
+.sc-stage[data-level='0'] { background: var(--l0); }
+.sc-code-bar, .sc-body, .sc-notes { position: relative; background: var(--l1); }
+.sc-code-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 12px; }
+.sc-code-bar .bs-tabs { margin-right: auto; }
+.sc-code { margin: 0; padding: 4px 16px 16px; overflow: auto; max-height: 420px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.75; color: var(--fg-2); tab-size: 2; white-space: pre; }
+.sc-edit { display: block; width: 100%; min-height: 260px; margin: 0; padding: 4px 16px 16px; border: 0; outline: none; resize: vertical; background: transparent; color: var(--fg); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.75; tab-size: 2; white-space: pre; }
+.sc-edit-note { padding: 0 16px 12px; color: var(--fg-3); font-size: 12px; }
+.c-com { color: var(--fg-3); font-style: italic; }
+.c-sel, .c-tag { color: var(--fg); }
+.c-prop, .c-attr { color: var(--fg-2); }
+.c-val, .c-str { color: var(--code-val); }
+.c-tok { color: var(--fg); font-weight: 500; }
+.sc-code .c-val .c-tok { font-weight: 500; }
+.sc-notes { margin: 0; padding: 14px 18px 16px 34px; display: grid; gap: 6px; box-shadow: inset 0 1px 0 var(--line); color: var(--fg-2); font-size: 13px; line-height: 1.55; }
+.sc-notes code, .bs-body code, .sc-table code { font-family: var(--font-mono); font-size: 12px; color: var(--fg); background: var(--tint); padding: 1px 5px; border-radius: var(--radius-xs); }
+.sc-notes b { color: var(--fg); font-weight: 500; }
+/* Rules */
+.sc-rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 24px; counter-reset: rule; }
+.sc-rules .bs-card { counter-increment: rule; }
+.sc-rules .bs-card::before { content: counter(rule); display: block; color: var(--fg-3); font-size: 12px; font-weight: 500; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.sc-rules p { margin: 4px 0 0; color: var(--fg-2); font-size: 13px; line-height: 1.55; }
+/* Swatches */
+.sc-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; width: 100%; }
+.sc-swatch { border-radius: var(--radius-2xl); background: var(--l3); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.sc-swatch > div { height: 64px; box-shadow: inset 0 -1px 0 var(--line); }
+.sc-swatch p { margin: 0; padding: 8px 10px 10px; font-size: 12px; }
+.sc-swatch p b { display: block; font-weight: 500; color: var(--fg); font-family: var(--font-mono); }
+.sc-swatch p span { color: var(--fg-3); font-family: var(--font-mono); font-size: 11px; }
+.sc-swatch p em { display: block; margin-top: 2px; color: var(--fg-2); font-style: normal; }
+.sc-ladder { display: flex; width: 100%; height: 132px; border-radius: var(--radius-2xl); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.sc-ladder > div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; font-size: 12px; }
+.sc-ladder > div + div { box-shadow: inset 1px 0 0 var(--line); }
+.sc-ladder b { font-family: var(--font-mono); font-weight: 500; }
+.sc-ladder span { color: var(--fg-3); }
+.sc-text-tones { display: grid; gap: 6px; }
+.sc-text-tones p { margin: 0; font-size: 15px; }
+/* Type specimen */
+.sc-type-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; box-shadow: inset 0 -1px 0 var(--line); width: 100%; }
+.sc-type-row:last-child { box-shadow: none; }
+.sc-type-row > div:first-child { color: var(--fg-3); font-size: 12px; font-family: var(--font-mono); }
+.sc-type-row > div:first-child span { display: block; color: var(--fg-3); font-family: var(--font-sans); font-size: 11px; margin-top: 2px; }
+/* Scales */
+.sc-scale { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; width: 100%; }
+.sc-scale figure { margin: 0; display: grid; gap: 8px; justify-items: center; font-size: 11px; color: var(--fg-3); font-family: var(--font-mono); }
+.sc-scale figure div { width: 56px; height: 56px; background: var(--l4); box-shadow: inset 0 0 0 1px var(--line-2); }
+.sc-heights figure div { width: 48px; background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--radius-xs); }
+.sc-space { display: grid; gap: 6px; width: 100%; }
+.sc-space div { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--fg-3); font-family: var(--font-mono); }
+.sc-space i { display: block; height: 10px; background: var(--fg-2); border-radius: 1px; }
+.sc-space span { width: 64px; }
+/* Materials */
+.sc-materials { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; width: 100%; }
+.sc-materials > div { min-height: 110px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 12px; color: var(--fg-3); }
+.sc-materials > div b { color: var(--fg); font-weight: 500; font-size: 13px; }
+.sc-flat { background: var(--l1); border-radius: var(--radius-2xl); box-shadow: inset 0 0 0 1px var(--line); }
+.sc-backdrop { position: relative; width: 100%; min-height: 260px; display: grid; place-items: center; overflow: hidden; border-radius: var(--radius-2xl); background: var(--l1); }
+.sc-backdrop::before { content: ''; position: absolute; inset: 0; background:
+  repeating-linear-gradient(90deg, var(--line-2) 0 1px, transparent 1px 28px),
+  repeating-linear-gradient(0deg, var(--line-2) 0 1px, transparent 1px 28px); }
+.sc-backdrop-words { position: absolute; inset: 0; padding: 18px; display: grid; align-content: start; gap: 10px; color: var(--fg-3); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; user-select: none; }
+.sc-backdrop-words span:nth-child(2) { color: var(--fg); }
+.sc-backdrop-words span:nth-child(3) { color: var(--green); }
+.sc-backdrop .bs-glass { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; font-size: 13px; }
+/* Mini app */
+.sc-app { width: 100%; height: 440px; border-radius: var(--radius-2xl); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow-float); }
+.sc-app .bs-shell { grid-template-columns: 200px 300px minmax(0, 1fr); }
+.sc-app .bs-shell > * + * { border-left: 1px solid var(--line); }
+.sc-app-brand { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; font-weight: 600; font-size: 13px; }
+.sc-app-list-head { display: grid; gap: 10px; padding: 16px 12px 10px; }
+.sc-app-detail { padding: 24px 28px; display: grid; align-content: start; gap: 16px; overflow: hidden; }
+.sc-app-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sc-app-stats .bs-card { display: grid; gap: 6px; }
+.sc-app-actions { display: flex; gap: 8px; }
+/* Misc */
+.sc-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; width: 100%; }
+.sc-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; }
+.sc-table th { text-align: left; color: var(--fg-3); font-weight: 400; font-size: 12px; padding: 8px 12px 8px 0; }
+.sc-table td { padding: 10px 12px 10px 0; border-top: 1px solid var(--line); color: var(--fg-2); vertical-align: top; }
+.sc-table td:first-child { color: var(--fg); font-weight: 500; white-space: nowrap; }
+.sc-list { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 6px; color: var(--fg-2); max-width: 72ch; line-height: 1.55; }
+.sc-list b { color: var(--fg); font-weight: 500; }
+.sc-curves { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; width: 100%; }
+.sc-curve { display: grid; gap: 10px; }
+.sc-track { position: relative; height: 34px; border-radius: var(--radius-lg); background: var(--well-2); box-shadow: inset 0 0 0 1px var(--line); }
+.sc-track i { position: absolute; top: 5px; left: 5px; width: 24px; height: 24px; border-radius: var(--radius-md); background: var(--fg); transition: transform 600ms var(--curve); }
+.sc-curves[data-go] .sc-track i { transform: translateX(calc(var(--w, 200px) - 34px)); }
+.sc-toast-zone { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: grid; gap: 8px; }
+.sc-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+.sc-dos ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--fg-2); font-size: 13px; line-height: 1.5; }
+.sc-check { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; max-width: 72ch; }
+.sc-check li { display: flex; gap: 10px; color: var(--fg-2); }
+.sc-check li::before { content: ''; flex: none; width: 14px; height: 14px; margin-top: 3px; border-radius: var(--radius-xs); box-shadow: inset 0 0 0 1.5px var(--fg-3); }
+@media (max-width: 1080px) {
+  .sc-app .bs-shell { grid-template-columns: 0 260px minmax(0, 1fr); }
+  .sc-app .bs-shell > :first-child { visibility: hidden; }
+}
+@media (max-width: 900px) {
+  .sc-layout { grid-template-columns: minmax(0, 1fr); }
+  .sc-toc { display: none; }
+  .sc-main { padding: 28px 16px 96px; }
+  .sc-stage { padding: 20px 16px; }
+  .sc-app .bs-shell { grid-template-columns: 0 0 minmax(0, 1fr); }
+  .sc-app .bs-shell > :nth-child(2) { visibility: hidden; }
+  .sc-app-stats { grid-template-columns: minmax(0, 1fr); }
+  .sc-type-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .bs-hero { font-size: 64px; }
+  .sc-top .bs-section span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="sc-top">
+  <span class="sc-mark" aria-hidden="true"><svg data-icon="shield"></svg></span>
+  <div class="bs-section">Bastion <span>· design system</span></div>
+  <a class="bs-link" href="#start">Use it</a>
+  <button class="bs-icon-btn" id="sc-theme" aria-label="Switch to light theme" title="Switch theme"><svg data-icon="sun"></svg></button>
+</header>
+
+<div class="sc-layout">
+<nav class="sc-toc" aria-label="Sections">
+  <div class="bs-nav" id="sc-toc"></div>
+</nav>
+
+<main class="sc-main">
+
+<!-- ============================================================ INTRO -->
+<section class="sc-chapter" id="intro" data-toc="Overview">
+  <div class="sc-kicker">Bastion 1.0</div>
+  <h1 class="bs-title">One look for everything we build</h1>
+  <p class="bs-lead">Bastion is the design system behind <b>Imperial Ops</b> and <b>Tarkin</b>. It's for dense, keyboard-first tools used by someone on shift: near-black greys, hairline edges, one white accent, and colour only when it means a status. Everything stays calm until something needs a person.</p>
+  <p class="bs-body" style="margin-top:12px">Every example below is live. Under each one: the <b>HTML</b> (read from the demo itself), the <b>CSS</b> (pulled straight out of <code>bastion.css</code>, so it can't drift), the <b>Tailwind</b> version, and notes on what each property is doing. Press <b>Edit</b> on any CSS tab to change it and watch the demo follow.</p>
+
+  <div class="sc-example" style="margin-top:28px" data-sc-panes="">
+    <div class="sc-stage" data-level="1" style="padding:20px">
+      <div class="sc-app">
+        <div class="bs-shell">
+          <div class="bs-pane" data-level="0">
+            <div class="sc-app-brand"><span class="sc-mark"><svg data-icon="shield"></svg></span>Imperial Ops</div>
+            <div class="bs-nav" style="padding:0 8px">
+              <a class="bs-nav-item" aria-current="page" href="#intro"><svg data-icon="home"></svg>Home</a>
+              <div class="bs-nav-label">Live</div>
+              <a class="bs-nav-item" href="#intro"><svg data-icon="activity"></svg>Incidents<span class="bs-count" style="color:var(--red)">1</span></a>
+              <a class="bs-nav-item" href="#intro"><svg data-icon="bell"></svg>Alerts</a>
+              <a class="bs-nav-item" href="#intro"><svg data-icon="calendar"></svg>Change windows</a>
+              <div class="bs-nav-label">Tuning</div>
+              <a class="bs-nav-item" href="#intro"><svg data-icon="layers"></svg>Rules<span class="bs-count">4 waiting</span></a>
+            </div>
+          </div>
+          <div class="bs-pane" data-level="1">
+            <div class="sc-app-list-head">
+              <div class="bs-chapter" style="font-size:15px">Rules</div>
+              <label class="bs-search"><svg data-icon="search"></svg><input placeholder="Search rules" aria-label="Search rules"><span class="bs-kbd">/</span></label>
+            </div>
+            <div class="bs-pane-scroll bs-scroll-fade" style="padding:2px 8px">
+              <button class="bs-row" aria-selected="true"><span class="bs-dot" data-status="waiting"></span><span class="bs-truncate"><span class="bs-row-name">Disk pressure on batch nodes</span><span class="bs-row-meta"><span class="bs-id">RUL-0447</span>2h ago</span></span><span class="bs-row-value">94%</span></button>
+              <button class="bs-row"><span class="bs-dot" data-status="active"></span><span class="bs-truncate"><span class="bs-row-name">Flapping health checks</span><span class="bs-row-meta"><span class="bs-id">RUL-0435</span>Since 28 Sept</span></span><span class="bs-row-value">88%</span></button>
+              <button class="bs-row"><span class="bs-dot" data-status="active"></span><span class="bs-truncate"><span class="bs-row-name">Cert expiry, staging only</span><span class="bs-row-meta"><span class="bs-id">RUL-0431</span>Since 2 Oct</span></span><span class="bs-row-value">97%</span></button>
+              <button class="bs-row"><span class="bs-dot" data-status="inactive"></span><span class="bs-truncate"><span class="bs-row-name">Queue depth during deploys</span><span class="bs-row-meta"><span class="bs-id">RUL-0428</span>Off</span></span><span class="bs-row-value" style="color:var(--orange)">61%</span></button>
+            </div>
+          </div>
+          <div class="bs-pane" data-level="2">
+            <div class="sc-app-detail">
+              <div style="display:flex;gap:8px;align-items:center"><span class="bs-id">RUL-0447</span><span class="bs-pill" data-status="waiting">Proposed</span></div>
+              <h2 class="bs-title" style="font-size:22px">Disk pressure on batch nodes</h2>
+              <p class="bs-body" style="font-size:13px">Would have hidden <b>312 alerts</b> in the last 30 days, and <b>none</b> of them became an incident.</p>
+              <div class="sc-app-stats">
+                <div class="bs-card"><span class="bs-stat-label">Confidence</span><span class="bs-stat">94%</span><div class="bs-meter"><span style="--value:.94"></span></div></div>
+                <div class="bs-card"><span class="bs-stat-label">Hidden</span><span class="bs-stat">312</span></div>
+                <div class="bs-card"><span class="bs-stat-label">Missed incidents</span><span class="bs-stat">0</span></div>
+              </div>
+              <div class="sc-app-actions"><button class="bs-btn" data-variant="primary">Approve <span class="bs-kbd">A</span></button><button class="bs-btn">Reject <span class="bs-kbd">X</span></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="bs-chapter sc-h3" id="rules">The recipe, in eight rules</h2>
+  <p class="bs-body">If you remember nothing else, these eight produce something that belongs.</p>
+  <div class="sc-rules">
+    <div class="bs-card"><div class="bs-card-title">Greys only</div><p>Colour appears only when it means a status: green active, amber waiting, orange warning, red danger.</p></div>
+    <div class="bs-card"><div class="bs-card-title">Depth is a ladder</div><p>Six greys, <code>l0</code> the heaviest (sidebar) to <code>l5</code> the lightest (hover). To lift something, step up one rung.</p></div>
+    <div class="bs-card"><div class="bs-card-title">Edges are inset shadows</div><p>White at 7 to 18% opacity, drawn as a 1px inset <code>box-shadow</code>, so they work on every rung and take no space.</p></div>
+    <div class="bs-card"><div class="bs-card-title">Cards catch light</div><p>A second inset shadow on the top edge, 1px tall at 3% white.</p></div>
+    <div class="bs-card"><div class="bs-card-title">Floating things are glass</div><p>A see-through tint, a blur of what's behind, a brighter top edge, a ring and one big soft shadow.</p></div>
+    <div class="bs-card"><div class="bs-card-title">Three text tones</div><p><code>fg</code>, <code>fg-2</code>, <code>fg-3</code>. Emphasis is weight, never a brighter colour. Bigger text, tighter tracking.</p></div>
+    <div class="bs-card"><div class="bs-card-title">One white thing</div><p>The primary button is the only high-contrast element on screen.</p></div>
+    <div class="bs-card"><div class="bs-card-title">Motion is short</div><p>120 to 240ms, easing out. Pressing shrinks to 97%. Hover moves one rung up.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ COLOUR -->
+<section class="sc-chapter" id="colour" data-toc="Colour">
+  <div class="sc-kicker">Foundations</div>
+  <h2 class="bs-title">Colour</h2>
+  <p class="bs-lead">Almost everything is grey. Hierarchy comes from <b>material weight</b>, a ladder of six surfaces, not from colour. Switch the theme in the top bar: every name stays the same and only the values change.</p>
+
+  <h3 class="bs-section sc-h3">The ladder</h3>
+  <p class="bs-body">Six surfaces, about six hex points apart, so layers are felt more than seen. The sidebar is the darkest and heaviest, the page the lightest; a card sits one rung above whatever it's on.</p>
+  <div class="sc-example" data-css="tokens" data-sc-panes="css,tailwind">
+    <div class="sc-stage" data-col>
+      <div class="sc-ladder" data-sc-live>
+        <div style="background:var(--l0)"><b>l0</b><span>Sidebar</span></div>
+        <div style="background:var(--l1)"><b>l1</b><span>List, code</span></div>
+        <div style="background:var(--l2)"><b>l2</b><span>The page</span></div>
+        <div style="background:var(--l3)"><b>l3</b><span>Cards</span></div>
+        <div style="background:var(--l4)"><b>l4</b><span>Raised</span></div>
+        <div style="background:var(--l5)"><b>l5</b><span>Hover</span></div>
+      </div>
+    </div>
+    <script type="text/plain" data-tw><div class="bg-l0">sidebar</div>
+<div class="bg-l2">page</div>
+<div class="bg-l3">card</div>
+<button class="bg-l4 hover:bg-l5">raised</button></script>
+    <ul class="sc-notes">
+      <li><b>Custom properties</b> (<code>--l3: #161616</code>) are variables the browser resolves when it paints. Declare once, use everywhere with <code>var(--l3)</code>.</li>
+      <li><b>Theming is just redeclaring.</b> <code>[data-theme='light']</code> gives the same names new values. No component knows which theme it's in.</li>
+      <li><b>Hover is one rung up:</b> <code>l3</code> on the page, <code>l5</code> on a raised control, <code>tint</code> when you're already on a card or on glass.</li>
+    </ul>
+  </div>
+
+  <h3 class="bs-section sc-h3">Lines and text</h3>
+  <p class="bs-body">Lines are white (or black, in light) at low opacity, so they're always a little lighter than whatever they sit on, and one token works on every rung. Text has three tones and nothing is brighter than <code>fg</code>.</p>
+  <div class="sc-example" data-sc-panes="">
+    <div class="sc-stage">
+      <div class="sc-swatches" id="sc-lines"></div>
+    </div>
+  </div>
+  <div class="sc-example">
+    <div class="sc-stage" data-col>
+      <div class="sc-text-tones">
+        <p style="color:var(--fg)">fg: what you read. Titles, values, the selected row.</p>
+        <p style="color:var(--fg-2)">fg-2: supporting sentences, with the important words in <b style="color:var(--fg);font-weight:500">fg at weight 500</b>.</p>
+        <p style="color:var(--fg-3)">fg-3: labels, meta and placeholders. Never a sentence someone must read to do their job.</p>
+      </div>
+    </div>
+    <script type="text/plain" data-tw><p class="text-fg">Title</p>
+<p class="text-fg-2">Supporting sentence with <b class="font-medium text-fg">the important words</b>.</p>
+<p class="text-xs text-fg-3">Label or meta</p></script>
+    <ul class="sc-notes">
+      <li><b>Why opacity for lines?</b> <code>rgba(255,255,255,0.07)</code> mixes with whatever is underneath. On <code>l0</code> it's a faint line, on <code>l4</code> it's still a faint line. A solid grey would vanish on one rung and shout on another.</li>
+      <li><b>Emphasis is weight.</b> Bold words go to <code>fg</code> at 500 inside <code>fg-2</code> text. That's a small step in brightness and a clear step in weight.</li>
+    </ul>
+  </div>
+
+  <h3 class="bs-section sc-h3">Status: the only colour</h3>
+  <p class="bs-body">Four colours, each with one meaning. They go on the smallest thing that carries it, a dot, a number or a pill, and always beside a word.</p>
+  <div class="sc-example" data-sc-panes="">
+    <div class="sc-stage">
+      <div class="sc-swatches" id="sc-status"></div>
+    </div>
+  </div>
+  <table class="sc-table">
+    <thead><tr><th>Colour</th><th>Means</th><th>Never means</th></tr></thead>
+    <tbody>
+      <tr><td><span class="bs-dot" data-status="active"></span>&nbsp; Green</td><td>Active, done, validated, caught</td><td>"Good" in general, or decoration</td></tr>
+      <tr><td><span class="bs-dot" data-status="waiting"></span>&nbsp; Amber</td><td>Waiting for a decision, proposed</td><td>A warning</td></tr>
+      <tr><td><span class="bs-dot" data-status="warning"></span>&nbsp; Orange</td><td>Warning: low confidence, overdue, an override</td><td>An error</td></tr>
+      <tr><td><span class="bs-dot" data-status="danger"></span>&nbsp; Red</td><td>Danger: a real incident, something destructive</td><td>"Important"</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ TYPE -->
+<section class="sc-chapter" id="type" data-toc="Typography">
+  <div class="sc-kicker">Foundations</div>
+  <h2 class="bs-title">Typography</h2>
+  <p class="bs-lead">One family, <b>Geist</b>, at a 14px base, and Geist Mono for IDs and code. Three weights: 400 for sentences, 500 for controls, 600 for headings and numbers. Never 700, never uppercase labels.</p>
+  <div class="sc-example" data-css="type" data-sc-panes="css,tailwind">
+    <div class="sc-stage" data-col style="gap:0">
+      <div class="sc-type-row"><div>.bs-hero<span>88 / 600 / -0.055em</span></div><div class="bs-hero">56</div></div>
+      <div class="sc-type-row"><div>.bs-title<span>26 / 600 / -0.025em</span></div><div class="bs-title">Page title, balanced</div></div>
+      <div class="sc-type-row"><div>.bs-chapter<span>20 / 600 / -0.02em</span></div><div class="bs-chapter">Chapter heading</div></div>
+      <div class="sc-type-row"><div>.bs-lead<span>17 / 400 / fg-2</span></div><div class="bs-lead">The opening paragraph of a report, with <b>the number that matters</b>.</div></div>
+      <div class="sc-type-row"><div>.bs-card-title<span>15 / 600 / -0.01em</span></div><div class="bs-card-title">A card's title</div></div>
+      <div class="sc-type-row"><div>.bs-section<span>14 / 600</span></div><div class="bs-section">Section inside a page</div></div>
+      <div class="sc-type-row"><div>.bs-body<span>14 / 400 / fg-2 / 68ch</span></div><div class="bs-body">Sentences say what happened and what it means: <b>56 alerts</b> reached a person in the last hour, out of 699.</div></div>
+      <div class="sc-type-row"><div>.bs-control<span>13 / 500</span></div><div class="bs-control">Buttons, tabs, rows, menu items</div></div>
+      <div class="sc-type-row"><div>.bs-meta<span>12 / 400 / fg-3</span></div><div class="bs-meta">Updated 4 min ago · 28 Sept</div></div>
+      <div class="sc-type-row"><div>.bs-micro<span>11 / 500 / fg-2</span></div><div class="bs-micro">Chips, key caps, axis labels</div></div>
+      <div class="sc-type-row"><div>.bs-id<span>mono 12 / fg-3</span></div><div class="bs-id">RUL-0435 · INC-40355</div></div>
+      <div class="sc-type-row"><div>.bs-stat<span>26 / 600 / -0.03em</span></div><div class="bs-stat">14,568</div></div>
+    </div>
+    <script type="text/plain" data-tw><!-- bastion.tailwind.css adds one type-* utility per style -->
+<h1 class="type-title">Page title</h1>
+<p class="type-lead">Opening paragraph with <b class="font-medium text-fg">the number</b>.</p>
+<p class="type-body">A sentence.</p>
+<span class="type-meta">Updated 4 min ago</span>
+<span class="type-id">RUL-0435</span>
+<span class="type-stat">14,568</span></script>
+    <ul class="sc-notes">
+      <li><b>Tracking tightens as size grows</b> (<code>letter-spacing</code>): 0 at 14px and below, -0.02em at 20px, -0.055em at 88px. Big type set at default spacing looks loose and cheap.</li>
+      <li><b><code>text-wrap: balance</code></b> evens out a heading's lines so you don't get one word dangling; <b><code>pretty</code></b> avoids a lonely last word in paragraphs.</li>
+      <li><b><code>font-variant-numeric: tabular-nums</code></b> makes every digit the same width, so numbers in a column line up and counters don't jiggle.</li>
+      <li><b><code>max-width: 68ch</code></b> stops body text at about 68 characters a line, the comfortable reading length.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ SCALES -->
+<section class="sc-chapter" id="scales" data-toc="Space and shape">
+  <div class="sc-kicker">Foundations</div>
+  <h2 class="bs-title">Space, shape and size</h2>
+  <p class="bs-lead">Everything sits on a scale. If a value isn't here, don't add it: pick the nearest step.</p>
+
+  <h3 class="bs-section sc-h3">Radius follows size</h3>
+  <p class="bs-body">The smaller the thing, the smaller the corner, and a child's corner is never bigger than its parent's.</p>
+  <div class="sc-example" data-sc-panes="">
+    <div class="sc-stage">
+      <div class="sc-scale">
+        <figure><div style="border-radius:var(--radius-xs)"></div>xs 4<br>key caps</figure>
+        <figure><div style="border-radius:var(--radius-sm)"></div>sm 6<br>menu items</figure>
+        <figure><div style="border-radius:var(--radius-md)"></div>md 7<br>tabs, nav</figure>
+        <figure><div style="border-radius:var(--radius-lg)"></div>lg 9<br>buttons, rows</figure>
+        <figure><div style="border-radius:var(--radius-xl)"></div>xl 10<br>menus, code</figure>
+        <figure><div style="border-radius:var(--radius-2xl)"></div>2xl 12<br>cards, toasts</figure>
+        <figure><div style="border-radius:var(--radius-3xl)"></div>3xl 14<br>glass, dialogs</figure>
+        <figure><div style="border-radius:var(--radius-pill)"></div>pill<br>badges, dots</figure>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="bs-section sc-h3">Control heights</h3>
+  <p class="bs-body">Dense, not cramped: 34px buttons and fields, 32px nav rows, 28px tabs.</p>
+  <div class="sc-example" data-sc-panes="">
+    <div class="sc-stage">
+      <div class="sc-scale sc-heights">
+        <figure><div style="height:18px"></div>18 kbd</figure>
+        <figure><div style="height:20px"></div>20 chip</figure>
+        <figure><div style="height:22px"></div>22 pill</figure>
+        <figure><div style="height:24px"></div>24 badge</figure>
+        <figure><div style="height:28px"></div>28 tab</figure>
+        <figure><div style="height:30px"></div>30 menu</figure>
+        <figure><div style="height:32px"></div>32 nav</figure>
+        <figure><div style="height:34px"></div>34 button</figure>
+        <figure><div style="height:38px"></div>38 palette</figure>
+        <figure><div style="height:52px"></div>52 bar</figure>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="bs-section sc-h3">Spacing</h3>
+  <p class="bs-body">Multiples of 2px. In practice: 8 inside a control, 10 between cards, 12 inside a row, 16 between groups, 32 between sections.</p>
+  <div class="sc-example" data-sc-panes="">
+    <div class="sc-stage">
+      <div class="sc-space">
+        <div><span>2</span><i style="width:2px"></i>tight: tabs in a row</div>
+        <div><span>6</span><i style="width:6px"></i>icon to its label</div>
+        <div><span>8</span><i style="width:8px"></i>inside a control</div>
+        <div><span>10</span><i style="width:10px"></i>between cards</div>
+        <div><span>12</span><i style="width:12px"></i>inside a row</div>
+        <div><span>16</span><i style="width:16px"></i>between groups</div>
+        <div><span>32</span><i style="width:32px"></i>between sections</div>
+        <div><span>28 40 48</span><i style="width:40px"></i>detail pane padding</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ MATERIALS -->
+<section class="sc-chapter" id="materials" data-toc="Materials">
+  <div class="sc-kicker">Foundations</div>
+  <h2 class="bs-title">Five materials</h2>
+  <p class="bs-lead">A surface is one of five things. Pick by what it <b>is</b>, not how you want it to look, and only floating things get a drop shadow.</p>
+  <div class="sc-example" data-css="materials">
+    <div class="sc-stage">
+      <div class="sc-materials">
+        <div class="sc-flat"><b>Flat</b>A rung of the ladder. Panes.</div>
+        <div class="bs-card"><b>Card</b>l3, lit top edge, ring.</div>
+        <div class="bs-well"><b>Well</b>Sunken. Tracks, metric strips.</div>
+        <div class="bs-raised"><b>Raised</b>Selected rows, active tabs.</div>
+        <div class="bs-glass"><b>Glass</b>Only for things that float.</div>
+      </div>
+    </div>
+    <script type="text/plain" data-tw><div class="surface-card px-4 py-3.5">Card</div>
+<div class="surface-well">Well</div>
+<div class="surface-raised">Raised</div>
+<div class="glass-bar">Glass</div>
+
+<!-- or written out in full: -->
+<div class="rounded-2xl bg-l3 inset-shadow-edge inset-ring inset-ring-line px-4 py-3.5">Card</div></script>
+    <ul class="sc-notes">
+      <li><b><code>box-shadow</code> can hold several shadows</b>, separated by commas. A card has two: <code>inset 0 1px 0</code> (a 1px line along the top, the "lit edge") and <code>inset 0 0 0 1px</code> (a 1px ring all round).</li>
+      <li><b><code>inset</code></b> draws the shadow inside the box. A 0-blur, 1px-spread inset shadow is a border that takes no space, so nothing shifts when it changes on hover or focus.</li>
+      <li><b>Wells are darker than their surroundings</b> (<code>rgba(0,0,0,0.3)</code> over the page), which reads as pressed in. Cards are lighter, which reads as lifted.</li>
+    </ul>
+  </div>
+
+  <h3 class="bs-section sc-h3">Glass, up close</h3>
+  <p class="bs-body">Glass is only glass when something's behind it. Thinner tint as the blur gets heavier: the palette is 60% with a 40px blur, menus 86% with 16px.</p>
+  <div class="sc-example" data-css="materials">
+    <div class="sc-stage" data-col>
+      <div class="sc-backdrop">
+        <div class="sc-backdrop-words" aria-hidden="true"><span>Incidents 3</span><span>Escalated 14</span><span>Caught 212</span><span>Change windows</span><span>Hindcast</span></div>
+        <div class="bs-glass"><span class="bs-pill" data-status="waiting">3 selected</span><span style="color:var(--fg-2)">Approve all three?</span><button class="bs-btn" data-variant="ghost">Cancel</button><button class="bs-btn" data-variant="primary">Approve <span class="bs-kbd">⌘↵</span></button></div>
+      </div>
+    </div>
+    <script type="text/plain" data-tw><div class="glass-bar flex items-center gap-2.5 py-2.5 pr-2.5 pl-4.5">
+  …
+</div>
+<!-- glass-bar = rounded-3xl bg-glass inset-shadow-glass ring-1 ring-line-2
+     shadow-(--shadow-float) backdrop-blur-[20px] backdrop-saturate-[1.2] --></script>
+    <ul class="sc-notes">
+      <li><b><code>backdrop-filter: blur(20px) saturate(1.2)</code></b> blurs whatever is <i>behind</i> the element, and lifts its colour a touch so the glass doesn't look muddy. It only shows through a background that's partly transparent: <code>rgba(24,24,24,0.78)</code>.</li>
+      <li><b>The ring is outside</b> (<code>0 0 0 1px</code>, not inset) on glass, so the edge sits on the blur rather than inside it.</li>
+      <li>People who turn on <b>Reduce transparency</b> get a solid <code>l4</code> instead. Try it in your OS settings.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ BUTTONS -->
+<section class="sc-chapter" id="buttons" data-toc="Buttons">
+  <div class="sc-kicker">Pieces</div>
+  <h2 class="bs-title">Buttons</h2>
+  <p class="bs-lead">One shape, one press, four levels of loudness. <b>Primary</b> is the one action the screen exists for. <b>Secondary</b> (no variant) is every other button. <b>Ghost</b> is cancel and toolbars. <b>Danger</b> is a wash, never a solid red block.</p>
+  <div class="sc-example" data-css="button">
+    <div class="sc-stage">
+      <button class="bs-btn" data-variant="primary">Approve <span class="bs-kbd">A</span></button>
+      <button class="bs-btn">Edit rule <span class="bs-kbd">E</span></button>
+      <button class="bs-btn" data-variant="ghost">Cancel</button>
+      <button class="bs-btn" data-variant="danger"><svg data-icon="trash"></svg>Delete</button>
+      <button class="bs-btn" data-size="sm"><svg data-icon="plus"></svg>New</button>
+      <button class="bs-btn" disabled>Disabled</button>
+      <button class="bs-icon-btn" aria-label="More"><svg data-icon="more"></svg></button>
+      <a class="bs-link" href="#buttons">View all 11</a>
+    </div>
+    <script type="text/plain" data-tw><button class="inline-flex h-8.5 items-center gap-2 rounded-lg bg-primary pr-2.5 pl-3.5 text-sm font-medium text-primary-fg transition-[scale,background-color] duration-150 ease-out hover:bg-primary-hover active:scale-[0.97]">
+  Approve <kbd class="…">A</kbd>
+</button>
+
+<button class="inline-flex h-8.5 items-center gap-2 rounded-lg bg-l4 px-3.5 text-sm font-medium text-fg inset-ring inset-ring-line-2 transition-[scale,background-color] duration-150 ease-out hover:bg-l5 active:scale-[0.97]">
+  Edit rule
+</button>
+
+<button class="… text-fg-2 hover:bg-l3 hover:text-fg">Cancel</button>
+
+<button class="… bg-red-wash text-danger-fg inset-ring inset-ring-red/35 hover:bg-red/14">
+  Delete
+</button></script>
+    <ul class="sc-notes">
+      <li><b><code>:active</code> + <code>transform: scale(0.97)</code></b> shrinks the button while it's held. It's the cheapest way to make a click feel physical. Icon buttons press to 0.95 because they're small.</li>
+      <li><b>Transition only what changes</b> (<code>transform</code>, <code>background-color</code>), each with its own timing. <code>transition: all</code> animates things you didn't mean to.</li>
+      <li><b><code>color-mix(in srgb, var(--red) 35%, transparent)</code></b> makes a 35% red from the token, so light and dark each get their own red without new tokens.</li>
+      <li><b><code>@media (hover: hover) and (pointer: fine)</code></b> keeps hover styles off touch screens, where they stick after a tap.</li>
+      <li><b><code>:has(&gt; .bs-kbd:last-child)</code></b> lets the button tighten its right padding when a key cap sits inside, with no extra class.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ LABELS -->
+<section class="sc-chapter" id="labels" data-toc="Status labels">
+  <div class="sc-kicker">Pieces</div>
+  <h2 class="bs-title">Dots, pills, badges, chips, keys</h2>
+  <p class="bs-lead">From loudest to quietest. All of them carry a word or an icon alongside the colour, because status is never colour alone.</p>
+  <div class="sc-example" data-css="status">
+    <div class="sc-stage">
+      <span class="bs-dot" data-status="active"></span>
+      <span class="bs-dot" data-status="waiting"></span>
+      <span class="bs-dot" data-status="danger"></span>
+      <span class="bs-dot" data-status="inactive"></span>
+      <span class="bs-dot" data-status="active" data-hollow></span>
+      <span class="bs-pill" data-status="active">Active</span>
+      <span class="bs-pill" data-status="waiting">Proposed</span>
+      <span class="bs-pill" data-status="warning">Overdue</span>
+      <span class="bs-pill" data-status="danger">Incident</span>
+      <span class="bs-badge"><span class="bs-dot" data-status="active"></span>Suppressing</span>
+      <span class="bs-badge"><span class="bs-dot" data-status="inactive"></span>Off</span>
+      <span class="bs-chip">staging</span>
+      <span class="bs-chip" data-status="warning">Low confidence</span>
+    </div>
+    <script type="text/plain" data-tw><span class="size-2 rounded-full bg-green ring-3 ring-green/14"></span>
+
+<span class="inline-flex h-5.5 items-center rounded-full bg-amber/10 px-2 text-xs font-medium text-amber inset-ring inset-ring-amber/22">
+  Proposed
+</span>
+
+<span class="inline-flex h-6 items-center gap-1.5 rounded-full bg-l3 px-2.5 text-xs font-medium text-fg-2 inset-ring inset-ring-line">
+  <span class="size-1.5 rounded-full bg-green"></span>Suppressing
+</span>
+
+<span class="inline-flex h-5 items-center rounded-full bg-tint px-2 text-[11px] font-medium text-fg-2">staging</span></script>
+    <ul class="sc-notes">
+      <li><b>One custom property, every status.</b> <code>[data-status='active'] { --status: var(--green) }</code> sets a variable; each piece paints with <code>var(--status)</code>. A new status is one line, not a new class per piece.</li>
+      <li><b><code>:where()</code></b> wraps each piece's default status so it has zero specificity, and any <code>data-status</code> beats it no matter where it sits in the file.</li>
+      <li><b>The pill formula:</b> the colour at 10% fill, 22% ring, 100% text. The halo on a dot is <code>0 0 0 3px</code> at 14%: a shadow with spread and no blur is a crisp ring.</li>
+      <li><b>Hollow</b> (<code>inset 0 0 0 1.5px</code>) means "not yet": off, scheduled, suggested.</li>
+    </ul>
+  </div>
+  <div class="sc-example" data-css="kbd">
+    <div class="sc-stage">
+      <span class="bs-kbd">⌘</span><span class="bs-kbd">K</span>
+      <span class="bs-kbd">/</span>
+      <span class="bs-kbd">J</span><span class="bs-kbd">K</span>
+      <span class="bs-kbd">Esc</span>
+      <span class="bs-kbd">⌘↵</span>
+    </div>
+    <script type="text/plain" data-tw><kbd class="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-xs bg-tint px-1 text-[11px] font-medium text-fg-2 inset-ring inset-ring-line">K</kbd></script>
+    <ul class="sc-notes">
+      <li>Every primary action has a single key, and the key is shown on the control. <b>A shortcut that exists but isn't shown doesn't exist.</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ TABS -->
+<section class="sc-chapter" id="tabs" data-toc="Tabs">
+  <div class="sc-kicker">Pieces</div>
+  <h2 class="bs-title">Tabs and segmented control</h2>
+  <p class="bs-lead">Bare tabs switch <b>what you're looking at</b>. A segmented track switches a <b>mode</b>, like a time range.</p>
+  <div class="sc-example" data-css="tabs">
+    <div class="sc-stage" data-col style="align-items:flex-start;gap:18px">
+      <div class="bs-tabs" role="tablist" data-sc-tabs>
+        <button class="bs-tab" role="tab" aria-selected="true">All <span class="bs-count">128</span></button>
+        <button class="bs-tab" role="tab" aria-selected="false">Proposed <span class="bs-count">4</span></button>
+        <button class="bs-tab" role="tab" aria-selected="false">Active <span class="bs-count">97</span></button>
+        <button class="bs-tab" role="tab" aria-selected="false">Inactive <span class="bs-count">27</span></button>
+      </div>
+      <div class="bs-segmented" role="tablist" data-sc-tabs>
+        <button class="bs-tab" role="tab" aria-selected="false">24h</button>
+        <button class="bs-tab" role="tab" aria-selected="true">7d</button>
+        <button class="bs-tab" role="tab" aria-selected="false">30d</button>
+        <button class="bs-tab" role="tab" aria-selected="false">90d</button>
+      </div>
+    </div>
+    <script type="text/plain" data-tw><div class="flex gap-0.5" role="tablist">
+  <button role="tab" aria-selected="true"
+    class="inline-flex h-7 items-center gap-1.5 rounded-md px-2.25 text-sm font-medium text-fg-3 hover:text-fg-2
+           aria-selected:surface-raised aria-selected:text-fg">
+    All <span class="text-xs font-normal tabular-nums">128</span>
+  </button>
+</div>
+
+<div class="surface-well inline-flex gap-0.5 p-0.5" role="tablist">…</div></script>
+    <ul class="sc-notes">
+      <li><b>State lives in attributes</b> (<code>aria-selected="true"</code>), and the CSS selects on them. The same attribute tells a screen reader which tab is chosen, so the look and the meaning can't disagree.</li>
+      <li>The chosen tab uses <code>--chip</code>: the raised rung in dark, a white chip with a hairline shadow in light. One token, two looks.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ FIELDS -->
+<section class="sc-chapter" id="fields" data-toc="Fields">
+  <div class="sc-kicker">Pieces</div>
+  <h2 class="bs-title">Fields</h2>
+  <p class="bs-lead">Search boxes are card coloured with a <code>/</code> key. Text fields are <b>wells</b>, sunken, with a stronger ring because the edge is the whole shape. Focus is a brighter ring plus a soft glow.</p>
+  <div class="sc-example" data-css="fields">
+    <div class="sc-stage" data-col style="max-width:520px">
+      <label class="bs-search"><svg data-icon="search"></svg><input placeholder="Search rules, IDs, services" aria-label="Search"><span class="bs-kbd">/</span></label>
+      <div class="bs-field">
+        <label for="sc-name">Rule name</label>
+        <input class="bs-input" id="sc-name" value="Disk pressure on batch nodes">
+        <span class="bs-field-hint">What it matches, in plain words.</span>
+      </div>
+      <div class="bs-field">
+        <label for="sc-reason">Reason</label>
+        <textarea class="bs-textarea" id="sc-reason" aria-invalid="true" placeholder="Why approve this rule?">Looks fine</textarea>
+        <span class="bs-field-error">Say why in at least 12 characters, so the audit log means something.</span>
+      </div>
+    </div>
+    <script type="text/plain" data-tw><label class="flex h-8.5 items-center gap-2 rounded-lg bg-l3 pr-2 pl-2.75 text-fg-3 inset-ring inset-ring-line focus-within:inset-ring-line-3 focus-within:ring-3 focus-within:ring-focus-glow">
+  <svg class="size-[15px]">…</svg>
+  <input class="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-fg-3" placeholder="Search">
+  <kbd>/</kbd>
+</label>
+
+<input class="h-8.5 w-full rounded-lg bg-well px-2.75 text-sm text-fg outline-none inset-ring inset-ring-line-2 placeholder:text-fg-3 focus:inset-ring-line-3 focus:ring-3 focus:ring-focus-glow aria-invalid:inset-ring-red/60"></script>
+    <ul class="sc-notes">
+      <li><b><code>:focus-within</code></b> matches the label when anything inside it has focus, so the whole search box lights up when you type in its input.</li>
+      <li><b>Focus on a field is a glow</b> (<code>0 0 0 3px var(--focus-glow)</code>), not an outline. Buttons get the outline; fields already have an edge to brighten.</li>
+      <li><b><code>aria-invalid="true"</code></b> both styles the field red and tells assistive tech it's wrong. Errors sit beside the field and say what to do.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ ROWS -->
+<section class="sc-chapter" id="rows" data-toc="Lists and nav">
+  <div class="sc-kicker">Pieces</div>
+  <h2 class="bs-title">List rows and navigation</h2>
+  <p class="bs-lead">A row is a status dot, a name over a mono ID and meta line, and a number on the right. Selected reads brightest <b>without colour</b>: a raised chip, and the name goes up to <code>fg</code>.</p>
+  <div class="sc-example" data-css="rows">
+    <div class="sc-stage" data-level="1" style="align-items:flex-start;gap:28px">
+      <div style="width:min(340px,100%)" data-sc-select>
+        <button class="bs-row" aria-selected="true"><span class="bs-dot" data-status="waiting"></span><span class="bs-truncate"><span class="bs-row-name">Disk pressure on batch nodes</span><span class="bs-row-meta"><span class="bs-id">RUL-0447</span>2h ago</span></span><span class="bs-row-value">94%</span></button>
+        <button class="bs-row" aria-selected="false"><span class="bs-dot" data-status="active"></span><span class="bs-truncate"><span class="bs-row-name">Flapping health checks</span><span class="bs-row-meta"><span class="bs-id">RUL-0435</span>Since 28 Sept</span></span><span class="bs-row-value">88%</span></button>
+        <button class="bs-row" aria-selected="false"><span class="bs-dot" data-status="inactive"></span><span class="bs-truncate"><span class="bs-row-name">Queue depth during deploys</span><span class="bs-row-meta"><span class="bs-id">RUL-0428</span>Off</span></span><span class="bs-row-value">61%</span></button>
+      </div>
+      <nav class="bs-nav" style="width:220px" aria-label="Example">
+        <a class="bs-nav-item" aria-current="page" href="#rows"><svg data-icon="home"></svg>Home</a>
+        <div class="bs-nav-label">Live</div>
+        <a class="bs-nav-item" href="#rows"><svg data-icon="activity"></svg>Incidents</a>
+        <a class="bs-nav-item" href="#rows"><svg data-icon="layers"></svg>Rules<span class="bs-count">4 waiting</span></a>
+      </nav>
+    </div>
+    <script type="text/plain" data-tw><button aria-selected="true"
+  class="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg py-2.5 pr-2.5 pl-3 text-left hover:bg-l3 aria-selected:surface-raised">
+  <span class="size-2 rounded-full bg-amber ring-3 ring-amber/14"></span>
+  <span class="min-w-0 truncate">
+    <span class="block text-sm font-medium text-row-name in-aria-selected:text-fg">Disk pressure</span>
+    <span class="text-xs text-fg-3"><span class="type-id">RUL-0447</span> 2h ago</span>
+  </span>
+  <span class="text-sm font-medium tabular-nums text-fg-2">94%</span>
+</button>
+
+<a aria-current="page" class="flex h-8 items-center gap-2.5 rounded-md px-2 text-sm text-fg-2 hover:bg-l3 hover:text-fg aria-[current=page]:bg-chip aria-[current=page]:font-medium aria-[current=page]:text-fg">Home</a></script>
+    <ul class="sc-notes">
+      <li><b><code>grid-template-columns: auto minmax(0, 1fr) auto</code></b>: the dot and number take what they need, the middle takes the rest. <code>minmax(0, …)</code> lets the middle shrink below its content, which is what lets the name truncate.</li>
+      <li><b>Truncating needs three things:</b> <code>overflow: hidden</code>, <code>text-overflow: ellipsis</code>, <code>white-space: nowrap</code>, and a parent that allows shrinking (<code>min-width: 0</code>).</li>
+      <li><b>Unselected names are <code>row-name</code></b>, a shade under <code>fg</code>, so the selected one stands out by a step of brightness instead of a colour.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ CARDS -->
+<section class="sc-chapter" id="cards" data-toc="Cards and numbers">
+  <div class="sc-kicker">Pieces</div>
+  <h2 class="bs-title">Cards, numbers and callouts</h2>
+  <p class="bs-lead">A label small and quiet, a number big and tight. When a number is a problem, <b>only the number</b> changes colour.</p>
+  <div class="sc-example" data-css="stat">
+    <div class="sc-stage" data-col>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;width:100%">
+        <div class="bs-card" style="display:grid;gap:6px"><span class="bs-stat-label">Reached a person</span><span class="bs-stat">56</span><span class="bs-meta">of 699 in the last hour</span></div>
+        <div class="bs-card" style="display:grid;gap:6px"><span class="bs-stat-label">Confidence</span><span class="bs-stat">94%</span><div class="bs-meter" style="margin-top:4px"><span style="--value:.94"></span></div></div>
+        <div class="bs-card" style="display:grid;gap:6px"><span class="bs-stat-label">Missed incidents</span><span class="bs-stat" data-status="danger">2</span><span class="bs-meta">would have been hidden</span></div>
+      </div>
+      <div class="bs-metric-well">
+        <div><b>312</b><span>Hidden</span></div>
+        <div><b>41</b><span>Escalated</span></div>
+        <div data-status="danger"><b>2</b><span>Missed</span></div>
+        <div><b>14 min</b><span>Median</span></div>
+      </div>
+    </div>
+    <script type="text/plain" data-tw><div class="surface-card grid gap-1.5 px-4 py-3.5">
+  <span class="text-xs font-medium text-fg-3">Confidence</span>
+  <span class="type-stat">94%</span>
+  <div class="h-1 overflow-hidden rounded-xs bg-tint-2">
+    <span class="block h-full origin-left bg-fg" style="scale: .94 1"></span>
+  </div>
+</div>
+
+<div class="surface-well flex min-h-10 divide-x divide-line">
+  <div class="px-3.5 py-1"><b class="text-[15px] font-semibold">312</b> <span class="text-[11px] text-fg-3">Hidden</span></div>
+</div></script>
+    <ul class="sc-notes">
+      <li><b>The meter scales, it doesn't resize.</b> <code>transform: scaleX(var(--value))</code> with <code>transform-origin: left</code> grows the bar from its left end. Transforms are cheap to animate; <code>width</code> makes the browser lay out the page again every frame.</li>
+      <li><b>Pass numbers into CSS</b> with an inline custom property: <code>style="--value: .94"</code>. The CSS decides what to do with it.</li>
+    </ul>
+  </div>
+  <div class="sc-example" data-css="callout">
+    <div class="sc-stage" data-col>
+      <div class="bs-callout" data-tone="danger"><svg data-icon="alert"></svg><div><strong>This rule would have hidden a real incident</strong>INC-40355 on 14 Sept matched it. Tighten the match before approving.</div></div>
+      <div class="bs-callout" data-tone="warning"><svg data-icon="alert"></svg><div><strong>Overriding a safety check</strong>Hold the button for two seconds to confirm.</div></div>
+      <div class="bs-callout"><svg data-icon="info"></svg><div><strong>Nothing has changed yet</strong>Approving turns the rule on for everyone on shift.</div></div>
+    </div>
+    <script type="text/plain" data-tw><div role="alert" class="flex items-start gap-2.5 rounded-xl bg-red-wash px-3.5 py-[11px] text-sm text-red-text inset-ring inset-ring-red/20">
+  <svg class="mt-0.5 size-4 shrink-0 text-red">…</svg>
+  <div><strong class="block font-semibold text-red-strong">Title</strong>Sentence.</div>
+</div></script>
+  </div>
+  <div class="sc-example" data-css="code">
+    <div class="sc-stage" data-col>
+      <pre class="bs-code">service = <b>"batch-*"</b>
+metric  = <b>disk_used_percent</b>
+above   = <b>85</b> for <b>10m</b>
+except  = <b>change_window</b></pre>
+    </div>
+    <script type="text/plain" data-tw><pre class="overflow-x-auto rounded-xl bg-l1 px-4 py-3.5 font-mono text-[12.5px] leading-[1.85] text-fg-3 inset-ring inset-ring-line [&_b]:font-normal [&_b]:text-code-val">…</pre></script>
+  </div>
+  <div class="sc-example" data-css="table">
+    <div class="sc-stage" data-col>
+      <div class="bs-table-wrap">
+        <table class="bs-table">
+          <thead><tr><th>Service</th><th>Owner</th><th data-num>Alerts</th><th data-num>Paged</th></tr></thead>
+          <tbody>
+            <tr><td>batch-runner</td><td>Data platform</td><td data-num>14,568</td><td data-num>212</td></tr>
+            <tr><td>edge-gateway</td><td>Networking</td><td data-num>3,104</td><td data-num>41</td></tr>
+            <tr><td>billing-api</td><td>Payments</td><td data-num>699</td><td data-num>56</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <script type="text/plain" data-tw><div class="overflow-x-auto rounded-2xl bg-l3 inset-ring inset-ring-line">
+  <table class="w-full text-sm">
+    <th class="px-3 py-2 text-left text-xs font-normal text-fg-3">Service</th>
+    <td class="border-t border-line px-3 py-2 text-fg-2">batch-runner</td>
+    <td class="border-t border-line px-3 py-2 text-right text-fg-2 tabular-nums">14,568</td>
+  </table>
+</div></script>
+  </div>
+</section>
+
+<!-- ============================================================ FLOATING -->
+<section class="sc-chapter" id="floating" data-toc="Menus and overlays">
+  <div class="sc-kicker">Pieces</div>
+  <h2 class="bs-title">Menus, tooltips, toasts, dialogs, palette</h2>
+  <p class="bs-lead">Things that float. Menus, toasts and the palette are glass. Tooltips and dialogs are <b>solid</b>: tiny text and big decisions both need a steady background.</p>
+  <div class="sc-example" data-css="floating">
+    <div class="sc-stage" data-level="1" style="align-items:flex-start;gap:24px">
+      <div class="bs-menu" role="menu" aria-label="Rule actions">
+        <button class="bs-menu-item" role="menuitem"><svg data-icon="pencil"></svg>Edit rule<span class="bs-kbd">E</span></button>
+        <button class="bs-menu-item" role="menuitem" data-highlighted><svg data-icon="copy"></svg>Duplicate</button>
+        <button class="bs-menu-item" role="menuitem"><svg data-icon="calendar"></svg>Schedule…</button>
+        <div class="bs-menu-sep" role="separator"></div>
+        <button class="bs-menu-item" role="menuitem" style="color:var(--danger-fg)"><svg data-icon="trash" style="color:inherit"></svg>Delete</button>
+      </div>
+      <div style="display:grid;gap:16px">
+        <div class="bs-tooltip" role="tooltip"><b>Week 41</b> · 212 caught, 41 escalated</div>
+        <div class="bs-toast" role="status"><span class="bs-toast-mark"><svg data-icon="check"></svg></span><div><strong>RUL-0447 approved</strong><p>Suppressing from now. Reason saved to the audit log.</p></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="bs-btn" data-sc-toast>Show a toast</button>
+          <button class="bs-btn" data-sc-dialog>Open a dialog</button>
+        </div>
+      </div>
+    </div>
+    <script type="text/plain" data-tw><div role="menu" class="glass-menu min-w-45 p-1">
+  <button role="menuitem" class="flex h-7.5 w-full items-center gap-2 rounded-sm px-2 text-sm font-medium text-fg-2 hover:bg-tint-2 hover:text-fg data-highlighted:bg-tint-2">Edit rule</button>
+  <div class="my-1 h-px bg-line"></div>
+</div>
+
+<div role="tooltip" class="surface-tip px-2.75 py-2.25 text-xs text-fg-2">…</div>
+<div role="status" class="glass-toast flex w-85 gap-2.5 px-3.5 py-3 text-sm">…</div>
+<dialog class="surface-dialog w-120 p-5 backdrop:bg-overlay">…</dialog></script>
+    <ul class="sc-notes">
+      <li><b>Text on glass goes one weight heavier</b> (500), so it holds up against whatever blurs through.</li>
+      <li><b>The native <code>&lt;dialog&gt;</code></b> with <code>showModal()</code> gives you focus trapping, <code>Esc</code> to close and a <code>::backdrop</code> to dim the page, with no library. The dim is plain: blur belongs to the thing floating, never the page behind.</li>
+      <li><b><code>@starting-style</code></b> (on <code>.bs-arrive</code>) says what a new element looks like on its very first frame, so it can transition in from there: up 8px, 1% smaller, a 4px blur, invisible.</li>
+    </ul>
+  </div>
+  <div class="sc-example" data-css="floating">
+    <div class="sc-stage" data-level="0" style="justify-content:center;padding:36px 16px">
+      <div class="bs-palette" role="dialog" aria-label="Command palette">
+        <input class="bs-palette-input" placeholder="Type a command or search" aria-label="Command">
+        <div class="bs-palette-list" role="listbox">
+          <div class="bs-palette-group">Go to</div>
+          <div class="bs-palette-item" role="option" aria-selected="true"><svg data-icon="layers"></svg>Rules<span class="bs-kbd">G</span><span class="bs-kbd" style="margin-left:2px">R</span></div>
+          <div class="bs-palette-item" role="option"><svg data-icon="activity"></svg>Incidents<span class="bs-kbd">G</span><span class="bs-kbd" style="margin-left:2px">I</span></div>
+          <div class="bs-palette-group">Actions</div>
+          <div class="bs-palette-item" role="option"><svg data-icon="sun"></svg>Switch to light theme</div>
+        </div>
+      </div>
+    </div>
+    <script type="text/plain" data-tw><div class="glass-palette w-155 overflow-hidden">
+  <input class="h-13 w-full border-b border-line bg-transparent px-4.5 text-[15px] outline-none placeholder:text-fg-3">
+  <div class="p-1.5">
+    <div class="flex h-9.5 items-center gap-2.5 rounded-lg px-2.5 text-base font-medium text-fg-2 aria-selected:bg-tint-2 aria-selected:text-fg">Rules</div>
+  </div>
+</div></script>
+    <ul class="sc-notes">
+      <li>The palette is the thinnest glass (60%) with the heaviest blur (<code>blur(40px) saturate(1.8)</code>). It opens with <b>no animation at all</b>: it's used a hundred times a day, so it must feel instant.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ HOLD -->
+<section class="sc-chapter" id="hold" data-toc="Hold to confirm">
+  <div class="sc-kicker">Pieces</div>
+  <h2 class="bs-title">Hold to confirm</h2>
+  <p class="bs-lead">For overriding a safety check. Press and hold for two seconds. Let go early and it snaps back.</p>
+  <div class="sc-example" data-css="hold">
+    <div class="sc-stage">
+      <button class="bs-hold" id="sc-hold">Hold to override<span class="bs-hold-fill" aria-hidden="true">Hold to override</span></button>
+      <button class="bs-btn" data-variant="ghost" data-size="sm" id="sc-hold-reset">Reset</button>
+    </div>
+    <script type="text/plain" data-tw><!-- The reveal needs a pseudo-state, so it stays as CSS (.bs-hold in bastion.css).
+     bastion.js wires every .bs-hold and fires a "confirm" event. --></script>
+    <ul class="sc-notes">
+      <li><b><code>clip-path: inset(0 100% 0 0)</code></b> cuts the solid copy away from the right, all of it. Transitioning to <code>inset(0 0 0 0)</code> reveals it left to right.</li>
+      <li><b>Linear on the way in</b> (2000ms, it's a timer, so it should move at a steady pace), <b>ease-out on the way back</b> (200ms). Two transitions, chosen by which rule is active.</li>
+      <li>Space and Enter work too: keyboard holds are real holds.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ LOADING -->
+<section class="sc-chapter" id="loading" data-toc="Loading">
+  <div class="sc-kicker">Pieces</div>
+  <h2 class="bs-title">Waiting: sheen and beam</h2>
+  <p class="bs-lead">What's known shows at once. A soft shape stands wherever fetched content will land, <b>cut to its size</b>, so nothing jumps when it arrives, and one band of light crosses them all together.</p>
+  <div class="sc-example" data-css="loading">
+    <div class="sc-stage" data-col>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;width:100%">
+        <div style="display:grid;gap:10px">
+          <span class="bs-skel" style="width:60%;height:14px"></span>
+          <span class="bs-skel" style="width:90%"></span>
+          <span class="bs-skel" style="width:75%"></span>
+          <span class="bs-skel" data-shape="pill" style="width:72px;height:22px"></span>
+        </div>
+        <span class="bs-skel" data-shape="card" style="height:110px"></span>
+      </div>
+      <div class="bs-metric-well" style="max-width:420px">
+        <span class="bs-beam" data-active></span>
+        <div><b>…</b><span>Hidden</span></div>
+        <div><b>…</b><span>Escalated</span></div>
+        <div><b>…</b><span>Missed</span></div>
+        <div style="justify-content:center"><span>Backtesting 30 days</span></div>
+      </div>
+    </div>
+    <script type="text/plain" data-tw><!-- The band is a pseudo-element, so the shape stays a Bastion class; size it with utilities. -->
+<span class="bs-skel h-3.5 w-3/5"></span>
+<span class="bs-skel h-28" data-shape="card"></span></script>
+    <ul class="sc-notes">
+      <li><b>One band for the whole page.</b> Each shape's <code>::after</code> is as wide as the window and shifted left by the shape's own position (<code>--sheen-x</code>, set by <code>bastion.js</code>). They're all windows onto one light.</li>
+      <li><b>The beam</b> is a 1px ring made by two masks, one cut out of the other (<code>mask-composite: exclude</code>), and a streak that follows the box's outline with <code>offset-path: border-box</code>. It always marks a state that ends, never decoration.</li>
+      <li>With <b>reduced motion</b> the band stops and the shapes gently breathe instead; the beam disappears and the label carries the state.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ MOTION -->
+<section class="sc-chapter" id="motion" data-toc="Motion">
+  <div class="sc-kicker">Behaviour</div>
+  <h2 class="bs-title">Motion</h2>
+  <p class="bs-lead">Short and answering. Interface transitions stay between <b>120 and 240ms</b> and ease out, so the screen moves the instant you act and settles gently.</p>
+  <div class="sc-example" data-sc-panes="">
+    <div class="sc-stage" data-col>
+      <div class="sc-curves" id="sc-curves">
+        <div class="sc-curve"><div class="bs-section">Ease out</div><div class="bs-meta">cubic-bezier(0.23, 1, 0.32, 1). Almost everything.</div><div class="sc-track" style="--curve:var(--ease-out)"><i></i></div></div>
+        <div class="sc-curve"><div class="bs-section">In-out</div><div class="bs-meta">cubic-bezier(0.77, 0, 0.175, 1). A to B on screen.</div><div class="sc-track" style="--curve:var(--ease-in-out)"><i></i></div></div>
+        <div class="sc-curve"><div class="bs-section">Drawer</div><div class="bs-meta">cubic-bezier(0.32, 0.72, 0, 1). Sheets and drawers.</div><div class="sc-track" style="--curve:var(--ease-drawer)"><i></i></div></div>
+        <div class="sc-curve"><div class="bs-section">Linear</div><div class="bs-meta">Only for timers and steady travel.</div><div class="sc-track" style="--curve:linear"><i></i></div></div>
+      </div>
+      <div><button class="bs-btn" id="sc-play">Play the curves</button></div>
+    </div>
+  </div>
+  <table class="sc-table">
+    <thead><tr><th>Duration</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>120ms</td><td>Row hover</td></tr>
+      <tr><td>150ms</td><td>Colour changes</td></tr>
+      <tr><td>160ms</td><td>Press (scale to 0.97)</td></tr>
+      <tr><td>200ms</td><td>Panels, theme switch</td></tr>
+      <tr><td>220ms</td><td>Something arriving</td></tr>
+      <tr><td>240ms</td><td>Shell columns</td></tr>
+      <tr><td>420ms</td><td>Data only: a chart morphing to new figures</td></tr>
+    </tbody>
+  </table>
+  <ul class="sc-list">
+    <li><b>Only <code>transform</code>, <code>opacity</code>, <code>filter</code> and colour animate.</b> They don't make the browser lay the page out again.</li>
+    <li><b>Keyboard-opened things appear instantly;</b> pointer-opened things animate.</li>
+    <li><b>Reduced motion</b> removes movement. A short fade may stay.</li>
+    <li>Data stories (a chart drawing itself, a journey) may run longer, once per load.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ CHARTS -->
+<section class="sc-chapter" id="charts" data-toc="Charts">
+  <div class="sc-kicker">Behaviour</div>
+  <h2 class="bs-title">Charts</h2>
+  <p class="bs-lead">No chart library. Bars are divs, lines are SVG, all drawn with the same tokens. One grey ramp, brightest for what matters, and <b>at most one series</b> takes a status colour.</p>
+  <div class="sc-example" data-css="charts">
+    <div class="sc-stage" data-col>
+      <div class="bs-bars" id="sc-bars" aria-label="Alerts per week">
+        <span class="bs-bar" style="--value:.42"></span>
+        <span class="bs-bar" style="--value:.55"></span>
+        <span class="bs-bar" style="--value:.38"></span>
+        <span class="bs-bar" style="--value:.71"></span>
+        <span class="bs-bar" style="--value:.6"></span>
+        <span class="bs-bar" style="--value:.48"></span>
+        <span class="bs-bar" style="--value:.83"></span>
+        <span class="bs-bar" data-current style="--value:.66"></span>
+      </div>
+      <div class="bs-legend"><span><i style="--swatch:var(--fg)"></i>This week</span><span><i style="--swatch:var(--tone-4)"></i>Earlier</span></div>
+      <div><button class="bs-btn" data-size="sm" id="sc-shuffle">New figures</button></div>
+    </div>
+    <script type="text/plain" data-tw><div class="flex h-30 items-end gap-1.5 shadow-[inset_0_-1px_0_var(--line-3)]">
+  <span class="h-full flex-1 origin-bottom rounded-t-[2px] bg-tone-4 transition-transform duration-[420ms] ease-in-out" style="scale: 1 .42"></span>
+  <span class="h-full flex-1 origin-bottom rounded-t-[2px] bg-fg" style="scale: 1 .66"></span>
+</div></script>
+    <ul class="sc-notes">
+      <li><b>When the figures change, the chart morphs</b>, it doesn't redraw. Press <i>New figures</i>: each bar's <code>scaleY</code> tweens over 420ms on the in-out curve.</li>
+      <li>Label directly, keep a legend of 8px squares, and offer a table of the same numbers. The grey ramp is an <b>order</b>, not a set of unrelated categories, so keep to three series at most.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ VOICE + A11Y -->
+<section class="sc-chapter" id="voice" data-toc="Voice and access">
+  <div class="sc-kicker">Behaviour</div>
+  <h2 class="bs-title">Voice and accessibility</h2>
+  <div class="sc-grid-2" style="margin-top:20px">
+    <div class="bs-card"><div class="bs-card-title">Voice</div>
+      <ul class="sc-list" style="margin-top:8px;font-size:13px">
+        <li>Plain sentences that say what happened and what it means.</li>
+        <li>Sentence case everywhere. No exclamation marks. British spelling.</li>
+        <li>Labels are nouns ("Confidence"); buttons are verbs ("Approve").</li>
+        <li>IDs are mono (<code>RUL-0435</code>). Dates are <code>28 Sept</code>. Durations <code>14 min</code>, <code>1h 21m</code>. Big numbers <code>14,568</code>.</li>
+      </ul>
+    </div>
+    <div class="bs-card"><div class="bs-card-title">Accessibility</div>
+      <ul class="sc-list" style="margin-top:8px;font-size:13px">
+        <li>Anything pressable shows a 2px <code>focus-ring</code> outline on <code>:focus-visible</code>. Tab through this page to see it.</li>
+        <li>Reduce transparency and Increase contrast turn glass solid; more contrast also lifts <code>fg-2</code>, <code>fg-3</code> and the lines.</li>
+        <li>Status is never colour alone: always a word, an icon or a shape.</li>
+        <li><code>fg</code> on the page is 16.3:1, <code>fg-2</code> 7.5:1, <code>fg-3</code> 4.0:1, so <code>fg-3</code> is for labels only.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="bs-section sc-h3">Do and don't</h3>
+  <div class="sc-dos">
+    <div class="bs-card"><span class="bs-pill" data-status="active">Do</span>
+      <ul>
+        <li>Use a token for every colour, including inside washes.</li>
+        <li>Step up exactly one rung to lift.</li>
+        <li>Draw edges as inset <code>box-shadow</code>, dividers as a 1px <code>line</code> border.</li>
+        <li>Give every primary action a key, and show it.</li>
+        <li>Keep one primary button per view.</li>
+      </ul>
+    </div>
+    <div class="bs-card"><span class="bs-pill" data-status="danger">Don't</span>
+      <ul>
+        <li>Use colour for anything that isn't a status. No blue links, no brand tint.</li>
+        <li>Put a drop shadow on anything that sits on the page.</li>
+        <li>Use weight 700, uppercase labels or letter-spaced caps.</li>
+        <li>Blur the page behind a dialog, or animate the palette.</li>
+        <li>Add a radius, height or font size that isn't in the scale.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ START -->
+<section class="sc-chapter" id="start" data-toc="Use it">
+  <div class="sc-kicker">Use it</div>
+  <h2 class="bs-title">Start a page with Bastion</h2>
+  <p class="bs-lead">Everything lives in <code>~/Developer/projects/bastion</code>. Plain CSS needs no build step; Tailwind needs one import.</p>
+
+  <h3 class="bs-section sc-h3">Plain HTML and CSS</h3>
+  <p class="bs-body">Copy <code>bastion.css</code>, <code>bastion.js</code> and the <code>fonts</code> folder into your project.</p>
+  <div class="sc-example">
+    <pre class="sc-code" data-lang="html" style="padding-top:16px">&lt;!doctype html&gt;
+&lt;html lang="en-GB" data-theme="dark"&gt;  &lt;!-- or "light" --&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;link rel="stylesheet" href="bastion.css"&gt;
+  &lt;script src="bastion.js" defer&gt;&lt;/script&gt;  &lt;!-- only for hold-to-confirm and the sheen --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="bs-detail"&gt;
+    &lt;h1 class="bs-title"&gt;Rules&lt;/h1&gt;
+    &lt;p class="bs-lead"&gt;&lt;b&gt;4 rules&lt;/b&gt; are waiting for a decision.&lt;/p&gt;
+    &lt;button class="bs-btn" data-variant="primary"&gt;Review &lt;span class="bs-kbd"&gt;R&lt;/span&gt;&lt;/button&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <h3 class="bs-section sc-h3">Tailwind v4</h3>
+  <p class="bs-body">Copy <code>bastion.tailwind.css</code> next to <code>bastion.css</code> and make it your main stylesheet. Every token becomes a class (<code>bg-l3</code>, <code>text-fg-2</code>, <code>inset-ring-line</code>), the scales replace Tailwind's (<code>rounded-lg</code> is 9px, <code>text-sm</code> is 13px), and the materials are one word each (<code>surface-card</code>, <code>glass-menu</code>).</p>
+  <div class="sc-example">
+    <pre class="sc-code" data-lang="css" style="padding-top:16px">/* app.css */
+@import "./bastion.tailwind.css";   /* pulls in tailwindcss and bastion.css */</pre>
+  </div>
+
+  <h3 class="bs-section sc-h3">Building a product on it</h3>
+  <p class="bs-body">A product keeps its own <code>DESIGN.md</code> that says "follows Bastion" at the top and then lists only where it differs and why. Its own pieces get their own prefix (Imperial Ops uses <code>mn-</code>); shared ones stay <code>bs-</code>. When a product invents something every product should have, it moves into Bastion.</p>
+
+  <h3 class="bs-section sc-h3">Before you say it's done</h3>
+  <ul class="sc-check">
+    <li>No raw hex or rgb() in component code; every colour is a token.</li>
+    <li>No colour that isn't a status. One primary button at most.</li>
+    <li>Every radius, control height and font size is on the scale.</li>
+    <li>No drop shadow on anything that isn't floating.</li>
+    <li>Hover, pressed, focus-visible, disabled and selected all exist.</li>
+    <li>Hover rules sit inside (hover: hover) and (pointer: fine).</li>
+    <li>Numbers in columns are tabular and right-aligned.</li>
+    <li>Works in dark and light, with reduced motion and reduced transparency.</li>
+    <li>The primary action has a key, and the key is visible.</li>
+    <li>Copy is sentence case, plain, and says what the number means.</li>
+  </ul>
+</section>
+
+</main>
+</div>
+
+<div class="sc-toast-zone" id="sc-toasts" aria-live="polite"></div>
+
+<dialog class="bs-dialog bs-arrive" id="sc-dialog" aria-labelledby="sc-dialog-title">
+  <h2 class="bs-card-title" id="sc-dialog-title">Turn this rule on?</h2>
+  <p class="bs-body" style="margin:8px 0 16px;font-size:13px">RUL-0447 will start hiding matching alerts for everyone on shift. You can turn it off again at any time.</p>
+  <div style="display:flex;justify-content:flex-end;gap:8px">
+    <button class="bs-btn" data-variant="ghost" data-sc-close>Cancel</button>
+    <button class="bs-btn" data-variant="primary" data-sc-close>Turn on <span class="bs-kbd">↵</span></button>
+  </div>
+</dialog>
+
+<script>/*@@BASTION_JS@@*/</script>
+<script>
+/* Showcase-only behaviour. Builds the code panels, fills icons, runs the demos. */
+(function () {
+  var ICONS = {
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+    home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    bell: '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
+    alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+    activity: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+    layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+    calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>'
+  }
+  function fillIcons(root) {
+    root.querySelectorAll('svg[data-icon]').forEach(function (svg) {
+      if (svg.childElementCount) return
+      svg.setAttribute('viewBox', '0 0 24 24')
+      svg.setAttribute('fill', 'none')
+      svg.setAttribute('stroke', 'currentColor')
+      svg.setAttribute('stroke-width', '2')
+      svg.setAttribute('stroke-linecap', 'round')
+      svg.setAttribute('stroke-linejoin', 'round')
+      svg.setAttribute('aria-hidden', 'true')
+      svg.innerHTML = ICONS[svg.getAttribute('data-icon')] || ''
+    })
+  }
+
+  /* ---- the CSS source, split by "@section name" markers ---- */
+  var SRC = document.getElementById('bastion-css').textContent
+  var SECTIONS = {}
+  SRC.split(/\/\* @section /).slice(1).forEach(function (chunk) {
+    var name = chunk.slice(0, chunk.indexOf(' '))
+    SECTIONS[name] = chunk.slice(chunk.indexOf('*/') + 2).trim()
+  })
+
+  /* ---- tiny highlighters: just enough to make the code readable ---- */
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }
+  function hlCss(src) {
+    var out = '', re = /(\/\*[\s\S]*?\*\/)|(\s+)|([^{};\/]+)(\{)|([\w-]+)(\s*:\s*)([^;{}]+)(;)/g, m, last = 0
+    while ((m = re.exec(src))) {
+      if (m.index > last) out += esc(src.slice(last, m.index))
+      if (m[1]) out += '<span class="c-com">' + esc(m[1]) + '</span>'
+      else if (m[2]) out += m[2]
+      else if (m[3]) out += '<span class="c-sel">' + esc(m[3]) + '</span>' + m[4]
+      else out += '<span class="c-prop">' + esc(m[5]) + '</span>' + esc(m[6]) + '<span class="c-val">' + esc(m[7]).replace(/var\((--[\w-]+)/g, 'var(<span class="c-tok">$1</span>') + '</span>' + m[8]
+      last = re.lastIndex
+    }
+    return out + esc(src.slice(last))
+  }
+  function hlHtml(src) {
+    var re = /(<!--[\s\S]*?-->)|<(\/?)([\w-]+)((?:\s+[\w:@.-]+(?:="[^"]*")?)*)\s*(\/?)>/g, out = '', m, last = 0
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index))
+      if (m[1]) out += '<span class="c-com">' + esc(m[1]) + '</span>'
+      else {
+        var attrs = m[4].replace(/([\w:@.-]+)(?:="([^"]*)")?/g, function (_, k, v) {
+          return '<span class="c-attr">' + esc(k) + '</span>' + (v == null ? '' : '=<span class="c-str">"' + esc(v) + '"</span>')
+        })
+        out += '&lt;' + m[2] + '<span class="c-tag">' + m[3] + '</span>' + attrs + (m[5] ? ' /' : '') + '&gt;'
+      }
+      last = re.lastIndex
+    }
+    return out + esc(src.slice(last))
+  }
+
+  /* ---- turn a demo's DOM into tidy, copyable HTML ---- */
+  var VOID = { input: 1, br: 1, hr: 1, img: 1, meta: 1, link: 1 }
+  function openTag(el) {
+    var s = '<' + el.localName
+    for (var i = 0; i < el.attributes.length; i++) {
+      var a = el.attributes[i]
+      if (/^data-sc-/.test(a.name)) continue
+      s += ' ' + a.name + (a.value === '' ? '' : '="' + a.value.replace(/"/g, '&quot;') + '"')
+    }
+    return s + '>'
+  }
+  function inline(node) {
+    if (node.nodeType === 3) return node.textContent.replace(/\s+/g, ' ')
+    if (node.nodeType === 8) return '<!--' + node.textContent + '-->'
+    if (node.nodeType !== 1) return ''
+    if (node.localName === 'svg' && node.dataset.icon) return '<svg><!-- lucide: ' + node.dataset.icon + ' --></svg>'
+    if (node.localName === 'pre') return openTag(node) + node.innerHTML + '</pre>'
+    if (VOID[node.localName]) return openTag(node)
+    var inner = ''
+    node.childNodes.forEach(function (c) { inner += inline(c) })
+    return openTag(node) + inner.trim() + '</' + node.localName + '>'
+  }
+  function pretty(node, depth, lines) {
+    var pad = '  '.repeat(depth)
+    if (node.nodeType === 3) { var t = node.textContent.replace(/\s+/g, ' ').trim(); if (t) lines.push(pad + t); return }
+    if (node.nodeType !== 1 && node.nodeType !== 8) return
+    var one = inline(node).trim()
+    if (node.nodeType === 8 || pad.length + one.length <= 96 || !node.childElementCount || node.localName === 'pre') { lines.push(pad + one); return }
+    lines.push(pad + openTag(node))
+    node.childNodes.forEach(function (c) { pretty(c, depth + 1, lines) })
+    lines.push(pad + '</' + node.localName + '>')
+  }
+  function cleanHtml(stage) {
+    var lines = []
+    stage.childNodes.forEach(function (c) { pretty(c, 0, lines) })
+    return lines.join('\n')
+  }
+  function dedent(s) {
+    var lines = s.replace(/^\n+|\s+$/g, '').split('\n')
+    var pad = Math.min.apply(null, lines.filter(function (l) { return l.trim() }).map(function (l) { return l.match(/^ */)[0].length }))
+    return lines.map(function (l) { return l.slice(pad) }).join('\n')
+  }
+
+  function icon(name) { return '<svg data-icon="' + name + '"></svg>' }
+
+  /* ---- build a code panel under every example ---- */
+  var editCount = 0
+  document.querySelectorAll('.sc-example').forEach(function (ex) {
+    var stage = ex.querySelector('.sc-stage')
+    if (!stage) return
+    var want = ex.hasAttribute('data-sc-panes') ? ex.getAttribute('data-sc-panes') : 'html,css,tailwind'
+    var panes = []
+    if (want.indexOf('html') > -1) panes.push({ name: 'HTML', lang: 'html', text: cleanHtml(stage) })
+    var css = (ex.getAttribute('data-css') || '').split(',').filter(Boolean).map(function (n) { return SECTIONS[n.trim()] || '' }).join('\n\n')
+    if (css && want.indexOf('css') > -1) panes.push({ name: 'CSS', lang: 'css', text: css, editable: true })
+    var tw = ex.querySelector('script[data-tw]')
+    if (tw && want.indexOf('tailwind') > -1) panes.push({ name: 'Tailwind', lang: 'html', text: dedent(tw.textContent) })
+    if (!panes.length) return
+
+    var bar = document.createElement('div')
+    bar.className = 'sc-code-bar'
+    var tabs = document.createElement('div')
+    tabs.className = 'bs-tabs'
+    tabs.setAttribute('role', 'tablist')
+    bar.appendChild(tabs)
+    var editBtn = document.createElement('button')
+    editBtn.className = 'bs-btn'
+    editBtn.setAttribute('data-size', 'sm')
+    editBtn.setAttribute('data-variant', 'ghost')
+    editBtn.innerHTML = icon('pencil') + 'Edit'
+    var copyBtn = document.createElement('button')
+    copyBtn.className = 'bs-btn'
+    copyBtn.setAttribute('data-size', 'sm')
+    copyBtn.innerHTML = icon('copy') + 'Copy'
+    bar.appendChild(editBtn)
+    bar.appendChild(copyBtn)
+
+    var body = document.createElement('div')
+    body.className = 'sc-body'
+    var current = null, editing = false
+    var liveStyle = document.createElement('style')
+    liveStyle.id = 'sc-live-' + (++editCount)
+    document.head.appendChild(liveStyle)
+
+    function show(p) {
+      current = p
+      tabs.querySelectorAll('.bs-tab').forEach(function (t) { t.setAttribute('aria-selected', String(t.textContent === p.name)) })
+      editBtn.hidden = !p.editable
+      render()
+    }
+    function render() {
+      body.innerHTML = ''
+      if (editing && current.editable) {
+        var ta = document.createElement('textarea')
+        ta.className = 'sc-edit'
+        ta.spellcheck = false
+        ta.value = current.edited != null ? current.edited : current.text
+        ta.setAttribute('aria-label', 'Edit this CSS')
+        ta.addEventListener('input', function () { current.edited = ta.value; liveStyle.textContent = ta.value; Bastion.sheen() })
+        body.appendChild(ta)
+        var note = document.createElement('div')
+        note.className = 'sc-edit-note'
+        note.innerHTML = 'Your edits apply live, layered over the original, so a changed value wins but a deleted line keeps its old value. <button class="bs-link" type="button">Reset</button>'
+        note.querySelector('button').onclick = function () { current.edited = null; liveStyle.textContent = ''; render() }
+        body.appendChild(note)
+        ta.focus()
+      } else {
+        var pre = document.createElement('pre')
+        pre.className = 'sc-code'
+        pre.innerHTML = current.lang === 'css' ? hlCss(current.text) : hlHtml(current.text)
+        body.appendChild(pre)
+      }
+      editBtn.innerHTML = icon(editing ? 'check' : 'pencil') + (editing ? 'Done' : 'Edit')
+      fillIcons(editBtn)
+    }
+    panes.forEach(function (p, i) {
+      var t = document.createElement('button')
+      t.className = 'bs-tab'
+      t.setAttribute('role', 'tab')
+      t.textContent = p.name
+      t.onclick = function () { editing = false; show(p) }
+      tabs.appendChild(t)
+    })
+    editBtn.onclick = function () { editing = !editing; render() }
+    copyBtn.onclick = function () {
+      var text = editing && current.edited != null ? current.edited : current.text
+      var done = function () { copyBtn.innerHTML = icon('check') + 'Copied'; fillIcons(copyBtn); setTimeout(function () { copyBtn.innerHTML = icon('copy') + 'Copy'; fillIcons(copyBtn) }, 1400) }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done)
+      else done()
+    }
+    var notes = ex.querySelector('.sc-notes')
+    ex.insertBefore(bar, notes)
+    ex.insertBefore(body, notes)
+    show(panes[0])
+  })
+
+  /* highlight the static code blocks too */
+  document.querySelectorAll('pre.sc-code[data-lang]').forEach(function (pre) {
+    var text = pre.textContent
+    pre.innerHTML = pre.getAttribute('data-lang') === 'css' ? hlCss(text) : hlHtml(text)
+  })
+
+  fillIcons(document)
+
+  /* ---- table of contents ---- */
+  var toc = document.getElementById('sc-toc')
+  var links = []
+  document.querySelectorAll('[data-toc]').forEach(function (sec) {
+    var a = document.createElement('a')
+    a.className = 'bs-nav-item'
+    a.href = '#' + sec.id
+    a.textContent = sec.getAttribute('data-toc')
+    toc.appendChild(a)
+    links.push([sec, a])
+  })
+  function markToc() {
+    var active = links[0]
+    links.forEach(function (l) { if (l[0].getBoundingClientRect().top < 120) active = l })
+    links.forEach(function (l) { if (l === active) l[1].setAttribute('aria-current', 'page'); else l[1].removeAttribute('aria-current') })
+  }
+  addEventListener('scroll', markToc, { passive: true })
+  markToc()
+
+  /* ---- live token swatches ---- */
+  function tokenValue(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() }
+  function swatches(el, list) {
+    el.innerHTML = list.map(function (t) {
+      return '<div class="sc-swatch"><div style="background:var(' + t[0] + ')"></div><p><b>' + t[0].slice(2) + '</b><span data-token="' + t[0] + '"></span><em>' + t[1] + '</em></p></div>'
+    }).join('')
+  }
+  swatches(document.getElementById('sc-lines'), [
+    ['--line', 'Dividers, card rings'], ['--line-2', 'Buttons, fields, floating'], ['--line-3', 'Focused field, baseline'],
+    ['--tint', 'Hover on a card, key caps'], ['--well', 'Text fields'], ['--primary', 'The one white thing']
+  ])
+  swatches(document.getElementById('sc-status'), [
+    ['--green', 'Active, done'], ['--amber', 'Waiting'], ['--orange', 'Warning'], ['--red', 'Danger'], ['--red-wash', 'Behind danger text'], ['--orange-wash', 'Behind warnings']
+  ])
+  function refreshTokens() {
+    document.querySelectorAll('[data-token]').forEach(function (s) { s.textContent = tokenValue(s.getAttribute('data-token')) })
+  }
+  refreshTokens()
+
+  /* ---- theme switch: dissolve, remember per viewer ---- */
+  var root = document.documentElement
+  var btn = document.getElementById('sc-theme')
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t)
+    btn.innerHTML = icon(t === 'dark' ? 'sun' : 'moon')
+    btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
+    fillIcons(btn)
+    refreshTokens()
+  }
+  try { var saved = localStorage.getItem('bastion-theme'); if (saved === 'light' || saved === 'dark') applyTheme(saved) } catch (e) {}
+  btn.onclick = function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
+    try { localStorage.setItem('bastion-theme', next) } catch (e) {}
+    if (document.startViewTransition) document.startViewTransition(function () { applyTheme(next) })
+    else applyTheme(next)
+  }
+
+  /* ---- demos ---- */
+  document.querySelectorAll('[data-sc-tabs]').forEach(function (list) {
+    list.addEventListener('click', function (e) {
+      var tab = e.target.closest('.bs-tab'); if (!tab) return
+      list.querySelectorAll('.bs-tab').forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)) })
+    })
+  })
+  document.querySelectorAll('[data-sc-select]').forEach(function (list) {
+    list.addEventListener('click', function (e) {
+      var row = e.target.closest('.bs-row'); if (!row) return
+      list.querySelectorAll('.bs-row').forEach(function (r) { r.setAttribute('aria-selected', String(r === row)) })
+    })
+  })
+  var zone = document.getElementById('sc-toasts')
+  document.querySelectorAll('[data-sc-toast]').forEach(function (b) {
+    b.onclick = function () {
+      var t = document.createElement('div')
+      t.className = 'bs-toast bs-arrive'
+      t.setAttribute('role', 'status')
+      t.innerHTML = '<span class="bs-toast-mark">' + icon('check') + '</span><div><strong>Saved</strong><p>Your change is live for everyone on shift.</p></div>'
+      fillIcons(t)
+      zone.appendChild(t)
+      setTimeout(function () { t.style.transition = 'opacity 200ms var(--ease-out)'; t.style.opacity = '0'; setTimeout(function () { t.remove() }, 220) }, 3200)
+    }
+  })
+  var dialog = document.getElementById('sc-dialog')
+  document.querySelectorAll('[data-sc-dialog]').forEach(function (b) { b.onclick = function () { dialog.showModal() } })
+  dialog.querySelectorAll('[data-sc-close]').forEach(function (b) { b.onclick = function () { dialog.close() } })
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close() })
+
+  var hold = document.getElementById('sc-hold')
+  hold.addEventListener('confirm', function () { hold.firstChild.textContent = 'Overridden' })
+  document.getElementById('sc-hold-reset').onclick = function () { hold.removeAttribute('data-done'); hold.firstChild.textContent = 'Hold to override' }
+
+  var curves = document.getElementById('sc-curves')
+  document.getElementById('sc-play').onclick = function () {
+    curves.querySelectorAll('.sc-track').forEach(function (t) { t.style.setProperty('--w', t.clientWidth + 'px') })
+    curves.toggleAttribute('data-go')
+  }
+  document.getElementById('sc-shuffle').onclick = function () {
+    document.querySelectorAll('#sc-bars .bs-bar').forEach(function (b) { b.style.setProperty('--value', (0.25 + Math.random() * 0.7).toFixed(2)) })
+  }
+  Bastion.sheen()
+})()
+</script>
+</body>
+</html>

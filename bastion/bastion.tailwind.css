@@ -1,0 +1,266 @@
+/* Bastion for Tailwind v4. Make this your main stylesheet (or @import it from yours).
+ *
+ * It brings in Tailwind and bastion.css, then tells Tailwind about Bastion:
+ *   1. every token becomes a colour class   bg-l3, text-fg-2, inset-ring-line, bg-red/14
+ *   2. the scales replace Tailwind's        rounded-lg is 9px, text-sm is 13px, ease-out is ours
+ *   3. each material and type style is one word   surface-card, glass-menu, type-title
+ *
+ * The tokens themselves live in bastion.css, so theming still works the same way:
+ * data-theme="light" on <html> (or any element) and every class follows. */
+
+@import 'tailwindcss';
+/* In the components layer, so a utility class on a .bs-* piece (h-10, w-full) still wins. */
+@import './bastion.css' layer(components);
+
+/* ==== 1. Colours ==== `inline` writes var(--l3) into each class, so a nested theme band works. */
+@theme inline {
+  --color-l0: var(--l0);
+  --color-l1: var(--l1);
+  --color-l2: var(--l2);
+  --color-l3: var(--l3);
+  --color-l4: var(--l4);
+  --color-l5: var(--l5);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-line-3: var(--line-3);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-row-name: var(--row-name);
+  --color-code-val: var(--code-val);
+  --color-green: var(--green);
+  --color-amber: var(--amber);
+  --color-orange: var(--orange);
+  --color-red: var(--red);
+  --color-orange-wash: var(--orange-wash);
+  --color-red-wash: var(--red-wash);
+  --color-danger-fg: var(--danger-fg);
+  --color-red-text: var(--red-text);
+  --color-red-strong: var(--red-strong);
+  --color-orange-strong: var(--orange-strong);
+  --color-hold-fg: var(--hold-fg);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-kbd: var(--primary-kbd);
+  --color-primary-kbd-line: var(--primary-kbd-line);
+  --color-primary-kbd-fg: var(--primary-kbd-fg);
+  --color-glass: var(--glass);
+  --color-glass-menu: var(--glass-menu);
+  --color-glass-palette: var(--glass-palette);
+  --color-glass-toast: var(--glass-toast);
+  --color-tint: var(--tint);
+  --color-tint-2: var(--tint-2);
+  --color-well: var(--well);
+  --color-well-2: var(--well-2);
+  --color-chip: var(--chip);
+  --color-sheen: var(--sheen);
+  --color-scrim: var(--scrim);
+  --color-overlay: var(--overlay);
+  --color-focus: var(--focus-ring);
+  --color-focus-glow: var(--focus-glow);
+  --color-tone-1: var(--tone-1);
+  --color-tone-2: var(--tone-2);
+  --color-tone-3: var(--tone-3);
+  --color-tone-4: var(--tone-4);
+
+  /* the lit top edge: inset-shadow-edge on cards, inset-shadow-glass on glass */
+  --inset-shadow-edge: inset 0 1px 0 var(--card-edge);
+  --inset-shadow-glass: inset 0 1px 0 var(--glass-edge);
+}
+
+/* ==== 2. Scales ==== Tailwind's own names, re-pointed at Bastion's values. */
+@theme {
+  --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+
+  /* 12px meta, 13px controls, 14px body */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.4;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.5;
+
+  --radius-xs: 4px; /* key caps, meters */
+  --radius-sm: 6px; /* menu items */
+  --radius-md: 7px; /* tabs, nav, icon buttons */
+  --radius-lg: 9px; /* buttons, inputs, rows */
+  --radius-xl: 10px; /* menus, callouts, code */
+  --radius-2xl: 12px; /* cards, tables, toasts */
+  --radius-3xl: 14px; /* glass bars, palette, dialogs */
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Nothing that sits on the page has a drop shadow, so Tailwind's small ones are off.
+   * Floating shadows change between themes, so use shadow-(--shadow-pop) and friends. */
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+}
+
+/* ==== 3. Materials and type, one word each ==== Plain CSS, so you can read exactly what each does. */
+@utility surface-card {
+  border-radius: var(--radius-2xl);
+  background-color: var(--l3);
+  box-shadow:
+    inset 0 1px 0 var(--card-edge),
+    inset 0 0 0 1px var(--line);
+}
+@utility surface-lead {
+  border-radius: var(--radius-3xl);
+  background-color: var(--l3);
+  box-shadow:
+    inset 0 1px 0 var(--card-edge),
+    inset 0 0 0 1px var(--line-2);
+}
+@utility surface-well {
+  border-radius: var(--radius-lg);
+  background-color: var(--well-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@utility surface-raised {
+  background-color: var(--chip);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--shadow-chip);
+}
+@utility surface-tip {
+  border-radius: var(--radius-lg);
+  background-color: var(--l4);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 0 0 1px var(--line-2),
+    var(--shadow-pop);
+}
+@utility surface-dialog {
+  border-radius: var(--radius-3xl);
+  background-color: var(--l2);
+  box-shadow:
+    0 0 0 1px var(--line-2),
+    var(--shadow-palette);
+}
+@utility glass-bar {
+  border-radius: var(--radius-3xl);
+  background-color: var(--glass);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 0 0 1px var(--line-2),
+    var(--shadow-float);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+@utility glass-menu {
+  border-radius: var(--radius-xl);
+  background-color: var(--glass-menu);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 0 0 1px var(--line-2),
+    var(--shadow-pop);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+@utility glass-palette {
+  border-radius: var(--radius-3xl);
+  background-color: var(--glass-palette);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 0 0 1px var(--line-2),
+    var(--shadow-palette);
+  backdrop-filter: blur(40px) saturate(1.8);
+}
+@utility glass-toast {
+  border-radius: var(--radius-2xl);
+  background-color: var(--glass-toast);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 0 0 1px var(--line-2),
+    var(--shadow-pop);
+  backdrop-filter: blur(20px);
+}
+@utility scroll-fade {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 16px), transparent 100%);
+}
+
+/* Type styles are type-*, not text-*, so they never get mistaken for a colour. */
+@utility type-hero {
+  font-size: 88px;
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-title {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility type-chapter {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+@utility type-lead {
+  color: var(--fg-2);
+  font-size: 17px;
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+@utility type-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+@utility type-section {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+@utility type-body {
+  color: var(--fg-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+@utility type-control {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+@utility type-meta {
+  color: var(--fg-3);
+  font-size: 12px;
+  line-height: 1.35;
+}
+@utility type-micro {
+  color: var(--fg-2);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+@utility type-id {
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+@utility type-stat {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-stat-sm {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
