@@ -5,6 +5,8 @@ A chat-first site for the Imperial Army's services. You open it on a question bo
     npm install
     npm run dev      # http://localhost:5230
 
+Or just open [`imperial-briefing.html`](imperial-briefing.html): the whole site in one file, no install or server. Rebuild it with `npm run single`. In that file the pages live after a `#`, so it works from disk.
+
 ## The chat
 
 - **Start:** `/` is an empty chat with four starter questions. The box under the question picks the scope: all services, or one. `?about=<id>` opens it scoped.

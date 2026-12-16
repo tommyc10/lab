@@ -1,15 +1,15 @@
 import { ArrowRight, MessageSquare } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Diagram } from './chart'
-import { Link } from './router'
+import { Link, here } from './router'
 import { DEPOT, LIFTS, REGIONS, RINGS, STATE, SUGGESTED, TROOP_FLOW, askRegion, day, inTransit, named, progress, region, when, type Lift, type Region, type Reply, type Ring } from './deployments'
 
 const num = (n: number) => n.toLocaleString('en-GB')
 
 export function Troops() {
-  const [sel, setSel] = useState(() => new URLSearchParams(location.search).get('region') ?? 'lothal')
+  const [sel, setSel] = useState(() => new URLSearchParams(here().search).get('region') ?? 'lothal')
   // Arriving from a link lands on the region; it does not scroll the whole page past first.
-  useEffect(() => { if (location.search.includes('region=')) document.getElementById('regions')!.scrollIntoView({ behavior: 'instant' }) }, [])
+  useEffect(() => { if (here().search.includes('region=')) document.getElementById('regions')!.scrollIntoView({ behavior: 'instant' }) }, [])
   const pick = (id: string) => {
     setSel(id)
     document.getElementById('regions')!.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
