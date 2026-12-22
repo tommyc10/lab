@@ -69,7 +69,7 @@ export function PersonPane({
 
       <Summary person={person} draft={draft} />
 
-      {isMe && <p className="ac-note">This is you. Another commander can change your clearance, so nobody can lock themselves out.</p>}
+      {isMe && <OwnNote />}
 
       <section className="ac-sec">
         <h3>Role</h3>
@@ -115,8 +115,10 @@ export function PersonPane({
   );
 }
 
+const OwnNote = () => <p className="ac-note">This is you. Another commander can change your clearance, so nobody can lock themselves out.</p>;
+
 /** A person on their way: the same header and sections, with shapes for what only they decide. */
-export function PersonSkeleton() {
+export function PersonSkeleton({ isMe }: { /** Known before they land: whoever is signed in. */ isMe: boolean }) {
   return (
     <div className="ac-doc">
       <header className="ac-head" aria-hidden>
@@ -144,6 +146,8 @@ export function PersonSkeleton() {
         <Word w={248} />
       </p>
 
+      {isMe && <OwnNote />}
+
       <section className="ac-sec">
         <h3>Role</h3>
         <RoleControl role={null} />
@@ -154,7 +158,7 @@ export function PersonSkeleton() {
           What they can see
           <span className="mn-subtle">Tick a stream, a sub-stream or single crews</span>
         </h3>
-        <ScopePickerSkeleton open />
+        <ScopePickerSkeleton open={!isMe} />
       </section>
 
       <section className="ac-sec">
@@ -172,17 +176,19 @@ export function PersonSkeleton() {
         </ol>
       </section>
 
-      <section className="ac-sec ac-remove" aria-hidden>
-        <h3>
-          <span>
-            <Word w={118} />
-          </span>
-        </h3>
-        <p className="ac-p">
-          <Word w={250} /> <Word w={290} />
-        </p>
-        <span className="mn-skel" style={{ width: 132, height: 34, borderRadius: 9 }} />
-      </section>
+      {!isMe && (
+        <section className="ac-sec ac-remove" aria-hidden>
+          <h3>
+            <span>
+              <Word w={118} />
+            </span>
+          </h3>
+          <p className="ac-p">
+            <Word w={250} /> <Word w={290} />
+          </p>
+          <span className="mn-skel" style={{ width: 132, height: 34, borderRadius: 9 }} />
+        </section>
+      )}
     </div>
   );
 }

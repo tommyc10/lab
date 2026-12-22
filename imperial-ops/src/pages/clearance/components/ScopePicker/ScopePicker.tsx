@@ -239,7 +239,7 @@ const SUB_SHAPES = [
 ];
 
 /** The picker while the streams are on their way, with nothing to tick or search. A person usually has
- *  one stream open, the one they see part of (`open`); a new summons has none. */
+ *  one stream open, the one they see part of (`open`); a new summons has none, nor has a commander who sees it all. */
 export function ScopePickerSkeleton({ open }: { open?: boolean }) {
   const box = <span className="mn-skel" style={{ width: 16, height: 16 }} />;
   return (
