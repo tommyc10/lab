@@ -46,12 +46,12 @@ import { useSuggestions, type Suggested } from './hooks/useSuggestions';
 import { groupKey } from './model/browse';
 import { actionsFor } from './model/policy';
 import { canTighten, isUnseen, petitionedFrom } from './model/suggestions';
-import type { RelatedBreach, DirectiveAction } from './model/types';
+import type { Directive, RelatedBreach, DirectiveAction } from './model/types';
 
 /** How long the overnight block takes to fade out; its exit in OvernightBlock.css is the same length. */
 const BLOCK_EXIT_MS = 150;
 
-/** How long a single suggestion's row takes to go; its exit in OvernightBlock.css is the same length. */
+/** How long a single row takes to go; its exit in DirectiveList.css is the same length. */
 const ROW_EXIT_MS = 150;
 
 /** How long an arrival stays marked: long enough to play once, then it is an ordinary row again. */
@@ -85,6 +85,8 @@ export function DirectivesPage({
   const [leavingBlock, setLeavingBlock] = useState<Suggested[] | null>(null);
   //   leavingRow     a suggestion just dealt with by pointer, kept in its place while it fades
   const [leavingRow, setLeavingRow] = useState<Suggested | null>(null);
+  // The same for a directive a decision has just taken off the list, and where in the list it was.
+  const [leavingDirective, setLeavingDirective] = useState<{ directive: Directive; at: number } | null>(null);
   // The selected directive's not-chatter note is being written or changed.
   const [flagging, setFlagging] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -107,11 +109,23 @@ export function DirectivesPage({
   // carries the form into the directive's card, which says what was done (green when the directive now
   // silences, as green means active; grey when it stops). Otherwise, a toast says it.
   const [decided, setDecided] = useState<{ directiveId: string; action: DirectiveAction; reason: string; run: WaveRun } | null>(null);
-  const decision = useDecision((directive, action, reason) => {
+  const decision = useDecision((directive, action, reason, via) => {
     const stays = view.status === 'all' || view.status === directive.status;
     // Green only when the directive now silences: a window that starts later leaves it off for now.
     if (mode !== 'narrow' && stays) setDecided({ directiveId: directive.id, action, reason, run: waveRun(null, directive.status === 'active' ? 'green' : 'grey') });
     else toast.custom(() => <DecisionToast directive={directive} />);
+    // `visible` is from just before the decision landed, so the directive is still in it, unless
+    // the list has been changed to one that never had it.
+    const at = visible.findIndex((r) => r.id === directive.id);
+    if (stays || at < 0) return;
+    // It leaves the list: step to the next one, unless someone has already moved on.
+    const next = visible[at + 1] ?? visible[at - 1];
+    setSelectedId((id) => (id === directive.id ? (next?.id ?? null) : id));
+    if (via === 'pointer') {
+      const leaving = { directive, at };
+      setLeavingDirective(leaving);
+      setTimeout(() => setLeavingDirective((row) => (row === leaving ? null : row)), ROW_EXIT_MS);
+    }
   });
   // The card says it only while its directive is the one showing.
   useEffect(() => {
@@ -335,7 +349,7 @@ export function DirectivesPage({
     onTogglePalette: () => setPaletteOpen((open) => !open),
     decisionOpen: decision.target !== null,
     onCancelDecision: decision.close,
-    onSubmitDecision: decision.submit,
+    onSubmitDecision: () => decision.submit('key'),
     keys: {
       // Esc steps back one layer at a time: the breach first, then the breach list.
       Escape: () => (breach ? setOpened(null) : setBreachesOpen(false)),
@@ -395,6 +409,7 @@ export function DirectivesPage({
         onSelect={setSelectedId}
         searchRef={searchRef}
         arrivedId={arrivedId}
+        leaving={leavingDirective}
         pinned={
           onUnseen ? (
             <UnseenList

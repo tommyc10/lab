@@ -31,6 +31,7 @@ export function DirectiveList({
   searchRef,
   pinned,
   arrivedId,
+  leaving,
 }: {
   hidden: boolean;
   /** Every directive, for the crew filter's counts. `visible` is what the list shows. */
@@ -47,8 +48,14 @@ export function DirectiveList({
   pinned?: ReactNode;
   /** A directive that has just joined the list, petitioned from a suggestion with the pointer. */
   arrivedId?: string | null;
+  /** A directive just decided on with the pointer, still on screen for its exit, and its old place. */
+  leaving?: { directive: Directive; at: number } | null;
 }) {
   const listRef = useRef<HTMLDivElement>(null);
+
+  // (Back in the list before its exit ends, it's an ordinary row again, so it isn't drawn twice.)
+  const exiting = leaving && !visible.some((r) => r.id === leaving.directive.id) ? leaving : null;
+  const drawn = exiting ? [...visible.slice(0, exiting.at), exiting.directive, ...visible.slice(exiting.at)] : visible;
 
   // Keep the selected row in view when J/K moves past the edge of the list.
   useEffect(() => {
@@ -96,7 +103,7 @@ export function DirectiveList({
 
       <div className="mn-rows" ref={listRef} data-tour="rows" role="listbox" aria-label="Directives">
         {pinned}
-        {visible.map((directive) => (
+        {drawn.map((directive) => (
           <div
             key={directive.id}
             role="option"
@@ -104,6 +111,7 @@ export function DirectiveList({
             className="mn-row"
             data-selected={directive.id === selectedId || undefined}
             data-arrived={directive.id === arrivedId || undefined}
+            data-leaving={directive === exiting?.directive || undefined}
             onClick={() => onSelect(directive.id)}
           >
             <span className="mn-dot" data-status={dotStatus(directive)} aria-label={statusLabel(directive)} />
@@ -134,7 +142,7 @@ export function DirectiveList({
             </div>
           </div>
         ))}
-        {visible.length === 0 && !pinned && (
+        {drawn.length === 0 && !pinned && (
           <div className="mn-empty">
             <div>No directives match</div>
             <button className="mn-btn" onClick={() => update({ query: '', status: 'all', crewId: 'all' })}>

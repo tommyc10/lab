@@ -57,10 +57,7 @@ export function Composer({
       data-animate={via === 'pointer' || undefined}
       data-applying={decision.applying || undefined}
       aria-busy={decision.applying || undefined}
-      onSubmit={(e) => {
-        e.preventDefault();
-        decision.submit();
-      }}
+      onSubmit={(e) => e.preventDefault()}
     >
       <div className="mn-composer-head">
         <div className="mn-composer-id">
@@ -148,7 +145,15 @@ export function Composer({
         <button type="button" className="mn-btn mn-btn-ghost" onClick={decision.close} disabled={decision.applying}>
           {cancelling ? 'Keep window' : 'Cancel'} <kbd>Esc</kbd>
         </button>
-        <button type="submit" className="mn-btn" data-variant={on ? 'primary' : 'danger'} disabled={!decision.check?.ok} data-applying={decision.applying || undefined}>
+        {/* Submits from the click, not the form: Enter clicks it too, and e.detail is 0 when a key did. */}
+        <button
+          type="submit"
+          className="mn-btn"
+          data-variant={on ? 'primary' : 'danger'}
+          disabled={!decision.check?.ok}
+          data-applying={decision.applying || undefined}
+          onClick={(e) => decision.submit(e.detail ? 'pointer' : 'key')}
+        >
           {decision.applying ? (
             <>
               <Loader size={15} className="mn-composer-spin" aria-hidden /> {cancelling ? 'Cancelling' : schedules ? 'Scheduling' : ACTION_DOING[action]}…

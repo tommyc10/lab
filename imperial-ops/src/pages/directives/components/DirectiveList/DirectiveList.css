@@ -177,3 +177,20 @@
     }
   }
 }
+
+/* A row just decided on with the pointer, a directive's or a suggestion's: it goes, quickly, before the rows close up. */
+.mn-row[data-leaving] {
+  opacity: 0;
+  transform: scale(0.98);
+  pointer-events: none;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-row[data-leaving] {
+    transform: none;
+    transition: opacity 150ms ease;
+  }
+}

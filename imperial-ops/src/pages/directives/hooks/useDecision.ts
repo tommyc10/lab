@@ -6,7 +6,7 @@
  * standing in for the backend; the mock store itself answers at once). Meanwhile the form
  * stays, says so, and can't be changed or closed; then the decision lands and the form goes. */
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { NOW } from '../../../lib/clock';
 import { turnsOn, validate } from '../model/policy';
 import type { Directive, DirectiveAction } from '../model/types';
@@ -16,8 +16,11 @@ import { useDirectivesStore } from './useDirectivesStore';
 /** How long the fleet computer takes to apply a decision, in the mock. */
 const APPLYING_MS = 900;
 
-export function useDecision(onDone?: (directive: Directive, action: DirectiveAction, reason: string) => void) {
+export function useDecision(onDone?: (directive: Directive, action: DirectiveAction, reason: string, via: 'key' | 'pointer') => void) {
   const apply = useDirectivesStore((s) => s.apply);
+  // The page can change while a decision is applied (another tab, another row), so it lands on the latest one.
+  const done = useRef(onDone);
+  done.current = onDone;
   const [target, setTarget] = useState<{ directive: Directive; action: DirectiveAction } | null>(null);
   const [reason, setReason] = useState('');
   const [override, setOverride] = useState(false);
@@ -58,7 +61,7 @@ export function useDecision(onDone?: (directive: Directive, action: DirectiveAct
     close() {
       if (!applying) setTarget(null);
     },
-    submit() {
+    submit(via: 'key' | 'pointer') {
       if (!target || !check || applying) return false;
       setAttempted(true);
       if (!check.ok) return false;
@@ -66,7 +69,7 @@ export function useDecision(onDone?: (directive: Directive, action: DirectiveAct
       const { directive, action } = target;
       setTimeout(() => {
         const updated = apply(directive.id, action, reason, override, directiveWindow);
-        onDone?.(updated, action, reason);
+        done.current?.(updated, action, reason, via);
         setTarget(null);
         setApplying(false);
       }, APPLYING_MS);
