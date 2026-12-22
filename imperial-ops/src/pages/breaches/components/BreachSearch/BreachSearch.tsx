@@ -6,13 +6,13 @@
  * beside it read as one thing.
  *
  * While rows are on their way it sheens (see mn-skel in styles/ui.css): on first load, a
- * shape for each of the latest few, cut to a real row's size so each row lands where its
+ * shape for each of the latest few, laid out by a real row's own elements so each row lands where its
  * shape was; during a search, the rows already there stay (J and K still step through them),
  * sit back and take the same light. */
 
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Search } from 'lucide-react';
-import { spread } from '../../../../components/Skeleton';
+import { Word, spread } from '../../../../components/Skeleton';
 import { num, shortDate } from '../../../../lib/format';
 import { END_SHORT } from '../../model/lifecycle';
 import type { Lifecycle } from '../../model/types';
@@ -23,22 +23,28 @@ const PAGE = 50;
 /** Shapes for rows to come when there are no rows to keep (a search after one that found nothing). */
 const FEWEST = 4;
 
-/** A row to come: a real row's boxes, each a shape. */
+/** A row to come: a real row's own elements, with a shape for each word, so it's exactly as tall. */
 function RowShape({ i }: { i: number }) {
-  const shape = (width: string | number, height: number, pill?: boolean) => (
-    <span className="mn-skel" data-shape={pill ? 'pill' : undefined} style={{ width, height } as CSSProperties} />
-  );
   return (
     <div className="ic-row ic-row-shape" aria-hidden>
-      {shape(7, 7, true)}
+      <span className="mn-skel" data-shape="pill" style={{ width: 7, height: 7 }} />
       <div className="ic-row-main">
-        <div className="ic-row-title">{shape(`${spread(i, 52, 88)}%`, 10)}</div>
-        <div className="ic-row-sub">
-          {shape(62, 8)}
-          {shape(spread(i + 5, 34, 56), 8)}
+        <div className="ic-row-title mn-truncate">
+          <Word w={`${spread(i, 52, 88)}%`} />
+        </div>
+        <div className="ic-row-sub mn-truncate">
+          <span className="mn-mono">
+            <Word w={64.8} />
+          </span>
+          <span className="ic-row-end">
+            <Word w={spread(i + 5, 34, 56)} />
+          </span>
         </div>
       </div>
-      {shape(36, 8)}
+      {/* As wide as a date ("28 Sept"), which sets the width of the column beside it. */}
+      <time className="mn-subtle">
+        <Word w={43.4} />
+      </time>
     </div>
   );
 }
