@@ -48,8 +48,9 @@ export function useKeyboardShortcuts(shortcuts: Shortcuts) {
   live.current = shortcuts;
 
   useEffect(() => {
-    // When G was pressed, waiting for the letter after it.
-    let gAt = 0;
+    // When G was pressed, waiting for the letter after it. Never, to begin with: 0 is when the page
+    // opened, and would read as a G for its first moments.
+    let gAt = -Infinity;
     const onKey = (e: KeyboardEvent) => {
       const s = live.current;
       if (s.tourOpen) return;
@@ -85,7 +86,7 @@ export function useKeyboardShortcuts(shortcuts: Shortcuts) {
       }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (performance.now() - gAt < CHORD_MS) {
-        gAt = 0;
+        gAt = -Infinity;
         const go = GO[e.key.toLowerCase()];
         if (go) {
           e.preventDefault();
