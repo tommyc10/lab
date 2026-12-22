@@ -26,7 +26,7 @@ Demo sign-in: `ops@imperial.ops` / `hold-the-line`.
 | Clearance | `G` `C` | Who's been summoned aboard, and what each of them can see |
 
 On Directives: `S` sanctions, `X` denies, `E` enforces, `R` rescinds. Every decision needs a
-reason. `⌘K` jumps anywhere, `Q` opens Aide, the station's guide, and `?` starts a page's tour.
+reason. `⌘K` jumps anywhere, and `?` starts a page's tour.
 
 ## Glossary
 
@@ -50,4 +50,4 @@ reason. `⌘K` jumps anywhere, `Q` opens Aide, the station's guide, and `?` star
 - `src/pages/<page>/` holds each page, self-contained.
 - `design-system/` is the same system rebuilt in Tailwind v4, with a lesson beside every idea
   (`cd design-system && npm install && npm run dev`).
-- `tours/` holds the guided tours, and `src/components/Aide/` the guide.
+- `tours/` holds the guided tours.

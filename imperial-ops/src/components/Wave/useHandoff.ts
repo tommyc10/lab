@@ -11,7 +11,7 @@ import { WINDOW_WAVE, runWave } from './wave';
 /**
  * `start(button)` begins a handoff from that button. `ready` says the page underneath has
  * mounted (the address has moved off #/login). While `active`, App keeps the sign-in page
- * mounted over the app and holds back what floats over the app (Aide, the Halloween card).
+ * mounted over the app and holds back what floats over the app (the Halloween card).
  */
 export function useHandoff(ready: boolean) {
   const stage = useRef<HTMLDivElement>(null);

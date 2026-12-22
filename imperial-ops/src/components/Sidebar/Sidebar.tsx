@@ -1,5 +1,5 @@
 /* The sidebar every page shares: brand, ⌘K button, the pages, your pinned crews, the commander
- * pages, the aide's dock (Aide.tsx), then the signed-in user, the tour and the theme switch.
+ * pages, then the signed-in user, the tour and the theme switch.
  *
  * The pages are grouped by the question you come with:
  *
@@ -18,7 +18,6 @@ import { Menu } from '@base-ui/react/menu';
 import { Bell, BookText, CalendarClock, CircleHelp, Filter, History, House, LogOut, Moon, Search, Siren, Sun, Telescope, Users } from 'lucide-react';
 import { goKey, navigate, type PageId } from '../../lib/route';
 import { endSession } from '../../lib/session';
-import { AideDock } from '../Aide/Aide';
 import { BrandMark } from '../BrandMark';
 import type { Theme } from '../../hooks/useTheme';
 import type { Pin } from '../../pages/directives/hooks/usePinnedCrews';
@@ -140,8 +139,6 @@ export function Sidebar({
       <nav className="mn-nav mn-nav-command" aria-label="Command">
         {section('command', 'Command', COMMAND)}
       </nav>
-
-      <AideDock />
 
       <div className="mn-user">
         {/* You: a menu with who you're signed in as, and signing out of the app (not the

@@ -451,13 +451,12 @@ colour (what the directive caught, in green); every other series is a grey from 
   the decision form, 240ms shell columns. Interface transitions stay under 320ms; only data
   stories (the breach journey, a chart drawing itself, a chart morphing to new figures)
   run longer. A page that draws itself in does so once per load, not on every visit.
-- **Only `transform`, `opacity`, `filter` and colour animate.** Five exceptions: the shell's
+- **Only `transform`, `opacity`, `filter` and colour animate.** Four exceptions: the shell's
   `grid-template-columns`, a chart morphing to new figures, which re-draws its marks
-  each frame from the in-between figures (see Charts), Aide's panel gliding to a size a
-  pointer asked for (240ms, out), and the sliding thumb of a segmented control whose options
+  each frame from the in-between figures (see Charts), the sliding thumb of a segmented control whose options
   differ in width, which moves by `transform` and changes `width` with it (240ms, in-out),
-  because `scaleX` would squash its corners. A thumb over options of equal width only
-  translates. The glass drop also sets its own size as it goes, on a spring that lands in about 300ms. A bar that grows is a fixed-width mark scaled with `scaleX` from its anchored end.
+  because `scaleX` would squash its corners (a thumb over options of equal width only translates),
+  and the glass drop, which sets its own size on a spring that lands in about 300ms. A bar that grows is a fixed-width mark scaled with `scaleX` from its anchored end.
 - **Press:** `scale(0.97)` on `:active`, `0.98` on something the width of its column (a nav item,
   the search button). A list row has no press: selecting it is the answer. **Hover** only inside
   `@media (hover: hover) and (pointer: fine)`.
@@ -501,7 +500,7 @@ colour (what the directive caught, in green); every other series is a grey from 
     has said "Signed in" for 240ms. The wave carries the sign-in layer into the page behind it.
     That page is the real one, mounted under the sign-in layer (both lie in one cell,
     `mn-stage`), so nothing redraws once the wave has gone. The front crosses in 1.3s, the
-    edges clear by 2s, 36 sparks. Aide and the Halloween card wait until it has gone. Once a
+    edges clear by 2s, 36 sparks. The Halloween card waits until it has gone. Once a
     session: a reload with one goes straight in, with no screen and no wave.
   - **A decision on a directive** (`WaveSwap.tsx`): in the rail's decision card only. The directive
     engine takes a moment (0.9s in the mock) while the button says "Sanctioning…"; then the wave
@@ -554,7 +553,6 @@ that owns its keys, a focused field (`Esc`, `↵`, `↓` leave it), then the pag
 | `[` `]` | Tuck away the sidebar / the list |
 | `G` then a letter | Go to a page: `H` Bridge (helm), `B` Breaches, `S` Signals, `F` Refits, `D` Directives, `E` Debrief, `P` Projections, `C` Clearance. Shown in each sidebar item's tooltip |
 | `?` | Start the guided tour |
-| `Q` | Open or shut Aide, the guide (shown on its dock at the foot of the sidebar) |
 | `Esc` | Step back one layer |
 | `⌘↵` | Submit the open decision |
 
@@ -630,31 +628,6 @@ is (`pages/login/`, `lib/session.ts`).
 
 **Empty and waiting.** An empty list says what would appear here and how to get it, in
 `fg-3`, centred, with no illustration. Waiting states say what is being computed.
-
-**Aide.** A small guide for someone new, on every page but sign-in (`components/Aide/`). It lives
-in a dock at the foot of the sidebar: Signal, a grey droid wearing headphones, a ring that fills as the first
-shift does, and `Q`. While the panel is shut it speaks only when it has something new, in a solid
-bubble beside the dock: hello on the first visit, a page it hasn't introduced, a step just done.
-The bubble leaves by itself after 8 seconds. The panel is glass, 360px, beside the sidebar so it
-never covers the sidebar. Drag its header and it snaps to the nearest corner, thrown in the
-direction it was moving. It resizes from the edges facing away from its corner (from the bottom-left:
-the top edge, the right edge, and the corner between them, marked by a short arc that follows the
-radius when the pointer is on the panel), between 320×360 and 640 wide by the window's height, and
-remembers the size. Past a limit it gives a little and springs back. Double-click the header for
-full height and again to go back; on the focused corner, arrow keys step 16px (Shift 64px) and
-Enter restores 360×600. It answers from a handbook (`model.tsx`), says so, and never makes up a
-live figure. When an answer is about something on screen, it points: a ring round the real
-element and a thin tether drawn from its eye, for 2.6s. Its first watch is seven steps that tick
-off from what the person really does (the address, `⌘K`, `G` then a letter, a pick in a list),
-never from a checkbox. Signal is one character, so it's only ever in one place: opened with the
-pointer it hops from the dock into the panel's header along an arc (320ms, in-out) and hops back
-when shut, leaving an empty ring in the dock while it's away. Opened from the keyboard it's simply
-there. Each movement carries a state: the head turns and tilts towards the pointer while the panel
-is open and towards whatever it points at, it leans in while you type, nods once when it answers,
-and hops once in the dock when the bubble has news. Reduced motion keeps it still. After the first
-shift a small check sits on the ring's edge, clear of the face. The avatar is a 144px image shown
-at 28px in the dock and floating button and 36px in the panel, never masked or cropped; if it
-can't load, the grey lens stands in. It has no colour of its own.
 
 **Tours.** `?` starts a guided tour: the page dims and blurs, a spotlight glides between
 real elements (320ms, in-out), and a glass card explains each one.

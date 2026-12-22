@@ -528,7 +528,7 @@ and why.
 
 | Product | Where | What it adds or changes |
 | --- | --- | --- |
-| Imperial Ops | `~/Developer/projects/prototypes` | The origin. Plain CSS with `mn-` classes, its own pages, keyboard map, Aide, sign-in and rule-decision waves, Halloween mode |
+| Imperial Ops | `~/Developer/projects/prototypes` | The origin. Plain CSS with `mn-` classes, its own pages, keyboard map, sign-in and rule-decision waves, Halloween mode |
 | Tarkin | `~/Developer/ui-ux-inspiration/dashboard-designs/tarkin` | A single-file coding-workspace prototype in the same look |
 
 ## Checklist before you say it is done

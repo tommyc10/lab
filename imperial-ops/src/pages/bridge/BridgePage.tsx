@@ -2,7 +2,7 @@
  * It has nothing to decide and no state of its own. Each line is read from the page's own data
  * (the same counts the sidebar uses), so it can't say something the page doesn't. */
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Bell, CalendarClock, Filter, History, PanelLeftClose, PanelLeftOpen, Siren, Telescope, Users } from 'lucide-react';
 import { NightScene } from '../../components/Halloween/NightScene';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
@@ -12,13 +12,14 @@ import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { useTheme } from '../../hooks/useTheme';
 import { navigate } from '../../lib/route';
 import { CURRENT_USER } from '../directives/data/mockData';
+import { useSignalStream } from '../signals/hooks/useSignalStream';
+import { tally } from '../signals/model/stream';
 import { BridgePalette } from './components/Palette/BridgePalette';
-import { useStation } from './hooks/useStation';
-import { dayFace, plural } from './model/station';
 import './BridgePage.css';
 
 export function BridgePage() {
-  const { counts, now } = useStation();
+  const { now, signals } = useSignalStream();
+  const { hailed } = useMemo(() => tally(signals), [signals]);
   const { open, late, waiting, summoned } = useNavCounts();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [hideSide, setHideSide] = useState(false);
@@ -34,16 +35,17 @@ export function BridgePage() {
 
   const pages = [
     { href: '#/breaches', name: 'Breaches', Icon: Siren, line: open ? `${open} open with a crew` : 'Nothing open' },
-    { href: '#/signals', name: 'Signals', Icon: Bell, line: `${counts.hailed} reached an officer this hour` },
+    { href: '#/signals', name: 'Signals', Icon: Bell, line: `${hailed} reached an officer this hour` },
     { href: '#/refits', name: 'Refits', Icon: CalendarClock, line: late ? `${late} past ${late === 1 ? 'its' : 'their'} planned end` : 'All on time' },
     { href: '#/directives', name: 'Directives', Icon: Filter, line: waiting ? `${waiting} waiting for a decision` : 'Nothing waiting' },
     { href: '#/debrief', name: 'Debrief', Icon: History, line: 'What keeps going wrong, and why' },
     { href: '#/projection', name: 'Projections', Icon: Telescope, line: 'What the next few weeks should hold' },
-    { href: '#/clearance', name: 'Clearance', Icon: Users, line: summoned ? `${plural(summoned, 'summons', 'summonses')} not accepted yet` : 'Who can see what' },
+    { href: '#/clearance', name: 'Clearance', Icon: Users, line: summoned ? `${summoned} ${summoned === 1 ? 'summons' : 'summonses'} not accepted yet` : 'Who can see what' },
   ];
 
   // "Good afternoon, Admiral." The rank is the first word of the name.
-  const hour = new Date(now).getHours();
+  const date = new Date(now);
+  const hour = date.getHours();
   const hello = `${hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'}, ${CURRENT_USER.split(' ')[0]}`;
 
   return (
@@ -65,7 +67,7 @@ export function BridgePage() {
         <div className="hm-page">
           <header>
             <h1>{hello}</h1>
-            <p className="hm-date">{dayFace(now)}</p>
+            <p className="hm-date">{date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
           </header>
           <nav className="hm-cards" aria-label="Every page">
             {pages.map(({ href, name, Icon, line }) => (
