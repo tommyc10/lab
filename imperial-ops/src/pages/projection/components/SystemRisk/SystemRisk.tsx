@@ -7,9 +7,11 @@
 
 import { useRef, type CSSProperties } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { Word, spread } from '../../../../components/Skeleton';
 import { num, pct } from '../../../../lib/format';
 import { useFlip } from '../../../debrief/hooks/useFlip';
 import { useTweenedNumbers, useTweenedRows } from '../../../debrief/hooks/useTween';
+import { SYSTEMS } from '../../../debrief/data/mockData';
 import { change } from '../../../debrief/model/labels';
 import type { SystemRisk as Row } from '../../model/types';
 import './SystemRisk.css';
@@ -48,6 +50,33 @@ export function SystemRisk({ systems, scoped, onScope }: { systems: Row[]; scope
           </button>
         );
       })}
+    </div>
+  );
+}
+
+/** The systems while their figures are on their way: a row for each there is, busiest first, though
+ *  not yet which. */
+export function SystemRiskSkeleton() {
+  return (
+    <div className="ol-risk" aria-hidden>
+      {SYSTEMS.map((s, i) => (
+        <div className="ol-risk-row" key={s.id}>
+          <span className="ol-risk-name mn-truncate">
+            <Word w={spread(i, 62, 128)} />
+          </span>
+          <span className="ol-risk-track">
+            <span className="mn-skel" style={{ top: 2, width: `${92 - i * 8.5}%`, height: 8 }} />
+          </span>
+          <span className="ol-risk-num">
+            <Word w={16} />
+          </span>
+          <span className="ol-risk-change">
+            <span>
+              <Word w={33} />
+            </span>
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

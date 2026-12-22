@@ -5,9 +5,11 @@
  * away (debrief/hooks/useTween and useFlip). */
 
 import { useRef, type CSSProperties } from 'react';
+import { Word, spread } from '../../../../components/Skeleton';
 import { num } from '../../../../lib/format';
 import { useFlip } from '../../../debrief/hooks/useFlip';
 import { useTweenedNumbers, useTweenedRows } from '../../../debrief/hooks/useTween';
+import { CAUSES } from '../../../debrief/model/labels';
 import type { CauseOutlook as Row } from '../../model/types';
 
 export function CauseOutlook({ causes }: { causes: Row[] }) {
@@ -34,6 +36,28 @@ export function CauseOutlook({ causes }: { causes: Row[] }) {
           <span className="ol-pair-num">
             <span>{num(Math.round(v.last))}</span>
             {num(Math.round(v.next))}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** The causes while they're on their way: a row for each there is, most dispatches first. */
+export function CauseOutlookSkeleton() {
+  return (
+    <div className="ol-pair" aria-hidden>
+      {CAUSES.map((key, i) => (
+        <div className="ol-pair-row" key={key}>
+          <span className="ol-pair-name mn-truncate">
+            <Word w={spread(i, 58, 112)} />
+          </span>
+          <span className="ol-pair-bars">
+            <span className="mn-skel" style={{ width: `${spread(i, 56, 92)}%` }} />
+            <span className="mn-skel" style={{ width: `${98 - i * 7}%` }} />
+          </span>
+          <span className="ol-pair-num">
+            <Word w={52} />
           </span>
         </div>
       ))}

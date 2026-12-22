@@ -38,6 +38,16 @@
   fill: color-mix(in srgb, var(--tone-2) 26%, transparent);
 }
 
+/* While it waits (ProjectionChartSkeleton): the plot's own area, and a shape for each figure
+ * and month along its edges, each placed by the chart's own margins. */
+.ol-fc-plot > .mn-skel {
+  position: absolute;
+}
+
+.ol-fc-label {
+  height: 8px;
+}
+
 /* ---------- causes, before and after ---------- */
 
 .ol-pair {
@@ -70,9 +80,12 @@
   gap: 2px;
 }
 
+.ol-pair-bars > * {
+  height: 5px;
+}
+
 .ol-pair-bars i {
   display: block;
-  height: 5px;
   border-radius: 0 2px 2px 0;
   transform-origin: left;
 }
@@ -92,12 +105,63 @@
   white-space: nowrap;
 }
 
-.ol-pair-num span {
+.ol-pair-num span:not(.mn-skel) {
   margin-right: 6px;
   font-weight: 400;
   color: var(--fg-3);
 }
 
-.ol-pair-num span::after {
+.ol-pair-num span:not(.mn-skel)::after {
   content: ' →';
+}
+
+/* ---------- waiting, then landing ----------
+ *
+ * Opened before its data, the page tells the story in two halves, as the debrief does. The cards
+ * rise as it opens, with shapes in them ('rise'). When the data lands the cards stay where they
+ * are and what's in them draws itself, at once ([data-draw]): the history, then the projection out
+ * past today; bars from their baselines, then their ranges. The calendar's days were already on
+ * screen, so they're simply filled in. With the data already here it's one story, in the
+ * debrief's charts.css. */
+
+/* Nothing in a card can be picked or hovered until it's there. */
+.ol-grid[aria-busy='true'] .ol-panel-body {
+  pointer-events: none;
+}
+
+[data-animate='rise'] .ol-panel,
+[data-animate='rise'] .ol-kpi {
+  animation: ol-arrive 220ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+[data-draw] .ol-wipe {
+  animation: ol-wipe 900ms var(--ease-in-out) both;
+}
+
+[data-draw] .ol-wipe[data-late] {
+  animation-duration: 520ms;
+  animation-delay: 800ms;
+}
+
+[data-draw] .ol-grow-x {
+  animation: ol-grow-x 520ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+
+[data-draw] .ol-risk-range {
+  animation: ol-fade 360ms var(--ease-out) both;
+  animation-delay: calc(20ms + var(--i, 0) * 14ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-animate='rise'] .ol-panel,
+  [data-animate='rise'] .ol-kpi,
+  [data-draw] .ol-wipe,
+  [data-draw] .ol-wipe[data-late],
+  [data-draw] .ol-grow-x,
+  [data-draw] .ol-risk-range {
+    animation: ol-fade 150ms ease both;
+    animation-delay: 0ms;
+  }
 }

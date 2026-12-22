@@ -3,12 +3,38 @@
  * a day lights its predictions in the list beside it, and hovering a prediction lights its days. */
 
 import { useState, type CSSProperties } from 'react';
+import { Word } from '../../../../components/Skeleton';
 import { num } from '../../../../lib/format';
-import { WEEKDAYS, plural, weekdayDate } from '../../../debrief/model/labels';
+import { DAY, TODAY, WEEKDAYS, plural, weekdayDate } from '../../../debrief/model/labels';
 import { useSize } from '../../../debrief/hooks/useSize';
 import type { DayRisk, Prediction } from '../../model/types';
 import { Tip } from '../../../debrief/components/charts/Tip';
 import './RiskCalendar.css';
+
+const Weekdays = () => (
+  <div className="ol-cal-head" aria-hidden>
+    {WEEKDAYS.map((d) => (
+      <span key={d}>{d}</span>
+    ))}
+  </div>
+);
+
+const Key = () => (
+  <div className="ol-cal-foot" aria-hidden>
+    <span className="ol-cal-scale">
+      {[0, 1, 2, 3, 4].map((l) => (
+        <i key={l} data-level={l} />
+      ))}
+    </span>
+    Busier
+    <span className="ol-cal-key">
+      <i /> Prediction
+    </span>
+    <span className="ol-cal-key">
+      <i data-breach /> Likely breach
+    </span>
+  </div>
+);
 
 export function RiskCalendar({
   days,
@@ -30,11 +56,7 @@ export function RiskCalendar({
 
   return (
     <div className="ol-cal">
-      <div className="ol-cal-head" aria-hidden>
-        {WEEKDAYS.map((d) => (
-          <span key={d}>{d}</span>
-        ))}
-      </div>
+      <Weekdays />
       <div
         className="ol-cal-grid"
         ref={gridRef}
@@ -98,20 +120,29 @@ export function RiskCalendar({
           />
         )}
       </div>
-      <div className="ol-cal-foot" aria-hidden>
-        <span className="ol-cal-scale">
-          {[0, 1, 2, 3, 4].map((l) => (
-            <i key={l} data-level={l} />
-          ))}
-        </span>
-        Busier
-        <span className="ol-cal-key">
-          <i /> Prediction
-        </span>
-        <span className="ol-cal-key">
-          <i data-breach /> Likely breach
-        </span>
+      <Key />
+    </div>
+  );
+}
+
+/** The days ahead before anything is known about them. The dates themselves are certain, so they're
+ *  real; each day's count is a shape and its shade waits. */
+export function RiskCalendarSkeleton({ horizon }: { horizon: number }) {
+  return (
+    <div className="ol-cal" aria-hidden>
+      <Weekdays />
+      <div className="ol-cal-grid" style={{ gridTemplateRows: `repeat(${horizon}, minmax(0, 1fr))` }}>
+        {Array.from({ length: horizon * 7 }, (_, i) => (
+          <div key={i} className="ol-cal-day" data-today={i === 0 || undefined}>
+            <span className="ol-cal-date">{new Date(TODAY + i * DAY).getUTCDate()}</span>
+            <span className="ol-cal-n">
+              {/* Weekends are quiet: one digit, not two. */}
+              <Word w={i % 7 > 4 ? 7.5 : 15} />
+            </span>
+          </div>
+        ))}
       </div>
+      <Key />
     </div>
   );
 }

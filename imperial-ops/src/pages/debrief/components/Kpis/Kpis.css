@@ -63,6 +63,11 @@
   margin-left: auto;
 }
 
+/* Its shape, while it's on its way, keeps the sheen inside itself; a line's ends may stick out. */
+.ol-kpi-row .ol-spark.mn-skel {
+  overflow: hidden;
+}
+
 .ol-kpi-foot {
   display: flex;
   align-items: center;

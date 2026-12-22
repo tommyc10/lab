@@ -11,7 +11,7 @@ import { useState, type PointerEvent } from 'react';
 import { num } from '../../../../lib/format';
 import { useSize } from '../../../debrief/hooks/useSize';
 import { slots, useTweenedNumbers, useTweenedSeries } from '../../../debrief/hooks/useTween';
-import { dayMonth, monthName, niceAxis } from '../../../debrief/model/labels';
+import { TODAY, WEEK, dayMonth, iso, monthName, niceAxis } from '../../../debrief/model/labels';
 import type { AheadPoint, HistoryPoint } from '../../model/types';
 import { labelled } from '../../../debrief/components/charts/VolumeChart';
 import { Tip } from '../../../debrief/components/charts/Tip';
@@ -159,6 +159,37 @@ export function ProjectionChart({ history, ahead }: { history: HistoryPoint[]; a
               </>
             )}
           </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** The chart while its weeks are on their way: a plain area where the plot will be, a shape where
+ *  each figure will sit beside it, and one under each new month (the scope says which weeks). No
+ *  line, so it can't be read as a quiet few months. */
+export function ProjectionChartSkeleton({ weeks, horizon }: { weeks: number; horizon: number }) {
+  const starts = Array.from({ length: weeks + horizon }, (_, i) => iso(TODAY + (i - weeks) * WEEK));
+  const show = labelled(starts);
+  // The axis nearly always has these four figures, the top one at the top of the plot and 0 at its foot.
+  const figures = [20, 20, 13, 7];
+  return (
+    <div className="ol-fc" aria-hidden>
+      <div className="ol-fc-plot">
+        <span className="mn-skel" data-shape="card" style={{ top: M.top, right: M.right - 8, bottom: M.bottom, left: M.left }} />
+        {figures.map((width, i) => {
+          const down = i / (figures.length - 1);
+          return <span key={i} className="mn-skel ol-fc-label" style={{ width, right: `calc(100% - ${M.left - 10}px)`, top: `calc(${M.top - 4}px + (100% - ${M.top + M.bottom}px) * ${down})` }} />;
+        })}
+        {starts.map(
+          (start, i) =>
+            show[i] && (
+              <span
+                key={start}
+                className="mn-skel ol-fc-label"
+                style={{ width: 20, bottom: 6, left: `calc(${M.left - 10}px + (100% - ${M.left + M.right}px) * ${(i + 0.5) / starts.length})` }}
+              />
+            ),
         )}
       </div>
     </div>

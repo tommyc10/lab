@@ -4,6 +4,7 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { Word } from '../../../../components/Skeleton';
 import { pct } from '../../../../lib/format';
 import { useTweenedNumbers } from '../../hooks/useTween';
 import { Sparkline } from '../charts/Sparkline';
@@ -25,16 +26,42 @@ export interface KpiTile {
   split?: number;
 }
 
+/** A tile whose figures are on their way. Its label is known; the rest are shapes, this wide. */
+export interface KpiShape {
+  label: string;
+  shape: { value: number; foot: number[]; spark?: boolean };
+}
+
 /** A figure that counts to its new value when the scope changes. It keeps its own state, so
  *  only the figure re-renders each frame of the count, never the page around it. */
 export function Counting<T extends Record<string, number>>({ numbers, render }: { numbers: T; render: (shown: T) => ReactNode }) {
   return <>{render(useTweenedNumbers(numbers))}</>;
 }
 
-export function Kpis({ tiles }: { tiles: KpiTile[] }) {
+export function Kpis({ tiles }: { tiles: (KpiTile | KpiShape)[] }) {
   return (
     <div className="ol-kpis" data-area="kpis">
       {tiles.map((tile, i) => {
+        // The same card either way, so a tile that lands is filled in, not replaced.
+        if ('shape' in tile)
+          return (
+            <div className="ol-kpi" key={tile.label} style={{ '--i': i } as CSSProperties}>
+              <div className="ol-kpi-label">{tile.label}</div>
+              <div className="ol-kpi-row" aria-hidden>
+                <div className="ol-kpi-value">
+                  <Word w={tile.shape.value} />
+                </div>
+                {tile.shape.spark && <span className="mn-skel ol-spark" />}
+              </div>
+              <div className="ol-kpi-foot" aria-hidden>
+                {tile.shape.foot.map((w, j) => (
+                  <span key={j}>
+                    <Word w={w} />
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
         const worse = tile.change != null && tile.better && (tile.better === 'up' ? tile.change <= -0.1 : tile.change >= 0.1);
         return (
           <div className="ol-kpi" key={tile.label} style={{ '--i': i } as CSSProperties}>

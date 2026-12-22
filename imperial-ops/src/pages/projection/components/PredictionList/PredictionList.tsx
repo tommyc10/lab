@@ -4,6 +4,7 @@
 
 import { forwardRef, type CSSProperties } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { Word, spread } from '../../../../components/Skeleton';
 import { num, pct } from '../../../../lib/format';
 import { systemName } from '../../../debrief/data/mockData';
 import { CAUSE_LABEL, plural } from '../../../debrief/model/labels';
@@ -85,3 +86,54 @@ export const PredictionList = forwardRef<
     </div>
   );
 });
+
+/** Predictions on their way: a real card's own lines, each a shape. How many are due isn't known, so
+ *  there are enough to fill the column. */
+export function PredictionListSkeleton({ count }: { count: number }) {
+  return (
+    <div className="ol-preds" aria-hidden>
+      {Array.from({ length: count }, (_, i) => (
+        <div className="ol-pred" key={i}>
+          <div className="ol-pred-date">
+            <span>
+              <Word w={22} />
+            </span>
+            <b>
+              <Word w={18} />
+            </b>
+            <span>
+              <Word w={24} />
+            </span>
+          </div>
+          <div className="ol-pred-main">
+            <div className="ol-pred-title">
+              <Word w={spread(i, 200, 260)} />
+            </div>
+            <div className="ol-pred-meta mn-truncate">
+              <Word w={spread(i + 3, 120, 220)} />
+            </div>
+            <div className="ol-pred-action mn-truncate">
+              <Word w={spread(i + 5, 220, 300)} />
+            </div>
+          </div>
+          <div className="ol-pred-side">
+            <div className="ol-pred-odds">
+              <b>
+                <Word w={30} />
+              </b>
+            </div>
+            <span className="mn-skel ol-pred-meter" />
+            <span className="ol-pred-dispatches">
+              <Word w={69} />
+            </span>
+            <span className="mn-link ol-pred-back">
+              <span>
+                <Word w={54} />
+              </span>
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
