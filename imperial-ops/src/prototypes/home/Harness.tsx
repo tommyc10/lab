@@ -4,18 +4,18 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react';
 import { Activity, CalendarClock, History, House, ListFilter, Moon, Siren, Sun, TrendingUp, Users } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
-import { CatchUp } from './variants/CatchUp';
-import { Day } from './variants/Day';
-import { Find } from './variants/Find';
-import { Focus } from './variants/Focus';
+import { Columns } from './variants/Columns';
+import { Index } from './variants/Index';
+import { Letter } from './variants/Letter';
+import { Preview } from './variants/Preview';
 import '../bridge/picker.css';
 import './home.css';
 
 const VARIANTS: { name: string; View: ComponentType }[] = [
-  { name: 'Focus', View: Focus },
-  { name: 'Catch up', View: CatchUp },
-  { name: 'Find', View: Find },
-  { name: 'Day', View: Day },
+  { name: 'Index', View: Index },
+  { name: 'Preview', View: Preview },
+  { name: 'Letter', View: Letter },
+  { name: 'Columns', View: Columns },
 ];
 
 const PAGES = [
@@ -56,7 +56,6 @@ export function Harness() {
       if (typing(e.target) || e.metaKey || e.ctrlKey || e.altKey) return;
       const n = Number(e.key);
       if (n >= 1 && n <= VARIANTS.length) pick(n - 1);
-      else if (e.key === 'r') setMount((m) => m + 1);
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -117,7 +116,7 @@ function Picker({ names, current, onPick, onReplay }: { names: string[]; current
         </button>
       ))}
       <span className="proto-picker-divider" aria-hidden />
-      <button className="proto-picker-item proto-picker-replay" aria-label="Start this version again (R)" onClick={onReplay}>
+      <button className="proto-picker-item proto-picker-replay" aria-label="Start this version again" onClick={onReplay}>
         ↻
       </button>
     </nav>
