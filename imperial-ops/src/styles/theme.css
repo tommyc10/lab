@@ -74,6 +74,8 @@
   --tone-4: #2b2b2b;
   /* the band of light that crosses a waiting page (see mn-skel in ui.css) */
   --sheen: rgba(255, 255, 255, 0.13);
+  /* the light on Home's search button, in order round its edge: the only colours that aren't a status */
+  --search-glow: #f033b3 #ff7829 #ff3363 #2980ff #24c26b #1fb3b8 #3375ff #7345ff;
   font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.5;

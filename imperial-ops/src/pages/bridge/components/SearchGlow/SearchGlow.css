@@ -1,0 +1,23 @@
+/* Over the button's fill, under its words. The canvas is bigger than the button so the light can fall
+ * outside it, and takes no clicks, so the button's edge is still where it looks. */
+
+.hm-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hm-glow canvas {
+  position: absolute;
+  inset: -72px;
+  width: calc(100% + 144px);
+  height: calc(100% + 144px);
+  animation: hm-glow-in 600ms var(--ease-out);
+}
+
+@keyframes hm-glow-in {
+  from {
+    opacity: 0;
+  }
+}

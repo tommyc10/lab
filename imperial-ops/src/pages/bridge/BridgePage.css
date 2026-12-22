@@ -31,6 +31,7 @@
   justify-content: center;
   padding: 64px 40px 112px; /* sits a little above the middle, where it looks centred */
   text-align: center;
+  overflow-x: clip; /* in a narrow pane the search button's light reaches past the edge */
 }
 
 .hm-page h1 {
@@ -46,8 +47,10 @@
   color: var(--fg-3);
 }
 
-/* The sidebar's search button, larger: both open ⌘K. */
+/* The sidebar's search button, larger and lit (SearchGlow): both open ⌘K. */
 .hm-search {
+  position: relative;
+  isolation: isolate; /* keeps the glow over this fill and under these words */
   display: flex;
   align-items: center;
   gap: 12px;
@@ -58,15 +61,20 @@
   border: 0;
   border-radius: 14px;
   background: var(--l3);
-  box-shadow:
-    inset 0 1px 0 var(--card-edge),
-    inset 0 0 0 1px var(--line-2);
-  color: var(--fg-3);
+  box-shadow: inset 0 0 0 1px var(--line); /* the glow lights this edge, so it has no lit top of its own */
+  color: var(--fg-2);
   font-size: 15px;
   text-align: left;
   transition:
     background-color 150ms ease,
     transform 160ms var(--ease-out);
+}
+
+/* The light stays behind the words round it. */
+.hm-date,
+.hm-pages {
+  position: relative;
+  z-index: 1;
 }
 
 .hm-search span {

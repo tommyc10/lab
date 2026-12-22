@@ -14,6 +14,7 @@ import { navigate } from '../../lib/route';
 import { CURRENT_USER } from '../directives/data/mockData';
 import { useSignalStream } from '../signals/hooks/useSignalStream';
 import { BridgePalette } from './components/Palette/BridgePalette';
+import { SearchGlow } from './components/SearchGlow/SearchGlow';
 import './BridgePage.css';
 
 export function BridgePage() {
@@ -66,6 +67,7 @@ export function BridgePage() {
           <h1>{hello}</h1>
           <p className="hm-date">{date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
           <button type="button" className="hm-search" onClick={() => setPaletteOpen(true)}>
+            <SearchGlow />
             <Search size={17} />
             <span>Search or jump to…</span>
             <kbd>⌘K</kbd>

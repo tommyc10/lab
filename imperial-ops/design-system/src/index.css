@@ -92,6 +92,7 @@
   --scrim: rgba(0, 0, 0, 0.08); /* behind the command palette */
   --overlay: rgba(0, 0, 0, 0.2); /* behind a dialog */
   --sheen: rgba(255, 255, 255, 0.85); /* the band of light that crosses a waiting page */
+  --search-glow: #f033b3 #ff7829 #ff3363 #2980ff #24c26b #1fb3b8 #3375ff #7345ff; /* both themes: Home's search button only */
   --focus-glow: rgba(0, 0, 0, 0.05);
   --focus-ring: rgba(0, 0, 0, 0.4);
   --selection: rgba(0, 0, 0, 0.12);

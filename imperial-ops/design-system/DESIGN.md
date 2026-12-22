@@ -66,6 +66,8 @@ colors:
       tone-2: "#9a9a9a"
       tone-3: "#646464"
       tone-4: "#2b2b2b"
+    glow: # both themes; Home's search button only, in order round its edge
+      search-glow: "#f033b3 #ff7829 #ff3363 #2980ff #24c26b #1fb3b8 #3375ff #7345ff"
   light: # same names, new values. Components never change.
     surface: { l0: "#efefef", l1: "#f7f7f7", l2: "#ffffff", l3: "#fafafa", l4: "#ececec", l5: "#e2e2e2" }
     line: { line: "rgba(0,0,0,0.07)", line-2: "rgba(0,0,0,0.1)", line-3: "rgba(0,0,0,0.2)" }
@@ -232,7 +234,8 @@ real hails. The look follows from that:
 If you remember nothing else, these eight produce something that belongs.
 
 1. **Greys only.** Colour appears only when it means a status: green active, amber
-   petitioned, orange warning, red danger.
+   petitioned, orange warning, red danger. The one exception is the light on Home's search
+   button (see Motion).
 2. **Depth is a ladder of six greys.** `l0` is the heaviest (sidebar), `l5` the lightest
    (hover). To lift something, step up one rung.
 3. **Edges are white at 7 to 18% opacity,** drawn as a 1px *inset* `box-shadow`, so they
@@ -291,6 +294,7 @@ and placeholders. In a sentence, the important words are `fg` at weight 500 insi
 text; nothing is ever brighter than `fg`.
 
 **Status is the only colour.** See "Status" below for what each means and the pill formula.
+Home's search button is the one thing lit in colour for its own sake (see Motion).
 
 **The accent is white.** `primary` on `primary-fg`. Reserve it for the single most
 important action on screen, the brand mark and the toast's check.
@@ -329,7 +333,7 @@ groups. Only the panes scroll, never the page. `[` and `]` tuck the sidebar and 
 list away; from the button the grid columns animate over 240ms, from the key they move at once, and the detail pane takes the room.
 
 **Home** (the Bridge) sits in the middle of an otherwise empty pane: a 32px greeting, the date, a 52px
-search button that opens ⌘K, then every page as a 56px icon tile with its name. Under a name goes the
+search button that opens ⌘K, lit round its edge (see Motion), then every page as a 56px icon tile with its name. Under a name goes the
 sidebar's own count ("8 waiting"), and only when there is one. Nothing on it asks for a decision, and it
 has no charts, cards or art.
 
@@ -481,6 +485,13 @@ colour (what the directive caught, in green); every other series is a grey from 
   breathes in place rather than travels, and it's grey because colour here means status. The
   beam's wrapper is the block's outer box, so the glow leaves with it. Reduced motion: the
   package shows no glow at all; the heading ("Found overnight 3") carries the state.
+- **Home's search button breathes in colour** (`components/SearchGlow/`, on the Bridge page): a crisp
+  1px line, a glow up to 19px deep inside the edge and 22px outside it, and the eight `search-glow`
+  colours. They stay where they are and swell in turn; nothing travels. It's the only decorative
+  colour in the product, allowed because Home has nothing to decide and this is where you start.
+  Never a second one, and never on a page with work on it. It runs at 30 frames a second, brightens
+  by a third on hover and focus, and turns to ink on paper. Reduced motion: it holds still. No
+  WebGL 2: the button keeps its plain ring.
 - **Two things that resolve are carried into their result by a wave** (`distortion-waves`,
   libraries.dev/waves; `components/Wave/`): signing in, and a decision on a directive. Only these.
   They're the only moves longer than the interface's 320ms outside a data story, because each
@@ -734,7 +745,8 @@ Rules it keeps:
 
 **Don't**
 
-- Don't use colour for anything that is not a status. No blue links, no brand tint.
+- Don't use colour for anything that is not a status. No blue links, no brand tint. Home's search
+  glow is the only exception.
 - Don't put a drop shadow on anything that sits on the page.
 - Don't use pure black or pure white as a surface in dark.
 - Don't make text brighter than `fg` for emphasis. Change the weight.
@@ -808,7 +820,7 @@ one-word utilities: `surface-card`, `surface-lead`, `surface-well`, `surface-rai
 ## Checklist before you say it is done
 
 - [ ] No raw hex or `rgb()` in component code; every colour is a token.
-- [ ] No colour that is not a status. One primary button at most.
+- [ ] No colour that is not a status (Home's search glow aside). One primary button at most.
 - [ ] Every radius, control height and font size is in the scale.
 - [ ] No drop shadow on anything that is not floating.
 - [ ] Hover, pressed, focus-visible, disabled and selected all exist and match the recipes.
