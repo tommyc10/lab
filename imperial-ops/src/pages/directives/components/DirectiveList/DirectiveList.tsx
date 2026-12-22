@@ -1,10 +1,14 @@
 /* The directive list: title, crew filter, search, status tabs, sort, the rows, and keyboard hints.
  * It shows whatever `visible` it's given; filtering and sorting happen in useDirectiveView.
  * `pinned` is whatever the page wants above the rows (the overnight suggestions), or in their
- * place on the Unseen tab, which lists suggestions rather than directives. */
+ * place on the Unseen tab, which lists suggestions rather than directives.
+ *
+ * While the directives are on their way, the counts and the rows are shapes; everything else is
+ * already itself, and what's typed or picked meanwhile is kept for when they land. */
 
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { AlertTriangle, Clock, Flag, Search } from 'lucide-react';
+import { Word, spread } from '../../../../components/Skeleton';
 import { NOW } from '../../../../lib/clock';
 import { pct } from '../../../../lib/format';
 import type { Pin } from '../../hooks/usePinnedCrews';
@@ -17,8 +21,42 @@ import { CrewPicker } from '../CrewPicker/CrewPicker';
 import { SortMenu } from './SortMenu';
 import './DirectiveList.css';
 
+/** How many rows to draw while they're on their way. */
+const ROWS = 20;
+
+/** A row to come: a real row's boxes, with shapes for its words. */
+const RowShape = ({ i }: { i: number }) => (
+  <div className="mn-row" aria-hidden inert>
+    <span className="mn-skel" data-shape="pill" style={{ width: 8, height: 8 }} />
+    <div className="mn-row-main">
+      <div className="mn-row-name">
+        <Word w={spread(i, 230, 320)} />
+      </div>
+      <div className="mn-row-meta">
+        <span className="mn-mono">
+          <Word w={58} />
+        </span>
+        <span className="mn-truncate">
+          <Word w={spread(i + 5, 50, 110)} />
+        </span>
+      </div>
+    </div>
+    <div className="mn-row-side">
+      <span className="mn-row-conf">
+        <span>
+          <Word w={26} />
+        </span>
+      </span>
+      <span className="mn-subtle">
+        <Word w={34} />
+      </span>
+    </div>
+  </div>
+);
+
 export function DirectiveList({
   hidden,
+  loading,
   directives,
   view,
   update,
@@ -34,6 +72,8 @@ export function DirectiveList({
   leaving,
 }: {
   hidden: boolean;
+  /** The directives are on their way. */
+  loading: boolean;
   /** Every directive, for the crew filter's counts. `visible` is what the list shows. */
   directives: Directive[];
   view: ViewState;
@@ -57,17 +97,17 @@ export function DirectiveList({
   const exiting = leaving && !visible.some((r) => r.id === leaving.directive.id) ? leaving : null;
   const drawn = exiting ? [...visible.slice(0, exiting.at), exiting.directive, ...visible.slice(exiting.at)] : visible;
 
-  // Keep the selected row in view when J/K moves past the edge of the list.
+  // Keep the selected row in view when J/K moves past the edge of the list, and when a linked one lands.
   useEffect(() => {
     listRef.current?.querySelector('[data-selected]')?.scrollIntoView({ block: 'nearest' });
-  }, [selectedId]);
+  }, [selectedId, loading]);
 
   return (
     <section className="mn-list" inert={hidden}>
       <header className="mn-list-head" data-tour="list-tools">
         <div className="mn-list-title">
           <h1>Directives</h1>
-          <CrewPicker directives={directives} view={view} update={update} pins={pins} onTogglePin={onTogglePin} />
+          <CrewPicker loading={loading} directives={directives} view={view} update={update} pins={pins} onTogglePin={onTogglePin} />
         </div>
         <div className="mn-list-find">
           <label className="mn-search">
@@ -94,15 +134,17 @@ export function DirectiveList({
                 onClick={() => update({ status: tab.key })}
               >
                 {tab.label}
-                <span>{counts[tab.key]}</span>
+                {/* As wide as the digits to come: two for All. */}
+                <span>{loading ? <Word w={tab.key === 'all' ? 14.4 : 7.2} /> : counts[tab.key]}</span>
               </button>
             ))}
           </div>
         </div>
       </header>
 
-      <div className="mn-rows" ref={listRef} data-tour="rows" role="listbox" aria-label="Directives">
+      <div className="mn-rows" ref={listRef} data-tour="rows" role="listbox" aria-label="Directives" aria-busy={loading}>
         {pinned}
+        {loading && Array.from({ length: ROWS }, (_, i) => <RowShape key={i} i={i} />)}
         {drawn.map((directive) => (
           <div
             key={directive.id}
@@ -142,7 +184,7 @@ export function DirectiveList({
             </div>
           </div>
         ))}
-        {drawn.length === 0 && !pinned && (
+        {!loading && drawn.length === 0 && !pinned && (
           <div className="mn-empty">
             <div>No directives match</div>
             <button className="mn-btn" onClick={() => update({ query: '', status: 'all', crewId: 'all' })}>

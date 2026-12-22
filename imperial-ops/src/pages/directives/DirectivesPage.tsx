@@ -10,9 +10,13 @@
  *   BreachView one breach, in a popup over the page when a row is clicked
  *   Tour         the guided tour, over everything (its code lives in tours/)
  *
+ * Until the directives land (hooks/useFetched) the list and the pane are shapes, each in its own layout
+ * (RowShape, OvernightSkeleton, DirectiveSkeleton). There are no directives to act on yet, so the keys that
+ * need one do nothing, and a directive the address names stays named until it can be opened.
+ *
  * Data flows down as props; changes come back up as callbacks (onSelect, onAction…). */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { toast } from 'sonner';
 import { CommandPalette } from './components/CommandPalette/CommandPalette';
@@ -21,14 +25,17 @@ import { SuggestionToast } from './components/common/SuggestionToast';
 import { BreachesPanel } from './components/Breaches/BreachesPanel';
 import { BreachView } from './components/Breaches/BreachView';
 import { DirectiveDetail } from './components/DirectiveDetail/DirectiveDetail';
-import { OvernightBlock } from './components/DirectiveList/OvernightBlock';
+import { DirectiveSkeleton } from './components/DirectiveDetail/DirectiveSkeleton';
+import { OvernightBlock, OvernightSkeleton } from './components/DirectiveList/OvernightBlock';
 import { DirectiveList } from './components/DirectiveList/DirectiveList';
 import { UnseenList } from './components/DirectiveList/UnseenList';
 import { SuggestionButtons, SuggestionDetail } from './components/SuggestionDetail/SuggestionDetail';
 import { PaneToggles } from '../../components/PaneToggles';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
 import { waveRun, type WaveRun } from '../../components/Wave/WaveSwap';
+import { useFetched } from '../../hooks/useFetched';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
+import { useSheen } from '../../hooks/useSheen';
 import { useTheme } from '../../hooks/useTheme';
 import { NOW } from '../../lib/clock';
 import { navigate } from '../../lib/route';
@@ -48,6 +55,9 @@ import { actionsFor } from './model/policy';
 import { canTighten, isUnseen, petitionedFrom } from './model/suggestions';
 import type { Directive, RelatedBreach, DirectiveAction } from './model/types';
 
+/** What there is to show while the directives are on their way. */
+const NONE: Directive[] = [];
+
 /** How long the overnight block takes to fade out; its exit in OvernightBlock.css is the same length. */
 const BLOCK_EXIT_MS = 150;
 
@@ -66,7 +76,9 @@ export function DirectivesPage({
   /** Open filtered to this crew (a pinned crew in the sidebar, picked on another page). */
   initialCrew?: Pin | null;
 }) {
-  const directives = useDirectivesStore((s) => s.directives);
+  const ready = useFetched('directives');
+  const fetched = useDirectivesStore((s) => s.directives);
+  const directives = ready ? fetched : NONE;
   const { view, update, visible, counts } = useDirectiveView(directives, initialCrew ? { groupBy: initialCrew.by, crewId: initialCrew.id } : undefined);
   const [pins, togglePin] = usePinnedCrews();
   // A directive's id, or an overnight suggestion's: both are rows in the same list.
@@ -99,9 +111,11 @@ export function DirectivesPage({
   const [composerVia, setComposerVia] = useState<'key' | 'pointer'>('pointer');
   const [theme, toggleTheme] = useTheme();
   const [detailRef, mode] = usePaneMode();
+  const rootRef = useRef<HTMLDivElement>(null);
+  useSheen(rootRef);
   const searchRef = useRef<HTMLInputElement>(null);
   const breachSearchRef = useRef<HTMLInputElement>(null);
-  const tour = useTour(TOUR_STEPS.length);
+  const tour = useTour(TOUR_STEPS.length, { auto: ready });
   // Whether the tour opened the decision form (to show it), so it only closes its own.
   const tourDecision = useRef(false);
 
@@ -136,6 +150,7 @@ export function DirectivesPage({
   // block's wait with the petitioned directives; the older, unseen ones have a tab of their own.
   const words = view.query.toLowerCase().split(/\s+/).filter(Boolean);
   const inScope = ({ suggestion: s, directive }: Suggested) =>
+    ready &&
     (view.crewId === 'all' || groupKey(directive, view.groupBy) === view.crewId) &&
     words.every((word) => `${s.id} ${s.name} ${crewById(s.crewId).name}`.toLowerCase().includes(word));
   const inBlock = overnight.recent.filter(inScope);
@@ -180,10 +195,13 @@ export function DirectivesPage({
   const rowKey = rows.join();
 
   // Keep the selection valid: if the list no longer shows what's selected, pick its first directive.
-  useEffect(() => {
+  // While the directives are on their way there's nothing to check it against, so a linked one is kept.
+  // A layout effect, so the first directive is open in the same frame the list lands.
+  useLayoutEffect(() => {
+    if (!ready) return;
     if (!rows.length) return setSelectedId(null);
     if (!selectedId || !rows.includes(selectedId)) setSelectedId(visible[0]?.id ?? rows[0]);
-  }, [rowKey, selectedId]);
+  }, [ready, rowKey, selectedId]);
 
   /** Start a decision on the selected directive, if that action is allowed. */
   const act = (action: DirectiveAction, via: 'key' | 'pointer') => {
@@ -318,6 +336,7 @@ export function DirectivesPage({
 
   /** Start the tour with everything it points at on screen, on a directive that's waiting for a decision. */
   const startTour = () => {
+    if (!ready) return; // nothing to point at yet
     setHideSide(false);
     setHideList(false);
     setBreachesOpen(false);
@@ -383,8 +402,17 @@ export function DirectivesPage({
     },
   });
 
+  const toolbar = (
+    <PaneToggles
+      hideSide={hideSide}
+      hideList={hideList}
+      onToggleSide={() => setHideSide((hidden) => !hidden)}
+      onToggleList={() => setHideList((hidden) => !hidden)}
+    />
+  );
+
   return (
-    <div className="mn mn-directives" inert={tour.open} data-hide-side={hideSide || undefined} data-hide-list={hideList || undefined}>
+    <div className="mn mn-directives" ref={rootRef} inert={tour.open} data-hide-side={hideSide || undefined} data-hide-list={hideList || undefined}>
       <Sidebar
         hidden={hideSide}
         page="directives"
@@ -398,6 +426,7 @@ export function DirectivesPage({
 
       <DirectiveList
         hidden={hideList}
+        loading={!ready}
         directives={directives}
         view={view}
         update={update}
@@ -411,7 +440,10 @@ export function DirectivesPage({
         arrivedId={arrivedId}
         leaving={leavingDirective}
         pinned={
-          onUnseen ? (
+          !ready ? (
+            // On the tabs that show it.
+            (view.status === 'all' || view.status === 'petitioned') && <OvernightSkeleton />
+          ) : onUnseen ? (
             <UnseenList
               items={withLeaving(unseen, true)}
               leavingId={leavingRow?.suggestion.id}
@@ -440,7 +472,9 @@ export function DirectivesPage({
       />
 
       <section className="mn-detail" ref={detailRef}>
-        {selected ? (
+        {!ready ? (
+          <DirectiveSkeleton id={selectedId} mode={mode} toolbar={toolbar} />
+        ) : selected ? (
           <DirectiveDetail
             directive={selected}
             directives={directives}
@@ -452,14 +486,7 @@ export function DirectivesPage({
             onFlag={(open) => (open ? flag() : setFlagging(false))}
             onSaveFlag={saveFlag}
             onRemoveFlag={removeFlag}
-            toolbar={
-              <PaneToggles
-                hideSide={hideSide}
-                hideList={hideList}
-                onToggleSide={() => setHideSide((hidden) => !hidden)}
-                onToggleList={() => setHideList((hidden) => !hidden)}
-              />
-            }
+            toolbar={toolbar}
             onAction={(action) => act(action, 'pointer')}
             onSelect={setSelectedId}
             onViewBreaches={() => setBreachesOpen(true)}
@@ -471,14 +498,7 @@ export function DirectivesPage({
             suggested={suggested}
             directives={directives}
             mode={mode}
-            toolbar={
-              <PaneToggles
-                hideSide={hideSide}
-                hideList={hideList}
-                onToggleSide={() => setHideSide((hidden) => !hidden)}
-                onToggleList={() => setHideList((hidden) => !hidden)}
-              />
-            }
+            toolbar={toolbar}
             onPetition={() => petition(suggested)}
             onDismiss={() => dismiss(suggested)}
             arrive={retuned}

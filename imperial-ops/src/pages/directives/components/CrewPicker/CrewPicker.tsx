@@ -8,18 +8,22 @@ import { useState } from 'react';
 import { Popover } from '@base-ui/react/popover';
 import { Command } from 'cmdk';
 import { Check, ChevronDown, Pin as PinIcon, Search, X } from 'lucide-react';
+import { Word } from '../../../../components/Skeleton';
 import { MAX_PINS, samePin, type Pin } from '../../hooks/usePinnedCrews';
 import { CREW_BYS, CREW_BY_LABEL, rankedCrews, scopeName, type GroupBy, type ViewState } from '../../model/browse';
 import type { Directive } from '../../model/types';
 import './CrewPicker.css';
 
 export function CrewPicker({
+  loading,
   directives,
   view,
   update,
   pins,
   onTogglePin,
 }: {
+  /** The crews are on their way: a picked one has no name yet, and there's no list to open. */
+  loading: boolean;
   directives: Directive[];
   view: ViewState;
   update: (patch: Partial<ViewState>) => void;
@@ -50,8 +54,8 @@ export function CrewPicker({
           setOpen(next);
         }}
       >
-        <Popover.Trigger className="mn-gp-trigger" data-filtered={filtered || undefined}>
-          <span className="mn-truncate">{scopeName(view)}</span>
+        <Popover.Trigger className="mn-gp-trigger" data-filtered={filtered || undefined} inert={loading}>
+          <span className="mn-truncate">{loading && filtered ? <Word w={80} /> : scopeName(view)}</span>
           <ChevronDown size={13} />
         </Popover.Trigger>
         <Popover.Portal>

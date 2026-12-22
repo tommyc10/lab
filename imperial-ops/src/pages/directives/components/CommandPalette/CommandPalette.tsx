@@ -102,15 +102,18 @@ export function CommandPalette({
           </Command.Group>
         )}
 
-        <Command.Group heading="Directives">
-          {directives.map((directive) => (
-            <Command.Item key={directive.id} value={`${directive.id} ${directive.name}`} onSelect={run(() => onSelect(directive.id))}>
-              <span className="mn-dot" data-status={dotStatus(directive)} />
-              <span className="mn-truncate">{directive.name}</span>
-              <span className="mn-palette-meta mn-mono">{directive.id}</span>
-            </Command.Item>
-          ))}
-        </Command.Group>
+        {/* None while they're on their way, and no heading over nothing. */}
+        {directives.length > 0 && (
+          <Command.Group heading="Directives">
+            {directives.map((directive) => (
+              <Command.Item key={directive.id} value={`${directive.id} ${directive.name}`} onSelect={run(() => onSelect(directive.id))}>
+                <span className="mn-dot" data-status={dotStatus(directive)} />
+                <span className="mn-truncate">{directive.name}</span>
+                <span className="mn-palette-meta mn-mono">{directive.id}</span>
+              </Command.Item>
+            ))}
+          </Command.Group>
+        )}
 
         <Command.Group heading="Filter">
           {STATUS_TABS.map((tab) => (
@@ -133,7 +136,7 @@ export function CommandPalette({
           <Command.Item value="crew all" onSelect={run(() => onCrew('all'))}>
             All crews
           </Command.Item>
-          {CREWS.map((crew) => (
+          {(directives.length > 0 ? CREWS : []).map((crew) => (
             <Command.Item key={crew.id} value={`crew ${crew.name} ${crew.unit}`} onSelect={run(() => onCrew(crew.id))}>
               {crew.name}
               <span className="mn-palette-meta">{crew.unit}</span>

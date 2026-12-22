@@ -10,6 +10,7 @@
 import { useEffect, useState } from 'react';
 import { BorderBeam } from 'border-beam';
 import { AlertTriangle, ChevronDown } from 'lucide-react';
+import { Word } from '../../../../components/Skeleton';
 import type { Theme } from '../../../../hooks/useTheme';
 import type { RefreshNight } from '../../data/overnightData';
 import type { Suggested } from '../../hooks/useSuggestions';
@@ -156,6 +157,27 @@ export function OvernightBlock({
         })}
     </div>
     </BorderBeam>
+  );
+}
+
+/** The block while it's on its way: folded to its heading, as it lands. No beam: that asks for a
+ *  decision, and there's nothing to decide yet. */
+export function OvernightSkeleton() {
+  return (
+    <div className="mn-overnight-beam" aria-hidden inert>
+      <div className="mn-overnight" data-collapsed>
+        <div className="mn-overnight-head">
+          <span className="mn-skel" style={{ width: 13, height: 13, margin: '0 2px 0 -1px' }} />
+          <span className="mn-overnight-title">
+            <Word w={103} />
+          </span>
+          <span className="mn-overnight-sum">
+            <Word w={91} />
+          </span>
+          <span className="mn-skel" style={{ width: 18, height: 18 }} />
+        </div>
+      </div>
+    </div>
   );
 }
 
