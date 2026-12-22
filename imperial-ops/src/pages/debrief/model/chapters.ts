@@ -48,7 +48,7 @@ export interface MethodStep {
 }
 
 /** In the order judge() asks, so each step only sees what the ones before let through. */
-const PATH: { ask: string; exits: Verdict[] }[] = [
+export const PATH: { ask: string; exits: Verdict[] }[] = [
   { ask: 'Does an active directive match it?', exits: ['directive', 'both'] },
   { ask: 'Was a sanctioned refit running?', exits: ['refit'] },
   { ask: 'Could every directive read its fields?', exits: ['unevaluable'] },
@@ -90,7 +90,7 @@ export interface DispatchGroup {
 
 export const lifeOf = (r: Replayed): LifeKey => (r.life.lifecycle === 'closed' ? (r.life.closedBy === 'hand' ? 'closedByHand' : 'closedAuto') : r.life.lifecycle);
 
-const VERDICT_ORDER: Verdict[] = ['none', 'hypothetical', 'directive', 'both', 'refit', 'unevaluable', 'unavailable'];
+export const VERDICT_ORDER: Verdict[] = ['none', 'hypothetical', 'directive', 'both', 'refit', 'unevaluable', 'unavailable'];
 
 /** Groups keep the list's own order (newest first) inside them. Empty groups are left out. */
 export function groupDispatches(rows: Replayed[], by: GroupBy, from: number): DispatchGroup[] {

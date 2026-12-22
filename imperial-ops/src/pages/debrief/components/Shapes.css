@@ -1,0 +1,36 @@
+/* The words a shape is measured from: they hold its width and are never seen. */
+.ol-like {
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+/* Under any pill's own class, so the pill keeps its size and the shape its colour. */
+.mn-skel.ol-like-pill {
+  display: inline-flex;
+  border-radius: 999px;
+  background: var(--tint);
+  box-shadow: none;
+}
+.mn-skel.ol-like-pill::before {
+  content: none;
+}
+
+/* The marks a chapter draws, before there's anything to draw: a bar with no parts, a chart's plot
+ * or a sparkline's box. */
+.ol-segment-skel {
+  flex: 1;
+  border-radius: 2px;
+}
+
+.ol-weeks-skel {
+  height: 100%;
+}
+
+.ol-spark-skel {
+  height: 100%;
+}
+
+/* Beside a figure or an icon, lines of text need the width that's left to wrap in. */
+.ol-skel-fill {
+  flex: 1;
+}

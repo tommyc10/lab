@@ -43,10 +43,14 @@ export interface ExtractReport {
   diagnostics: Diagnostics;
 }
 
-export function runExtract(extract: Extract, store: Pick<Directive, 'id' | 'name' | 'status'>[]): ExtractReport {
-  const directives = directivesFrom(store, extract.statusThen);
-  const refits = REFITS.filter((w) => extract.refitIds.includes(w.id));
-  const src = source(directives, refits, extract.gaps);
+type Store = Pick<Directive, 'id' | 'name' | 'status'>[];
+
+/** What the extract replayed: the directives as they stood that day, the refits sanctioned then. */
+export const extractSource = (extract: Extract, store: Store) => source(directivesFrom(store, extract.statusThen), REFITS.filter((w) => extract.refitIds.includes(w.id)), extract.gaps);
+
+export function runExtract(extract: Extract, store: Store): ExtractReport {
+  const src = extractSource(extract, store);
+  const { directives } = src;
   const result = replay(src, { systemId: extract.systemId, from: extract.from, to: extract.to });
 
   const inScope = result.dispatches.map((r) => r.dispatch);
