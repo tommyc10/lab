@@ -162,8 +162,13 @@ export function Waterline({
       const dpr = window.devicePixelRatio || 1;
       width = wrap.clientWidth;
       height = wrap.clientHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+      const w = Math.round(width * dpr);
+      const h = Math.round(height * dpr);
+      // Setting a canvas's size wipes it, even to the size it has. The observer's first call comes just
+      // after the first drawing, so that would show an empty chart between the skeleton and the dots.
+      if (canvas.width === w && canvas.height === h) return;
+      canvas.width = w;
+      canvas.height = h;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     const observer = new ResizeObserver(measure);
