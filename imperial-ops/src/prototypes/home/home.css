@@ -1,5 +1,5 @@
-/* The home pages. Type, space and hairlines, edge to edge: gutters and type grow with the pane
- * (cqi), so a wide screen gets a bigger page rather than a small one in the middle. */
+/* The home pages. Type, space and hairlines, edge to edge. Gutters and space grow with the pane
+ * (cqi); type grows only a little, so a wide screen gets more room, not louder words. */
 
 .hp {
   grid-template-columns: 240px minmax(0, 1fr);
@@ -14,17 +14,19 @@
 }
 
 .hp-page {
-  --gutter: clamp(24px, 5cqi, 128px);
-  --small: clamp(13px, 0.35cqi + 9px, 16px);
-  --body: clamp(15px, 0.45cqi + 10px, 20px);
+  --gutter: clamp(24px, 4cqi, 96px);
+  --small: clamp(13px, 0.2cqi + 10.5px, 15px);
+  --body: clamp(14px, 0.25cqi + 11px, 17px);
+  --gap: clamp(24px, 3cqi, 72px);
   display: flex;
   flex: 1;
   flex-direction: column;
   box-sizing: border-box;
   min-height: 0;
-  padding: clamp(48px, 9vh, 120px) var(--gutter) 88px;
+  padding: clamp(32px, 5vh, 64px) var(--gutter) 88px;
   overflow-y: auto;
   font-size: var(--small);
+  line-height: 1.5;
 }
 
 .hp-page[data-arrive] {
@@ -51,44 +53,38 @@
   border-radius: 6px;
 }
 
-.hp-page time {
+.hp-page :is(time, small) {
+  font-size: var(--small);
   color: var(--fg-3);
   font-variant-numeric: tabular-nums;
 }
 
-.hp-page h1 {
-  margin: 0;
-  font-size: clamp(32px, 3.4cqi, 72px);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+.hp-page em {
+  font-style: normal;
+  color: var(--orange);
 }
 
 .hp-hello {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 32px;
+  gap: 2px 8px;
+}
+
+.hp-hello :is(h1, p) {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
 }
 
 .hp-hello p {
-  grid-column: 1;
-  margin: 0;
-  font-size: clamp(32px, 3.4cqi, 72px);
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.035em;
   color: var(--fg-3);
 }
 
 .hp-hello time {
-  grid-row: 1;
-  grid-column: 2;
-}
-
-.hp-summary em {
-  font-style: normal;
-  color: var(--orange);
+  margin-left: auto;
 }
 
 /* ---------- 1. Index ---------- */
@@ -97,26 +93,25 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  margin-top: clamp(40px, 8vh, 112px);
+  margin-top: clamp(28px, 5vh, 64px);
 }
 
 .hp-line {
   display: grid;
   flex: 1;
-  grid-template-columns: minmax(130px, 2fr) minmax(0, 5fr) minmax(0, 5fr) 24px;
+  grid-template-columns: minmax(120px, 2fr) minmax(0, 5fr) minmax(0, 5fr) 24px;
   align-items: center;
-  gap: 0 clamp(20px, 2.4cqi, 56px);
-  min-height: 60px;
-  max-height: 104px;
+  gap: 0 var(--gap);
+  min-height: 56px;
+  max-height: 112px;
   border-top: 1px solid var(--line);
   color: var(--fg-2);
   transition: color 150ms ease;
 }
 
 .hp-line strong {
-  font-size: clamp(17px, 0.7cqi + 9px, 26px);
+  font-size: var(--body);
   font-weight: 600;
-  letter-spacing: -0.015em;
   color: var(--fg);
 }
 
@@ -132,265 +127,382 @@
   text-wrap: pretty;
 }
 
-/* ---------- 2. Preview ---------- */
+/* ---------- 2. Front page ---------- */
 
-.hp-preview {
+.hp-front {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(40px, 8vh, 112px) clamp(40px, 6cqi, 160px);
+  grid-template-columns: 5fr 4fr 3fr;
+  margin-top: clamp(28px, 5vh, 64px);
 }
 
-.hp-preview .hp-hello {
-  grid-column: 1 / -1;
-}
-
-.hp-menu {
+.hp-front > div {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  padding-inline: var(--gap);
+  border-left: 1px solid var(--line);
 }
 
-.hp-menu a {
+.hp-front > :first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.hp-front > :last-child {
+  padding-right: 0;
+}
+
+.hp-story {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 6px 0;
-  font-size: clamp(24px, 2.6cqi, 56px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  color: var(--fg-3);
+  flex-direction: column;
 }
 
-.hp-menu a[data-at] {
+.hp-story + .hp-story {
+  padding-top: clamp(16px, 2.4vh, 28px);
+  border-top: 1px solid var(--line);
+}
+
+.hp-story h2 {
+  margin: 0;
+  font-size: var(--body);
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--fg);
-}
-
-.hp-lately {
-  padding-top: clamp(8px, 1.1vh, 16px);
-}
-
-.hp-lately-sum {
-  margin: 0 0 clamp(20px, 3vh, 40px);
-  max-width: 30ch;
-  font-size: clamp(20px, 1.8cqi, 40px);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
-.hp-lately li {
-  display: grid;
-  grid-template-columns: 6em minmax(0, 1fr);
-  padding: clamp(12px, 1.5vh, 20px) 0;
-  border-top: 1px solid var(--line);
-  font-size: var(--body);
-  line-height: 1.45;
+.hp-story p {
+  margin: 4px 0 0;
+  max-width: 56ch;
   color: var(--fg-2);
-}
-
-/* ---------- 3. Letter ---------- */
-
-.hp-letter {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 48px clamp(48px, 7cqi, 192px);
-}
-
-.hp-letter article > time {
-  display: block;
-  margin-bottom: 14px;
-}
-
-.hp-letter article p {
-  margin: 0;
-  padding-top: 0.7em;
-  font-size: clamp(22px, 2.45cqi, 54px);
-  font-weight: 500;
-  line-height: 1.38;
-  letter-spacing: -0.022em;
-  color: var(--fg-3);
   text-wrap: pretty;
 }
 
-.hp-letter article p a {
-  color: var(--fg);
-  text-decoration: underline;
-  text-decoration-color: var(--line-3);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-  transition: text-decoration-color 150ms ease;
+.hp-from {
+  margin-top: 8px;
+  padding-bottom: clamp(16px, 2.4vh, 28px);
+  color: var(--fg-3);
+  transition: color 150ms ease;
 }
 
-/* The rows share the column's height, up to a point, so a tall screen spreads them out. */
-.hp-latest {
-  display: flex;
-  flex-direction: column;
+[data-lead] .hp-story + .hp-story h2 {
+  font-size: clamp(16px, 1.05cqi, 20px);
+  letter-spacing: -0.015em;
 }
 
-.hp-latest ol {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+[data-lead] .hp-story:first-child h2 {
+  font-size: clamp(20px, 1.6cqi, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.024em;
 }
 
-.hp-latest li {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  max-height: 104px;
+[data-lead] p {
+  margin-top: 10px;
+  font-size: var(--body);
+}
+
+.hp-story ol {
+  margin-top: clamp(16px, 2.6vh, 32px);
+}
+
+.hp-story li {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  padding: clamp(10px, 1.4vh, 16px) 0;
   border-top: 1px solid var(--line);
+  color: var(--fg-2);
 }
 
-.hp-latest h2 {
-  margin: 0 0 14px;
-  font-size: var(--small);
-  font-weight: 500;
+[data-second] h2 {
+  font-size: clamp(16px, 1.05cqi, 20px);
+  letter-spacing: -0.015em;
+}
+
+[data-second] p {
+  margin-top: 8px;
+}
+
+/* ---------- 3. Threads ---------- */
+
+.hp-threads {
+  flex: 1;
+  width: 100%;
+  max-height: 800px;
+  margin-top: clamp(20px, 4vh, 48px);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.hp-threads :is(th, td) {
+  padding: clamp(14px, 2vh, 26px) var(--gap) clamp(14px, 2vh, 26px) 0;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.hp-threads thead :is(th, td) {
+  height: 1px;
+  padding-block: 0 12px;
   color: var(--fg-3);
 }
 
-.hp-latest a {
-  display: grid;
-  grid-template-columns: 6em minmax(0, 1fr) auto;
-  gap: 0 12px;
-  width: 100%;
-  padding: 11px 0;
-  line-height: 1.45;
+.hp-threads tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.hp-threads tbody th {
+  font-size: var(--body);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.hp-threads a {
+  display: block;
+  color: var(--fg-2);
+  text-wrap: pretty;
+  transition: color 150ms ease;
+}
+
+.hp-threads a + a {
+  margin-top: 12px;
+}
+
+.hp-threads small {
+  display: block;
+  margin-top: 2px;
+}
+
+.hp-threads thead th[data-now],
+.hp-threads td[data-now] a {
+  color: var(--fg);
+}
+
+.hp-threads [data-late] {
+  color: var(--orange);
+}
+
+/* ---------- 4. Sheets ---------- */
+
+/* Every sheet is as wide as an open one and lies over the one before it, so opening only slides
+ * the later ones along. Nothing reflows. */
+.hp-sheets {
+  --closed: clamp(108px, 10cqi, 200px);
+  --open: calc(100cqi - var(--gutter) * 2 - var(--closed) * 6);
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  max-height: 900px;
+  margin-top: clamp(28px, 5vh, 64px);
+  overflow: hidden;
+}
+
+.hp-sheet {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--open);
+  padding: 4px 24px 4px 16px;
+  border-left: 1px solid var(--line-2);
+  background: var(--l2);
+  transform: translateX(calc(var(--i) * var(--closed) + var(--after) * (var(--open) - var(--closed))));
+  transition: transform 240ms var(--ease-out);
+}
+
+.hp-page .hp-sheet:focus-visible {
+  outline-offset: -2px;
+}
+
+.hp-sheet strong {
+  font-size: var(--body);
+  font-weight: 500;
   color: var(--fg-2);
   transition: color 150ms ease;
 }
 
-.hp-latest small {
-  font-size: inherit;
-  color: var(--fg-3);
+.hp-sheet[data-open] strong {
+  color: var(--fg);
 }
 
 .hp-short {
+  color: var(--fg-3);
+  transition: opacity 150ms ease;
+}
+
+.hp-inside {
+  position: absolute;
+  inset: 4px 24px 4px 16px;
+  top: calc(var(--body) * 1.5 + 12px);
   display: flex;
-  grid-column: 1 / -1;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px 28px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+  flex-direction: column;
+  gap: clamp(24px, 4vh, 48px);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.hp-sheet[data-open] .hp-inside {
+  opacity: 1;
+}
+
+.hp-sheet[data-open] .hp-short {
+  opacity: 0;
+}
+
+.hp-inside .hp-summary {
+  max-width: 24ch;
+  font-size: clamp(18px, 1.4cqi, 24px);
   font-weight: 500;
-  color: var(--fg-2);
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
 }
 
-.hp-short kbd {
-  margin-left: 6px;
-}
-
-/* ---------- 4. Columns ---------- */
-
-.hp-cols {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 clamp(24px, 3cqi, 80px);
-  margin-top: clamp(40px, 8vh, 112px);
-}
-
-.hp-cols[data-quiet] {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: clamp(40px, 7vh, 96px);
-}
-
-.hp-col {
-  display: flex;
-  flex-direction: column;
-  padding-top: 16px;
-  border-top: 1px solid var(--line-2);
-  transition: border-color 150ms ease;
-}
-
-.hp-col strong {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: clamp(17px, 0.7cqi + 9px, 26px);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.hp-col .hp-summary {
-  margin-top: 8px;
-  font-size: var(--body);
-  line-height: 1.45;
-  color: var(--row-name);
-  text-wrap: pretty;
-}
-
-.hp-cols:not([data-quiet]) .hp-summary {
-  min-height: 2.9em;
-}
-
-.hp-cols[data-quiet] .hp-summary {
-  color: var(--fg-2);
-}
-
-.hp-col ol {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(14px, 1.8vh, 24px);
-  margin-top: clamp(20px, 3vh, 36px);
-}
-
-.hp-col li {
-  line-height: 1.5;
-  color: var(--fg-2);
-  text-wrap: pretty;
-}
-
-.hp-col time {
+.hp-recent > span {
   display: block;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  color: var(--fg-2);
+}
+
+.hp-recent time {
+  display: block;
+}
+
+/* ---------- 5. Now ---------- */
+
+.hp-now {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  margin-top: clamp(28px, 5vh, 64px);
+}
+
+.hp-now section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3.4vh, 40px);
+  padding-inline: var(--gap);
+  border-left: 1px solid var(--line);
+}
+
+.hp-now section:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.hp-now section:last-child {
+  padding-right: 0;
+}
+
+.hp-now h2 {
+  margin: 0;
+  font-size: var(--small);
+  font-weight: 400;
+  color: var(--fg-3);
+}
+
+.hp-now a {
+  color: var(--fg-2);
+  text-wrap: pretty;
+  transition: color 150ms ease;
+}
+
+.hp-now small {
+  display: block;
+  margin-top: 2px;
+}
+
+.hp-now [data-now] a {
+  font-size: clamp(18px, 1.4cqi, 25px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+  color: var(--fg);
+}
+
+.hp-now [data-now] small {
+  margin-top: 6px;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 /* ---------- hover ---------- */
 
 @media (hover: hover) and (pointer: fine) {
   .hp-line:hover,
-  .hp-latest a:hover,
-  .hp-short a:hover {
+  .hp-threads a:hover,
+  .hp-now a:hover,
+  .hp-story:hover .hp-from {
     color: var(--fg);
   }
-  .hp-letter article p a:hover {
-    text-decoration-color: currentColor;
-  }
-  .hp-col:hover {
-    border-color: var(--fg-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-sheet {
+    transition: none;
   }
 }
 
 /* ---------- narrow ---------- */
 
+@container home (max-width: 1000px) {
+  .hp-sheets {
+    flex: none;
+    min-height: 0;
+    max-height: none;
+  }
+  .hp-sheet {
+    position: static;
+    width: auto;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    transform: none;
+  }
+  .hp-inside,
+  .hp-sheet:not([data-open]) .hp-inside {
+    position: static;
+    opacity: 1;
+  }
+  .hp-inside .hp-summary {
+    max-width: none;
+    font-size: var(--body);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .hp-short,
+  .hp-recent {
+    display: none;
+  }
+}
+
 @container home (max-width: 860px) {
   .hp-line {
-    grid-template-columns: 130px minmax(0, 1fr) 24px;
+    grid-template-columns: 120px minmax(0, 1fr) 24px;
   }
   .hp-last {
     display: none;
   }
-  .hp-letter {
-    grid-template-rows: none;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .hp-cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 40px;
-  }
 }
 
-@container home (max-width: 620px) {
+@container home (max-width: 700px) {
   .hp-hello time {
     display: none;
   }
-  .hp-preview,
-  .hp-cols,
-  .hp-cols[data-quiet] {
-    grid-template-rows: none;
+  .hp-front,
+  .hp-now {
     grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    max-height: none;
+  }
+  .hp-front > div,
+  .hp-now section {
+    padding-inline: 0;
+    border-left: 0;
+  }
+  .hp-now [data-now] {
+    order: -1;
+  }
+  .hp-threads :is(th, td) {
+    padding-right: 14px;
   }
 }

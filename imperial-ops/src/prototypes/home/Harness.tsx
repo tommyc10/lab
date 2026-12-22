@@ -4,18 +4,20 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react';
 import { Activity, CalendarClock, History, House, ListFilter, Moon, Siren, Sun, TrendingUp, Users } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
-import { Columns } from './variants/Columns';
+import { FrontPage } from './variants/FrontPage';
 import { Index } from './variants/Index';
-import { Letter } from './variants/Letter';
-import { Preview } from './variants/Preview';
+import { Now } from './variants/Now';
+import { Sheets } from './variants/Sheets';
+import { Threads } from './variants/Threads';
 import '../bridge/picker.css';
 import './home.css';
 
 const VARIANTS: { name: string; View: ComponentType }[] = [
   { name: 'Index', View: Index },
-  { name: 'Preview', View: Preview },
-  { name: 'Letter', View: Letter },
-  { name: 'Columns', View: Columns },
+  { name: 'Front page', View: FrontPage },
+  { name: 'Threads', View: Threads },
+  { name: 'Sheets', View: Sheets },
+  { name: 'Now', View: Now },
 ];
 
 const PAGES = [

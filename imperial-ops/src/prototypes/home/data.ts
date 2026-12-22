@@ -17,6 +17,8 @@ export interface Page {
   /** The key that opens it from here. */
   key: string;
   href: string;
+  /** How that page is, in a word or two. */
+  short: string;
   /** How that page is, in a sentence. */
   summary: string;
   /** The part of it worth noticing, if there is one. */
@@ -28,6 +30,7 @@ export interface Page {
 export const PAGES: Page[] = [
   {
     id: 'incidents', label: 'Incidents', key: 'I', href: '#/breaches',
+    short: 'None open',
     summary: 'Nothing open. The last one closed on Sunday.',
     recent: [
       { when: 'Sun 03:14', what: 'Cooling in hall 2 failed over and recovered in 11 minutes' },
@@ -37,6 +40,7 @@ export const PAGES: Page[] = [
   },
   {
     id: 'alerts', label: 'Alerts', key: 'A', href: '#/signals',
+    short: 'Quiet',
     summary: '699 in the past hour, and 56 reached someone.',
     recent: [
       { when: '14:05', what: 'Storage warnings picked up, then settled' },
@@ -46,6 +50,7 @@ export const PAGES: Page[] = [
   },
   {
     id: 'maintenance', label: 'Maintenance', key: 'M', href: '#/refits',
+    short: 'One late',
     summary: 'Three jobs running.',
     flag: 'The lift 3 repair is late.',
     recent: [
@@ -56,6 +61,7 @@ export const PAGES: Page[] = [
   },
   {
     id: 'rules', label: 'Rules', key: 'R', href: '#/directives',
+    short: 'Three new',
     summary: 'Three suggestions are waiting for someone to read them.',
     recent: [
       { when: '09:12', what: 'A rule was suggested for storage warm‑up warnings' },
@@ -65,6 +71,7 @@ export const PAGES: Page[] = [
   },
   {
     id: 'review', label: 'Review', key: 'V', href: '#/debrief',
+    short: 'Up to date',
     summary: 'Storage caused the most repeat work this quarter.',
     recent: [
       { when: '06:41', what: 'The review was refreshed with the weekend’s tickets' },
@@ -74,6 +81,7 @@ export const PAGES: Page[] = [
   },
   {
     id: 'forecast', label: 'Forecast', key: 'F', href: '#/projection',
+    short: 'Busy Thursday',
     summary: 'Thursday evening looks busy. The rest of the week is light.',
     recent: [
       { when: '06:41', what: 'Thursday moved up: backups and a drill now overlap' },
@@ -83,6 +91,7 @@ export const PAGES: Page[] = [
   },
   {
     id: 'people', label: 'People', key: 'P', href: '#/clearance',
+    short: 'One invite',
     summary: '15 people have access. One invite is unanswered.',
     recent: [
       { when: 'Fri 11:20', what: 'Priya was given access to cameras' },
