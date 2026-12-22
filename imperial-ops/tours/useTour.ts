@@ -1,6 +1,7 @@
 /* The guided tour: whether it's showing, and which step it's on.
  * It starts by itself the first time someone opens the page; after that, only when asked
- * (the help button, ⌘K, or ?). */
+ * (the help button, ⌘K, or ?). A page that waits on its data passes `auto: ready`, so the tour
+ * never opens over a skeleton. */
 
 import { useEffect, useState } from 'react';
 
@@ -8,7 +9,8 @@ const SEEN = 'mn-tour-seen';
 
 export function useTour(
   stepCount: number,
-  /** `auto: false` for a tour that only starts when asked. `seenKey` keeps each page's first visit apart. */
+  /** `auto: false` for a tour that only starts when asked; it can turn true once there's something to show.
+   *  `seenKey` keeps each page's first visit apart. */
   { auto = true, seenKey = SEEN }: { auto?: boolean; seenKey?: string } = {},
 ) {
   const [open, setOpen] = useState(false);
@@ -24,7 +26,7 @@ export function useTour(
     if (!auto || localStorage.getItem(seenKey)) return;
     const timer = setTimeout(start, 600);
     return () => clearTimeout(timer);
-  }, []);
+  }, [auto]);
 
   return {
     open,
