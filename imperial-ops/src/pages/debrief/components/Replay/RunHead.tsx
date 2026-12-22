@@ -8,6 +8,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Check } from 'lucide-react';
 import { num } from '../../../../lib/format';
 import { Counting } from '../Kpis/Kpis';
+import { Like } from '../Shapes';
 
 export interface RunStepWords {
   running: string;
@@ -15,9 +16,15 @@ export interface RunStepWords {
 }
 
 /** A figure in the sentence: counts to its value once its step is done, stays dim with the
- *  last run's value while waiting, or stands as a soft shape before the first run. */
-export function Fig({ value, ready, before, format = num }: { value: number; ready: boolean; before: number | null; format?: (n: number) => string }) {
-  if (!ready && before === null) return <span className="mn-skel ol-fig-skel" aria-hidden />;
+ *  last run's value while waiting, or stands as a soft shape before the first run, as wide as
+ *  `like`, so the sentence wraps the same once it fills in. */
+export function Fig({ value, ready, before, like, format = num }: { value: number; ready: boolean; before: number | null; like: string; format?: (n: number) => string }) {
+  if (!ready && before === null)
+    return (
+      <b className="ol-fig" aria-hidden>
+        <Like>{like}</Like>
+      </b>
+    );
   return (
     <b className="ol-fig" data-sheen-stale={!ready || undefined}>
       <Counting numbers={{ v: ready ? value : (before ?? value) }} render={(v) => format(Math.round(v.v))} />

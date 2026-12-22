@@ -13,7 +13,7 @@
  * the Systems page links to), #/debrief/extract/EXT-0031/diagnostics for an extract. Every
  * figure comes from model/replay.ts. */
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Eye, FileArchive, Hand, History, Stethoscope } from 'lucide-react';
 import { Command } from 'cmdk';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
@@ -24,23 +24,24 @@ import { num } from '../../lib/format';
 import { navigate } from '../../lib/route';
 import { useDirectivesStore } from '../directives/hooks/useDirectivesStore';
 import { AnalysisPalette } from './components/Palette/AnalysisPalette';
-import { Diagnostics } from './components/Replay/Diagnostics';
+import { Diagnostics, DiagnosticsSkeleton } from './components/Replay/Diagnostics';
 import { ReplayBar, snapNextThumb, type ExtractView, type Mode } from './components/Replay/ReplayBar';
 import { Report } from './components/Replay/Report';
 import { Fig, RunHead } from './components/Replay/RunHead';
 import { PAGE, Dispatches, type Chip } from './components/Replay/Dispatches';
 import { Trace } from './components/Replay/Trace';
 import { systemName } from './data/mockData';
-import { EXTRACTS, REFITS, extractById, directivesFrom, source } from './data/replayData';
+import { EXTRACTS, extractById, directivesFrom, source } from './data/replayData';
 import { useEntrance } from './hooks/useEntrance';
 import { useRun } from './hooks/useRun';
 import { useScope } from './hooks/useScope';
 import { snapNextChange } from './hooks/useTween';
-import { runExtract } from './model/extract';
+import { expectRun } from './model/expect';
+import { extractSource, runExtract, type Diagnostics as D } from './model/extract';
 import { DEFAULT_LOOKBACK, TODAY, WEEK, dayMonth, plural } from './model/labels';
 import { CHAPTERS, GROUP_BYS, groupDispatches, visibleRows, type ChapterId, type GroupBy } from './model/chapters';
 import { focusWords, narrow, type Focus, type Narrowing } from './model/narrow';
-import { isLive, replay, type Replay } from './model/replay';
+import { replay, type Replay } from './model/replay';
 import { LIFECYCLE } from './model/words';
 import './components/charts/charts.css';
 import './layout.css';
@@ -51,6 +52,9 @@ import './components/Replay/replay.css';
 const EMPTY: Narrowing = { focus: null, life: 'closedByHand', weeks: null, query: '' };
 
 const longDay = (ms: number) => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+/** How long an extract's lists are, which its record says without reading a dispatch. */
+const inRecord = ({ gaps, fields, changed, newRefits }: D) => ({ gaps: gaps.length, fields: fields.length, changed: changed.length, newRefits: newRefits.length });
 
 export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?: string; weeks?: string; focus?: string }) {
   const isExtractAddress = a0 === 'extract';
@@ -105,12 +109,14 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
   };
 
   // The story, once per load of the app: the panels rise as the page opens, and their content
-  // draws itself in when the first run lands. After that, figures morph in place.
+  // draws itself in when the first run lands. After that, figures morph in place. Both are set
+  // before the landed page is painted: its panels are already up, so they don't rise again, and
+  // its content never shows a finished frame before it draws.
   const entrance = useEntrance();
   const told = useRef(entrance === 'story');
   const landed = shown !== null;
   const [land, setLand] = useState(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!landed || !told.current) return;
     setLand(true);
     const t = setTimeout(() => setLand(false), 1400);
@@ -224,11 +230,10 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
 
   const before = (pick: (r: Replay) => number) => (run.shown ? pick(run.shown) : null);
   const next = run.next;
-  const scopeDirectives = directives.filter((r) => systemId === 'all' || r.systemId === systemId);
-  const expect =
-    mode === 'replay'
-      ? { sources: scopeDirectives.filter(isLive).length + REFITS.filter((w) => systemId === 'all' || w.systemId === systemId).length, hypothetical: scopeDirectives.filter((r) => !isLive(r)).length }
-      : { sources: next.sources.length, hypothetical: next.hypothetical.length };
+  const expect = useMemo(
+    () => (mode === 'replay' ? expectRun(source(directives), { systemId, from: TODAY - weeks * WEEK, to: TODAY }) : expectRun(extractSource(extract, store), extract)),
+    [mode, directives, systemId, weeks, extract, store],
+  );
   const scopeWords = (id: string) => (id === 'all' ? 'across every system' : `for ${systemName(id)}`);
 
   const head =
@@ -242,9 +247,9 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
         lead={
           <>
             <p className="ol-lead-1">
-              Today’s <Fig value={next.activeDirectives} ready={run.step >= 2} before={before((r) => r.activeDirectives)} /> {plural(next.activeDirectives, 'active directive', 'active directives')} and{' '}
-              <Fig value={next.refits} ready={run.step >= 2} before={before((r) => r.refits)} /> sanctioned change {plural(next.refits, 'refit', 'refits')}, replayed over{' '}
-              <Fig value={next.population.total} ready={run.step >= 1} before={before((r) => r.population.total)} /> {plural(next.population.total, 'dispatch')} {scopeWords(systemId)} in the last {weeks} weeks.
+              Today’s <Fig like="0" value={next.activeDirectives} ready={run.step >= 2} before={before((r) => r.activeDirectives)} /> {plural(next.activeDirectives, 'active directive', 'active directives')} and{' '}
+              <Fig like="0" value={next.refits} ready={run.step >= 2} before={before((r) => r.refits)} /> sanctioned change {plural(next.refits, 'refit', 'refits')}, replayed over{' '}
+              <Fig like={expect.digits('total')} value={next.population.total} ready={run.step >= 1} before={before((r) => r.population.total)} /> {plural(next.population.total, 'dispatch')} {scopeWords(systemId)} in the last {weeks} weeks.
             </p>
           </>
         }
@@ -264,8 +269,8 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
         lead={
           <>
             <p className="ol-lead-1">
-              <code>{extract.id}</code> replayed <Fig value={next.population.total} ready={run.step >= 1} before={before((r) => r.population.total)} /> dispatches {scopeWords(extract.systemId)},{' '}
-              {dayMonth(extract.from)} to {dayMonth(extract.to - 1)}, with the <Fig value={next.activeDirectives} ready={run.step >= 2} before={before((r) => r.activeDirectives)} /> {plural(next.activeDirectives, 'directive')} active on {dayMonth(extract.ranAt)}.
+              <code>{extract.id}</code> replayed <Fig like={expect.digits('total')} value={next.population.total} ready={run.step >= 1} before={before((r) => r.population.total)} /> dispatches {scopeWords(extract.systemId)},{' '}
+              {dayMonth(extract.from)} to {dayMonth(extract.to - 1)}, with the <Fig like="0" value={next.activeDirectives} ready={run.step >= 2} before={before((r) => r.activeDirectives)} /> {plural(next.activeDirectives, 'directive')} active on {dayMonth(extract.ranAt)}.
             </p>
           </>
         }
@@ -316,8 +321,9 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
       stale={!run.done}
       wide={wide !== false}
       onWide={(e) => setWide((w) => !w && (e.detail ? 'pointer' : 'key'))}
-      showSystem={shown?.scope.systemId === 'all'}
+      showSystem={(shown ?? expect).scope.systemId === 'all'}
       ready={shown !== null}
+      expect={expect}
     />
   );
 
@@ -353,11 +359,11 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
 
         <div className="ol-desk" data-wide={wide || undefined}>
         <div className="ol-scroll ol-desk-main">
-          <div className="ol-rpage" data-enter={entrance === 'story' || undefined} data-arrive={arrive || undefined} data-mode={mode} key={`${mode}:${view}`}>
+          <div className="ol-rpage" data-enter={(entrance === 'story' && !landed) || undefined} data-arrive={arrive || undefined} data-mode={mode} key={`${mode}:${view}`}>
             {head}
             {mode === 'extract' && view === 'diagnostics' ? (
-              past.shown ? (
-                <div data-sheen-stale={!past.done || undefined} className="ol-stale">
+              <div data-sheen-stale={(past.shown && !past.done) || undefined} aria-busy={!past.done} className="ol-stale">
+                {past.shown ? (
                   <Diagnostics
                     d={past.shown.diagnostics}
                     from={past.shown.extract.from}
@@ -369,14 +375,10 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
                       patch({ focus });
                     }}
                   />
-                </div>
-              ) : (
-                <div className="ol-rgrid" data-view="diagnostics" aria-busy>
-                  {['rows', 'calendar', 'fields', 'since', 'unknowns'].map((a) => (
-                    <span key={a} className="mn-skel ol-skel-panel" data-shape="card" data-area={a} aria-hidden />
-                  ))}
-                </div>
-              )
+                ) : (
+                  <DiagnosticsSkeleton expect={expect} {...inRecord(past.next.diagnostics)} />
+                )}
+              </div>
             ) : (
               report
             )}

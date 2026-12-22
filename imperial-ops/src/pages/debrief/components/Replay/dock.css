@@ -244,17 +244,6 @@
   transition: opacity 180ms var(--ease-out);
 }
 
-.ol-dock-skel {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 14px 8px;
-}
-
-.ol-dock-skel .mn-skel {
-  height: 10px;
-}
-
 .ol-dock-group + .ol-dock-group {
   margin-top: 2px;
 }
@@ -355,6 +344,11 @@
   height: 5px;
   border-radius: 999px;
   background: var(--red);
+}
+
+/* No red until there are breaches to count. */
+.ol-dock-ginc[data-waiting]::before {
+  content: none;
 }
 
 /* Every group folded: a quiet line under them saying what to do next. */

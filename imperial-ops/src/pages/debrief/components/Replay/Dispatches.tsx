@@ -9,12 +9,15 @@
 
 import { useEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { ChevronRight, Maximize2, Minimize2, Search, X } from 'lucide-react';
+import { Word, spread } from '../../../../components/Skeleton';
 import { num } from '../../../../lib/format';
 import { systemName } from '../../data/mockData';
-import { GROUP_BYS, isOpen, lifeOf, type GroupBy, type DispatchGroup } from '../../model/chapters';
-import { CAUSE_LABEL } from '../../model/labels';
+import { GROUP_BYS, VERDICT_ORDER, isOpen, lifeOf, type GroupBy, type DispatchGroup } from '../../model/chapters';
+import { possible, type Expect } from '../../model/expect';
+import { CAUSE_LABEL, WEEK, dayMonth } from '../../model/labels';
 import type { Replayed } from '../../model/replay';
-import { LIFECYCLE, VERDICT_SHORT, VERDICT_TONE, type LifeKey } from '../../model/words';
+import { LIFECYCLE, LIFE_KEYS, VERDICT, VERDICT_SHORT, VERDICT_TONE, type LifeKey } from '../../model/words';
+import { Like, LikePill, Lines } from '../Shapes';
 import './dock.css';
 
 export const lifeKey = lifeOf;
@@ -56,6 +59,7 @@ export function Dispatches({
   onWide,
   showSystem,
   ready,
+  expect,
 }: {
   rows: Replayed[];
   groups: DispatchGroup[];
@@ -82,6 +86,7 @@ export function Dispatches({
   onWide: (e: MouseEvent) => void;
   showSystem: boolean;
   ready: boolean;
+  expect: Expect;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -128,7 +133,9 @@ export function Dispatches({
                 <b>{num(rows.length)}</b> of {num(total)}
               </>
             ) : (
-              'Reading'
+              <>
+                <b><Like>{expect.digits(handOnly ? 'closedByHand' : 'total')}</Like></b> of <Like>{expect.digits('total')}</Like>
+              </>
             )}
           </span>
           <button className="mn-icon-btn ol-dock-wide" onClick={onWide} aria-pressed={wide} aria-label={wide ? 'Dock the dispatches' : 'Widen the dispatches'} title={wide ? 'Dock  T' : 'Widen  T'}>
@@ -180,26 +187,15 @@ export function Dispatches({
         )}
       </header>
 
-      <div className="ol-dock-scroll" ref={scrollRef} data-sheen-stale={stale || undefined}>
+      <div className="ol-dock-scroll" ref={scrollRef} data-sheen-stale={(ready && stale) || undefined} aria-busy={!ready || stale}>
         {!ready ? (
-          <div className="ol-dock-skel" aria-hidden>
-            {Array.from({ length: 12 }, (_, i) => (
-              <span key={i} className="mn-skel" style={{ width: `${52 + ((i * 29) % 40)}%` }} />
-            ))}
-          </div>
+          <DockSkeleton expect={expect} groupBy={groupBy} handOnly={handOnly} wide={wide} showSystem={showSystem} />
         ) : rows.length === 0 ? (
           <p className="ol-empty">No dispatches match. Let go of a chip above, or clear the search.</p>
         ) : (
           <>
             {wide && !folded && (
-              <div className="ol-dock-cols" aria-hidden>
-                <span>Dispatch</span>
-                <span>Opened</span>
-                <span>{showSystem ? 'System and device' : 'Device'}</span>
-                <span>Cause</span>
-                <span>What happened</span>
-                <span>Today’s logic</span>
-              </div>
+              <Columns showSystem={showSystem} />
             )}
             {drawn.map(({ g, open, list }) => (
               <section key={g.key} className="ol-dock-group" data-open={open || undefined}>
@@ -250,6 +246,17 @@ export function Dispatches({
   );
 }
 
+const Columns = ({ showSystem }: { showSystem: boolean }) => (
+  <div className="ol-dock-cols" aria-hidden>
+    <span>Dispatch</span>
+    <span>Opened</span>
+    <span>{showSystem ? 'System and device' : 'Device'}</span>
+    <span>Cause</span>
+    <span>What happened</span>
+    <span>Today’s logic</span>
+  </div>
+);
+
 function Row({ r, i, selected, onSelect, onOpen, showSystem }: { r: Replayed; i: number; selected: boolean; onSelect: (id: string) => void; onOpen: (id: string, how: 'pointer' | 'key') => void; showSystem: boolean }) {
   const t = r.dispatch;
   const k: LifeKey = lifeOf(r);
@@ -288,5 +295,106 @@ function Row({ r, i, selected, onSelect, onOpen, showSystem }: { r: Replayed; i:
         <span className="ol-trow-verdict">{VERDICT_SHORT[r.verdict]}</span>
       </button>
     </li>
+  );
+}
+
+/** The groups a run like this will come back in, by the width of their words and counts. A device's
+ *  or a week's has a second line. */
+function likeGroups(expect: Expect, by: GroupBy, handOnly: boolean): { label: string; sub?: string; count: string }[] {
+  if (by === 'verdict') return VERDICT_ORDER.filter((v) => possible(expect, v)).map((v) => ({ label: VERDICT[v], count: expect.digits(v) }));
+  if (by === 'life') return (handOnly ? LIFE_KEYS.slice(0, 1) : LIFE_KEYS).map((k) => ({ label: LIFECYCLE[k], count: expect.digits(k) }));
+  if (by === 'week')
+    return Array.from({ length: expect.weeks }, (_, i) => {
+      const start = expect.scope.to - (i + 1) * WEEK;
+      return { label: `Week of ${dayMonth(start)}`, sub: `to ${dayMonth(start + WEEK - 1)}`, count: '00' };
+    });
+  return Array.from({ length: expect.scope.systemId === 'all' ? 28 : 4 }, (_, i) => ({ label: 'x'.repeat(Math.round(spread(i, 11, 17))), sub: 'x'.repeat(Math.round(spread(i + 5, 10, 20))), count: '00' }));
+}
+
+/** Enough rows to fill the tallest dock. */
+const ROWS = 40;
+
+/** The dock before its dispatches: its groups folded to a line each, or, when it's one list, the
+ *  rows, in the row's own two lines (one, widened). */
+function DockSkeleton({ expect, groupBy, handOnly, wide, showSystem }: { expect: Expect; groupBy: GroupBy; handOnly: boolean; wide: boolean; showSystem: boolean }) {
+  const flat = groupBy === 'flat';
+  const heads = flat ? [] : likeGroups(expect, groupBy, handOnly);
+  const open = flat || heads.length === 1;
+  return (
+    <div inert>
+      {wide && open && <Columns showSystem={showSystem} />}
+      {heads.map(({ label, sub, count }, i) => (
+        <section key={i} className="ol-dock-group" data-open={open || undefined}>
+          <div className="ol-dock-ghead">
+            <ChevronRight size={13} className="ol-dock-chev" />
+            {!sub && <i className="mn-skel ol-swatch" />}
+            <span className="ol-dock-glabel">
+              <span className="mn-truncate">
+                <Like>{label}</Like>
+              </span>
+              {sub && (
+                <small className="mn-truncate">
+                  <Like>{sub}</Like>
+                </small>
+              )}
+            </span>
+            <span className="mn-skel ol-dock-gbar" />
+            <span className="ol-dock-ginc" data-waiting>
+              <span>
+                <Like>• 00</Like>
+              </span>
+            </span>
+            <b>
+              <Like>{count}</Like>
+            </b>
+          </div>
+        </section>
+      ))}
+      {open ? (
+        <ul className="ol-dock-list">
+          {Array.from({ length: ROWS }, (_, i) => (
+            <li key={i}>
+              <div className="ol-trow" data-hand>
+                <i className="mn-skel ol-trow-tone" />
+                <span className="ol-trow-id">
+                  <code>
+                    <Like>DSP-00000</Like>
+                  </code>
+                  <span className="ol-trow-title">
+                    <Word w={`${spread(i, 15, 26)}em`} />
+                  </span>
+                </span>
+                <span className="ol-trow-when">
+                  <Like>00 Sept 00:00</Like>
+                </span>
+                <span className="ol-trow-device">
+                  {showSystem && (
+                    <span className="ol-trow-svc">
+                      <Word w={`${spread(i + 7, 5, 9)}em`} />
+                    </span>
+                  )}
+                  <code>
+                    <Word w={`${Math.round(spread(i, 11, 15))}ch`} />
+                  </code>
+                </span>
+                <span className="ol-trow-cause">
+                  <Word w={`${spread(i + 2, 4.5, 7)}em`} />
+                </span>
+                <span className="ol-trow-life">
+                  <LikePill className="ol-life">{LIFECYCLE.closedByHand}</LikePill>
+                </span>
+                <span className="ol-trow-verdict">
+                  <Like>{VERDICT_SHORT.none}</Like>
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="ol-dock-hint">
+          <Lines chars={118} />
+        </p>
+      )}
+    </div>
   );
 }
