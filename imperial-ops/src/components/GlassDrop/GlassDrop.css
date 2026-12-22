@@ -1,0 +1,70 @@
+/* The drop that carries a chosen chip to its new place (GlassDrop.tsx). Every size and position is
+ * set from there. */
+
+.mn-glass {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100; /* over the crew picker, whose tabs it also serves */
+  overflow: hidden;
+  background: color-mix(in srgb, var(--l5) 55%, transparent);
+  -webkit-backdrop-filter: blur(5px) saturate(1.5);
+  backdrop-filter: blur(5px) saturate(1.5);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 120ms ease,
+    visibility 0s 120ms;
+}
+
+.mn-glass[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+/* A thin rim, brightest where the light comes from and where it leaves. */
+.mn-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.12) 35% 65%, rgba(255, 255, 255, 0.42));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+:root[data-mn-theme='light'] .mn-glass {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 0 0 1px var(--line-2),
+    0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.mn-glass-words {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+:root .mn-glass-words > * {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--fg);
+  white-space: nowrap;
+  transition: none;
+}
+
+/* The chip it stands in for waits until it lands. */
+:root .mn-tabs[data-glass] .mn-tab[data-active],
+:root[data-mn-glass] .mn-side .mn-nav-item[data-active] {
+  background: transparent;
+  box-shadow: none;
+}

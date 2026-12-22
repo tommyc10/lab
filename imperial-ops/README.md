@@ -16,7 +16,7 @@ Demo sign-in: `ops@imperial.ops` / `hold-the-line`.
 
 | Page | Key | What it's for |
 |---|---|---|
-| Bridge | `G` `H` | How the station is this hour, and the one thing to look at first |
+| Bridge | `G` `H` | A way into every page, with a line on how each one stands |
 | Breaches | `G` `B` | Every breach's journey, checkpoint by checkpoint |
 | Signals | `G` `S` | The live stream of signals, and what became of each one |
 | Refits | `G` `F` | Planned work allowed to be chatty, crew by crew; late ones turn orange |

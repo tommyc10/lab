@@ -328,6 +328,10 @@ person ("4 waiting", "1 late"), and only its number takes a status colour. No co
 groups. Only the panes scroll, never the page. `[` and `]` tuck the sidebar and the
 list away; from the button the grid columns animate over 240ms, from the key they move at once, and the detail pane takes the room.
 
+**Home** (the Bridge) is a greeting over one card per page: icon, name, and one line on how that page
+stands, read from the page's own data. The cards are links and fill the pane's width. Nothing on it
+asks for a decision, and it has no charts or art.
+
 **A pane** is a flex column with `min-width: 0; min-height: 0`; its scrolling child is
 `flex: 1; min-height: 0; overflow-y: auto`. A scrolling list fades at its edges with a
 `mask-image` gradient (12px top, 16px bottom) instead of meeting a hard line.
@@ -394,6 +398,12 @@ text. The chip (20px, 11px text) is the quietest. Always a word or icon with the
 chip. A count sits beside the label, lighter, in tabular figures. When tabs choose a
 *mode* (a time range, a version), put them in a sunken well track.
 
+**The glass drop.** Choosing a tab or a sidebar page with the pointer carries the chip across as a
+drop of clear glass (`components/GlassDrop/`): it swells, magnifies the words it passes over, lands
+and fades into the ordinary chip. It exists only while it moves. Nothing at rest is this glass: no
+page, card or panel. From the keyboard, and with reduced motion, the choice is simply there. A new
+set of `.mn-tabs` gets it for free.
+
 **Fields.** Search boxes are card-coloured with a `line` ring and a `/` key cap on the
 right. Text fields are wells with a `line-2` ring. Focus is a `line-3` ring plus a 3px
 glow at 5%; invalid is a red ring at 60%. Placeholders are `fg-3`.
@@ -441,13 +451,13 @@ colour (what the directive caught, in green); every other series is a grey from 
   the decision form, 240ms shell columns. Interface transitions stay under 320ms; only data
   stories (the breach journey, a chart drawing itself, a chart morphing to new figures)
   run longer. A page that draws itself in does so once per load, not on every visit.
-- **Only `transform`, `opacity`, `filter` and colour animate.** Four exceptions: the shell's
+- **Only `transform`, `opacity`, `filter` and colour animate.** Five exceptions: the shell's
   `grid-template-columns`, a chart morphing to new figures, which re-draws its marks
   each frame from the in-between figures (see Charts), Aide's panel gliding to a size a
   pointer asked for (240ms, out), and the sliding thumb of a segmented control whose options
   differ in width, which moves by `transform` and changes `width` with it (240ms, in-out),
   because `scaleX` would squash its corners. A thumb over options of equal width only
-  translates. A bar that grows is a fixed-width mark scaled with `scaleX` from its anchored end.
+  translates. The glass drop also sets its own size as it goes, on a spring that lands in about 300ms. A bar that grows is a fixed-width mark scaled with `scaleX` from its anchored end.
 - **Press:** `scale(0.97)` on `:active`, `0.98` on something the width of its column (a nav item,
   the search button). A list row has no press: selecting it is the answer. **Hover** only inside
   `@media (hover: hover) and (pointer: fine)`.

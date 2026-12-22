@@ -22,6 +22,7 @@ import { startSession, useSession } from './lib/session';
 import { BreachesPage } from './pages/breaches/BreachesPage';
 import { DirectivesPage } from './pages/directives/DirectivesPage';
 import { Aide } from './components/Aide/Aide';
+import { GlassDrop } from './components/GlassDrop/GlassDrop';
 import { useHandoff } from './components/Wave/useHandoff';
 import { HalloweenCard, useHalloweenCard } from './components/Halloween/HalloweenCard';
 import { Haunting } from './components/Halloween/Haunting';
@@ -105,6 +106,7 @@ export function App() {
       </div>
       {halloween && <Haunting />}
       {overApp && <Aide />}
+      <GlassDrop />
       <Toaster position="bottom-right" theme="dark" />
     </div>
   );

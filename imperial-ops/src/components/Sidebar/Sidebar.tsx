@@ -3,7 +3,7 @@
  *
  * The pages are grouped by the question you come with:
  *
- *   (none)   Bridge             where to start: this hour
+ *   (none)   Bridge             where to start: a way into every page
  *   Live     Breaches, Signals, Refits     what's happening now
  *   Tuning   Directives, Debrief, Projection            cutting the chatter, and the evidence for it
  *   Pinned   your crews, on every page

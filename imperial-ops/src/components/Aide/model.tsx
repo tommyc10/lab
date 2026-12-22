@@ -42,7 +42,7 @@ export const MISSIONS: Mission[] = [
   {
     id: 'bridge',
     title: 'Read the hour',
-    why: 'The bridge leads with how many signals reached an officer this hour. It is the one figure a watch is judged by.',
+    why: 'The bridge has a way into every page, with a line on how each one stands. The signals line says how many reached an officer this hour, the figure a watch is judged by.',
     page: 'bridge',
     href: '#/',
     meets: (s) => s.kind === 'route' && s.page === 'bridge',
@@ -118,16 +118,18 @@ export interface Brief {
   asks: string[];
 }
 
+/** The bridge's way into Signals. */
+const SIGNALS_CARD = '.hm-cards a[href="#/signals"]';
+
 const tour = (name: string) => `[data-tour="${name}"]`;
 
 export const BRIEFS: Record<Exclude<PageId, 'login'>, Brief> = {
   bridge: {
     name: 'Bridge',
-    summary: <>How the station is this hour, and the one thing to look at first.</>,
+    summary: <>A way into every page, and how each one stands.</>,
     points: [
-      { text: <>The big number is how many signals <b>reached an officer</b> in the last hour.</>, target: '.hm-figure' },
-      { text: <>Under it, the most pressing thing <b>waiting on you</b>. <kbd>J</kbd> <kbd>K</kbd> step through, <kbd>↵</kbd> opens it.</>, target: '.hm-need' },
-      { text: <>Every crew is a point on the station. <b>Drag to turn it</b>, pick one to see its work.</>, target: '.hm-station' },
+      { text: <>Each card opens a page, with one line on <b>how it stands</b> now.</>, target: '.hm-cards' },
+      { text: <>Signals says how many <b>reached an officer</b> in the last hour.</>, target: SIGNALS_CARD },
     ],
     asks: ['Where should I start?', 'What is a signal reaching an officer?', 'What do the colours mean?'],
   },
@@ -235,7 +237,7 @@ export const HANDBOOK: Entry[] = [
     words: ['start', 'begin', 'first', 'new', 'onboard', 'learn', 'help', 'lost', 'overview', 'where to start'],
     body: (
       <>
-        <p>Start on the <b>Bridge</b>. It says how many signals reached an officer this hour and the one thing waiting on you.</p>
+        <p>Start on the <b>Bridge</b>. It has a way into every page, with a line on how each one stands.</p>
         <p>Then follow the first watch in the Guide tab. Seven steps, about ten minutes, and each one ticks itself off when you do it.</p>
       </>
     ),
@@ -262,7 +264,7 @@ export const HANDBOOK: Entry[] = [
         <p>Fewer is better, as long as nothing real was hidden on the way.</p>
       </>
     ),
-    actions: (page) => (page === 'bridge' ? [{ kind: 'show', target: '.hm-figure', label: 'Show me' }] : [go('bridge', '#/', '.hm-figure')]),
+    actions: (page) => (page === 'bridge' ? [{ kind: 'show', target: SIGNALS_CARD, label: 'Show me' }] : [go('bridge', '#/', SIGNALS_CARD)]),
   },
   {
     id: 'signal-breach',

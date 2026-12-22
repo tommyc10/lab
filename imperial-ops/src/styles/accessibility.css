@@ -8,6 +8,7 @@
   .mn-menu,
   .mn-palette,
   .mn-toast,
+  .mn-glass,
   .mn-tour-pop {
     background: var(--l4);
     -webkit-backdrop-filter: none;
@@ -34,6 +35,7 @@
   .mn-menu,
   .mn-palette,
   .mn-toast,
+  .mn-glass,
   .mn-tour-pop {
     background: var(--l4);
     -webkit-backdrop-filter: none;
