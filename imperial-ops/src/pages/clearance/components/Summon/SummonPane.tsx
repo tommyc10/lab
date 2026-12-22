@@ -2,12 +2,13 @@
  * Several people can be summoned at once, to the same clearance: paste the list.
  *
  * The draft stays when the pane is left (Esc, or picking someone in the list), so looking
- * something up mid-summons loses nothing; N brings it back. */
+ * something up mid-summons loses nothing; N brings it back. It can be opened before the people and the
+ * streams have landed: the picker is shapes until they do, and the rest works. */
 
 import type { RefObject } from 'react';
 import type { Person, Role } from '../../model/types';
 import { RoleControl } from '../common/RoleControl';
-import { ScopePicker } from '../ScopePicker/ScopePicker';
+import { ScopePicker, ScopePickerSkeleton } from '../ScopePicker/ScopePicker';
 import { EmailField } from './EmailField';
 
 export interface SummonDraft {
@@ -21,6 +22,7 @@ export interface SummonDraft {
 export const EMPTY_SUMMON: SummonDraft = { emails: [], text: '', role: 'officer', grants: [] };
 
 export function SummonPane({
+  loading,
   draft,
   onDraft,
   people,
@@ -28,6 +30,8 @@ export function SummonPane({
   emailRef,
   animate,
 }: {
+  /** The people and the streams are on their way. */
+  loading: boolean;
   draft: SummonDraft;
   onDraft: (patch: Partial<SummonDraft>) => void;
   people: Person[];
@@ -57,7 +61,7 @@ export function SummonPane({
           What they can see
           <span className="mn-subtle">Tick a stream, a sub-stream or single crews</span>
         </h3>
-        <ScopePicker grants={draft.grants} onChange={(grants) => onDraft({ grants })} people={people} />
+        {loading ? <ScopePickerSkeleton /> : <ScopePicker grants={draft.grants} onChange={(grants) => onDraft({ grants })} people={people} />}
       </section>
     </div>
   );

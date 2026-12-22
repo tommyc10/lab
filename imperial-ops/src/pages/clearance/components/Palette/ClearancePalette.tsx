@@ -58,14 +58,17 @@ export function ClearancePalette({
           </Command.Item>
         </Command.Group>
 
-        <Command.Group heading="Officers">
-          {people.map((p) => (
-            <Command.Item key={p.id} value={`person ${p.name} ${p.email}`} onSelect={run(() => onSelect(p))}>
-              <span className="mn-truncate">{p.name}</span>
-              <span className="mn-palette-meta">{p.status === 'summoned' ? 'Summoned' : p.email}</span>
-            </Command.Item>
-          ))}
-        </Command.Group>
+        {/* None while they're on their way, and no heading over nothing. */}
+        {people.length > 0 && (
+          <Command.Group heading="Officers">
+            {people.map((p) => (
+              <Command.Item key={p.id} value={`person ${p.name} ${p.email}`} onSelect={run(() => onSelect(p))}>
+                <span className="mn-truncate">{p.name}</span>
+                <span className="mn-palette-meta">{p.status === 'summoned' ? 'Summoned' : p.email}</span>
+              </Command.Item>
+            ))}
+          </Command.Group>
+        )}
 
         <Command.Group heading="Go to">
           <Command.Item value="go to bridge helm home" onSelect={run(() => onNavigate('#/'))}>

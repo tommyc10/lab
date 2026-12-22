@@ -2,10 +2,12 @@
  * in yet. Search finds people by name or email, and also by what they can see: "reactor"
  * lists everyone who can see Reactor Core, which is the question a commander is usually asking.
  *
- * It's the same frame as every other page's list column: title, search, tabs, rows, keys. */
+ * It's the same frame as every other page's list column: title, search, tabs, rows, keys. While the
+ * people are on their way, the counts and the rows are shapes; the rest is already itself. */
 
 import type { RefObject } from 'react';
 import { Search, UserPlus } from 'lucide-react';
+import { Word, spread } from '../../../../components/Skeleton';
 import { initials, type Match } from '../../model/people';
 import { coveredCrews } from '../../model/scopes';
 import type { Person } from '../../model/types';
@@ -13,8 +15,32 @@ import './PeopleList.css';
 
 export type Show = 'everyone' | 'summoned' | 'commanders';
 
+/** How many rows to draw while they're on their way. */
+const ROWS = 15;
+
+/** A row to come: a real row's boxes, with shapes for its words. */
+const RowShape = ({ i }: { i: number }) => (
+  <div className="ac-row" aria-hidden inert>
+    <span className="mn-skel" data-shape="pill" style={{ width: 28, height: 28 }} />
+    <span className="ac-row-text">
+      <span className="ac-row-name">
+        <b className="mn-truncate">
+          <Word w={spread(i, 80, 130)} />
+        </b>
+      </span>
+      <span className="ac-row-meta mn-truncate">
+        <Word w={spread(i + 5, 110, 150)} />
+      </span>
+    </span>
+    <span className="ac-row-count">
+      <Word w={8} />
+    </span>
+  </div>
+);
+
 export function PeopleList({
   hidden,
+  loading,
   matches,
   counts,
   show,
@@ -30,6 +56,8 @@ export function PeopleList({
   searchRef,
 }: {
   hidden: boolean;
+  /** The people are on their way. */
+  loading: boolean;
   /** Who the search and the tab let through, in order. */
   matches: Match[];
   /** How many each tab would show, under the search. */
@@ -74,7 +102,8 @@ export function PeopleList({
             ] as const
           ).map(([key, label]) => (
             <button key={key} role="tab" aria-selected={show === key} className="mn-tab" data-active={show === key || undefined} onClick={() => onShow(key)}>
-              {label} <span>{counts[key]}</span>
+              {/* As wide as the digits to come: two for Everyone. */}
+              {label} <span>{loading ? <Word w={key === 'everyone' ? 14.4 : 7.2} /> : counts[key]}</span>
             </button>
           ))}
         </div>
@@ -84,7 +113,8 @@ export function PeopleList({
         </div>
       </header>
 
-      <nav className="ac-rows" aria-label="People">
+      <nav className="ac-rows" aria-label="People" aria-busy={loading}>
+        {loading && Array.from({ length: ROWS }, (_, i) => <RowShape key={i} i={i} />)}
         {matches.map(({ person, via }) => (
           <button
             key={person.id}
@@ -121,7 +151,7 @@ export function PeopleList({
             )}
           </button>
         ))}
-        {!matches.length && (
+        {!loading && !matches.length && (
           <div className="mn-empty ac-rows-empty">
             {query.trim() ? `Nobody matches “${query.trim()}”, by name, email or what they can see.` : show === 'summoned' ? 'No summonses waiting. Everyone summoned has signed in.' : 'Nobody here yet.'}
           </div>

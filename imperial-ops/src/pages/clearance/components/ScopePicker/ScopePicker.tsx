@@ -16,6 +16,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEve
 import { Popover } from '@base-ui/react/popover';
 import { Command } from 'cmdk';
 import { Check, ChevronRight, Copy, Minus, Plus, Search, X } from 'lucide-react';
+import { Word } from '../../../../components/Skeleton';
 import { STREAMS } from '../../data/mockData';
 import { initials } from '../../model/people';
 import { coveredCrews, grant, crewsIn, nameMatches, plural, searchTree, tickOf, toggle, type Tick } from '../../model/scopes';
@@ -222,6 +223,87 @@ export function ScopePicker({
             Nothing is called “{query.trim()}”. Try the name of a stream, sub-stream or crew.
           </div>
         )}
+      </div>
+
+      <p className="ac-pick-foot">A ticked stream or sub-stream also covers anything added to it later.</p>
+    </section>
+  );
+}
+
+/** The streams' names, as wide as they usually are, and their sub-streams' crews, a pill for each. */
+const STREAM_SHAPES = [148, 91, 163, 132];
+const SUB_SHAPES = [
+  { name: 117, crews: [108, 135, 146, 130] },
+  { name: 98, crews: [84, 103, 110, 146] },
+  { name: 66, crews: [151, 163, 110] },
+];
+
+/** The picker while the streams are on their way, with nothing to tick or search. A person usually has
+ *  one stream open, the one they see part of (`open`); a new summons has none. */
+export function ScopePickerSkeleton({ open }: { open?: boolean }) {
+  const box = <span className="mn-skel" style={{ width: 16, height: 16 }} />;
+  return (
+    <section className="ac-pick" aria-hidden inert>
+      <div className="ac-pick-bar">
+        <label className="mn-search ac-pick-search">
+          <Search size={14} />
+          <input placeholder="Find a stream, sub-stream or crew" />
+        </label>
+        <button type="button" className="mn-btn mn-btn-ghost ac-same">
+          <Copy size={14} />
+          Same as…
+        </button>
+        <button type="button" className="mn-link ac-pick-all">
+          Open all
+        </button>
+      </div>
+
+      <div className="ac-streams">
+        {STREAM_SHAPES.map((name, i) => (
+          <div key={i} className="ac-stream">
+            <div className="ac-stream-head">
+              <span className="mn-icon-btn">
+                <span className="mn-skel" style={{ width: 10, height: 10 }} />
+              </span>
+              <span className="ac-tick ac-stream-tick">
+                {box}
+                <span className="ac-tick-label mn-truncate">
+                  <Word w={name} />
+                </span>
+              </span>
+              <div className="ac-stream-meta">
+                <span>
+                  <Word w={open && i === 0 ? 75 : 43} />
+                </span>
+                <span className="mn-skel" style={{ width: 48, height: 4 }} />
+              </div>
+            </div>
+            {open && i === 0 && (
+              <div className="ac-stream-body">
+                {SUB_SHAPES.map((sub, j) => (
+                  <div key={j} className="ac-sub">
+                    <div className="ac-sub-head">
+                      <span className="ac-tick">
+                        {box}
+                        <span className="ac-tick-label mn-truncate">
+                          <Word w={sub.name} />
+                        </span>
+                      </span>
+                      <span className="ac-sub-meta">
+                        <Word w={43} />
+                      </span>
+                    </div>
+                    <div className="ac-chips">
+                      {sub.crews.map((width, k) => (
+                        <span key={k} className="mn-skel" data-shape="pill" style={{ width, height: 24 }} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
       </div>
 
       <p className="ac-pick-foot">A ticked stream or sub-stream also covers anything added to it later.</p>

@@ -13,14 +13,21 @@
  *
  * Changes are drafts until saved, one per person, so moving about the list loses nothing.
  * Every save, summons and removal ends in a toast with Undo, because clearance is the kind
- * of thing people get wrong by one click. */
+ * of thing people get wrong by one click.
+ *
+ * Until the people and the streams land (hooks/useFetched), the list, a linked person and the picker are
+ * shapes in their own layout. A summons can be started meanwhile; sending it waits, because an address is
+ * checked against everyone already let in. */
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { UserPlus } from 'lucide-react';
 import { PaneToggles } from '../../components/PaneToggles';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
+import { Word } from '../../components/Skeleton';
+import { useFetched } from '../../hooks/useFetched';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
+import { useSheen } from '../../hooks/useSheen';
 import { useTheme } from '../../hooks/useTheme';
 import { navigate } from '../../lib/route';
 import { ClearanceToast } from './components/common/ClearanceToast';
@@ -29,7 +36,7 @@ import { blocks, checkAll } from './components/Summon/EmailField';
 import { EMPTY_SUMMON, SummonPane, type SummonDraft } from './components/Summon/SummonPane';
 import { ClearancePalette } from './components/Palette/ClearancePalette';
 import { PeopleList, type Show } from './components/PeopleList/PeopleList';
-import { PersonPane } from './components/PersonPane/PersonPane';
+import { PersonPane, PersonSkeleton } from './components/PersonPane/PersonPane';
 import { ME } from './data/mockData';
 import { useClearance } from './hooks/useClearance';
 import { findPeople, isDirty, sortPeople, splitEmails } from './model/people';
@@ -39,9 +46,14 @@ import './ClearancePage.css';
 
 const inShow = (person: Person, show: Show) => show === 'everyone' || (show === 'summoned' ? person.status === 'summoned' : person.role === 'commander');
 
+/** Who there is to show while the people are on their way. */
+const NOBODY: Person[] = [];
+
 export function ClearancePage({ initialId }: { /** Open on this person, or "summon" for a new summons. */ initialId?: string }) {
   const clearance = useClearance();
-  const { people, drafts } = clearance;
+  const ready = useFetched('clearance');
+  const people = ready ? clearance.people : NOBODY;
+  const { drafts } = clearance;
   const [query, setQuery] = useState('');
   const [show, setShow] = useState<Show>('everyone');
   const [selectedId, setSelectedId] = useState<string | null>(initialId && initialId !== 'summon' ? initialId : null);
@@ -55,6 +67,7 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
   const [hideList, setHideList] = useState(false);
   const [theme, toggleTheme] = useTheme();
   const rootRef = useRef<HTMLDivElement>(null);
+  useSheen(rootRef);
   const searchRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -69,16 +82,21 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
   const dirty = !!selected && isDirty(selected, drafts[selected.id]);
   const edited = new Set(people.filter((p) => isDirty(p, drafts[p.id])).map((p) => p.id));
 
-  // Keep the address in step, without adding a Back step for every J and K.
+  // Keep the address in step, without adding a Back step for every J and K. A linked person keeps
+  // their place in it while the people are on their way.
+  const openId = ready ? selected?.id : selectedId;
   useEffect(() => {
-    navigate(`#/clearance${summoning ? '/summon' : selected ? `/${selected.id}` : ''}`, true);
-  }, [summoning, selected]);
+    navigate(`#/clearance${summoning ? '/summon' : openId ? `/${openId}` : ''}`, true);
+  }, [summoning, openId]);
 
-  // A new person or summons starts at the top of the pane, with its row in sight in the list.
+  // A new person or summons starts at the top of the pane, with its row in sight in the list (a
+  // linked person's, once it lands).
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0 });
-    rootRef.current?.querySelector('.ac-row[aria-current]')?.scrollIntoView({ block: 'nearest' });
   }, [selectedId, summoning]);
+  useEffect(() => {
+    rootRef.current?.querySelector('.ac-row[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  }, [ready, selectedId, summoning]);
 
   // A summons opens with the cursor in the email field.
   useEffect(() => {
@@ -112,7 +130,7 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
   const checked = checkAll(allEmails, people);
   const sendable = checked.filter((c) => c.check.kind === 'ok').map((c) => c.email);
   const broken = checked.filter((c) => blocks(c.check)).length;
-  const readyToSend = sendable.length > 0 && broken === 0 && summon.grants.length > 0;
+  const readyToSend = ready && sendable.length > 0 && broken === 0 && summon.grants.length > 0;
 
   const send = () => {
     if (!readyToSend) return;
@@ -225,6 +243,7 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
 
       <PeopleList
         hidden={hideList}
+        loading={!ready}
         matches={matches}
         counts={counts}
         show={show}
@@ -250,14 +269,26 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
             listLabel="Officer list"
           />
           <span className="ac-top-note mn-truncate">
-            {plural(people.length - summonedCount, 'officer')} reporting
-            {summonedCount > 0 && <> · {plural(summonedCount, 'summons', 'summonses')} waiting</>}
+            {ready ? (
+              <>
+                {plural(people.length - summonedCount, 'officer')} reporting
+                {summonedCount > 0 && <> · {plural(summonedCount, 'summons', 'summonses')} waiting</>}
+              </>
+            ) : (
+              <Word w={238} />
+            )}
           </span>
         </div>
 
-        <div className="ac-scroll" ref={scrollRef} data-bar={bar || undefined}>
+        {!ready && (
+          <span className="mn-sr" role="status">
+            Fetching who has clearance…
+          </span>
+        )}
+        <div className="ac-scroll" ref={scrollRef} data-bar={bar || undefined} aria-busy={!ready}>
           {summoning ? (
             <SummonPane
+              loading={!ready}
               draft={summon}
               onDraft={(patch) => setSummon((d) => ({ ...d, ...patch }))}
               people={people}
@@ -265,6 +296,8 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
               emailRef={emailRef}
               animate={via === 'pointer'}
             />
+          ) : !ready && selectedId ? (
+            <PersonSkeleton />
           ) : selected && draft ? (
             <PersonPane
               key={selected.id}
