@@ -12,6 +12,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { Search } from 'lucide-react';
+import { spread } from '../../../../components/Skeleton';
 import { num, shortDate } from '../../../../lib/format';
 import { END_SHORT } from '../../model/lifecycle';
 import type { Lifecycle } from '../../model/types';
@@ -21,9 +22,6 @@ import './BreachSearch.css';
 const PAGE = 50;
 /** Shapes for rows to come when there are no rows to keep (a search after one that found nothing). */
 const FEWEST = 4;
-
-/** The same widths every time, so the shapes don't jump between loads. */
-const spread = (i: number, min: number, max: number) => min + (((i * 37 + 11) % 23) / 22) * (max - min);
 
 /** A row to come: a real row's boxes, each a shape. */
 function RowShape({ i }: { i: number }) {

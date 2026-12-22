@@ -7,6 +7,7 @@
 
 import type { ReactNode } from 'react';
 import { AlertTriangle, ArrowUpRight } from 'lucide-react';
+import { Word } from '../../../../components/Skeleton';
 import { crewById } from '../../../directives/data/mockData';
 import { statusLabel } from '../../../directives/model/labels';
 import { REACHED, STATIONS, STATION_ASKS, STATION_LABEL, clockFace, took } from '../../model/lifecycle';
@@ -188,9 +189,6 @@ export function Stages({ life, activeDirectives, onOpenDirective, onOpenRefit, o
     </div>
   );
 }
-
-/** A word-sized shape: sits in the text's own line, so the line keeps its real height. */
-const Word = ({ w }: { w: number | string }) => <span className="mn-skel ic-skel-text" style={{ width: w }} />;
 
 /** The sections while the journey is on its way: one for each checkpoint the breach will
  *  turn out to have reached, each in the real section's layout and as tall as what lands in it.

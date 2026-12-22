@@ -36,6 +36,7 @@
 
 import type { CSSProperties } from 'react';
 import { RotateCcw } from 'lucide-react';
+import { Word } from '../../../../components/Skeleton';
 import { STATIONS, STATION_LABEL, clockFace, took } from '../../model/lifecycle';
 import type { Lifecycle, StationId } from '../../model/types';
 import './Journey.css';
@@ -131,14 +132,14 @@ export function JourneySkeleton() {
             <div className="ic-station">
               <i className="mn-skel" data-shape="pill" />
               <span className="ic-station-name">
-                <span className="mn-skel ic-skel-text" style={{ width: STATION_LABEL[station].length * 7.4 }} />
+                <Word w={STATION_LABEL[station].length * 7.4} />
               </span>
               <span className="ic-station-verdict ic-skel-lines">
                 <span className="mn-skel" style={{ width: 118 }} />
                 <span className="mn-skel" style={{ width: 74 }} />
               </span>
               <time>
-                <span className="mn-skel ic-skel-text" style={{ width: 50 }} />
+                <Word w={50} />
               </time>
             </div>
           </li>

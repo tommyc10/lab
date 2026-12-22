@@ -176,14 +176,6 @@
  * replaces it, so nothing jumps when the journey arrives. The journey's and the sections'
  * shapes live beside them (JourneySkeleton in Journey.css, StagesSkeleton in Stages.css). */
 
-/* A word-sized shape inside a line of text: it sits in the text's own line box, so the line
-   keeps its real height. */
-.ic-skel-text {
-  display: inline-block;
-  height: 0.72em;
-  vertical-align: middle;
-}
-
 .ic-shape-title {
   width: min(520px, 70%);
   height: 24px;

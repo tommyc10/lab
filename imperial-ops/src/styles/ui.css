@@ -534,6 +534,14 @@
   border-radius: 999px;
 }
 
+/* A word inside a line of text (Word, components/Skeleton.tsx): it sits in the text's own line
+ * box, so the line keeps its real height. */
+.mn-skel[data-shape='word'] {
+  display: inline-block;
+  height: 0.72em;
+  vertical-align: middle;
+}
+
 /* A panel to come: lighter than a line of words, with a hairline, so it reads as "a panel",
  * not as a block of grey content. */
 .mn-skel[data-shape='card'] {
