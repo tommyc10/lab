@@ -137,6 +137,7 @@
 
 /* As in the sidebar: only the number takes the status colour. */
 .hm-count {
+  min-height: 1lh; /* its line, whether or not there's a count to say */
   color: var(--fg-3);
   font-size: 12px;
   font-variant-numeric: tabular-nums;

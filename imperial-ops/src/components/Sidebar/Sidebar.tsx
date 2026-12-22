@@ -10,7 +10,8 @@
  *   Command    Clearance, Ship’s log    rare, so pushed to the bottom
  *
  * A count shows only when it asks something of a person ("4 waiting"), and only its number
- * takes a status colour. Each page's G-chord (G I: Breaches) is in its tooltip.
+ * takes a status colour. Until the counts land, a shape stands where each one could be.
+ * Each page's G-chord (G I: Breaches) is in its tooltip.
  * Whatever a page wants under the pins comes in as children. */
 
 import type { ComponentType, ReactNode } from 'react';
@@ -19,9 +20,10 @@ import { Bell, BookText, CalendarClock, CircleHelp, Filter, History, House, LogO
 import { goKey, navigate, type PageId } from '../../lib/route';
 import { endSession } from '../../lib/session';
 import { BrandMark } from '../BrandMark';
+import { Word } from '../Skeleton';
 import type { Theme } from '../../hooks/useTheme';
 import type { Pin } from '../../pages/directives/hooks/usePinnedCrews';
-import { useNavCounts } from './navCounts';
+import { COUNT_WIDTH, useNavCounts, type NavCounts } from './navCounts';
 import { PinnedCrews } from './PinnedCrews';
 import '../../pages/directives/components/DirectiveList/SortMenu.css';
 import './Sidebar.css';
@@ -33,7 +35,8 @@ interface Item {
   page?: PageId;
   label: string;
   Icon: ComponentType<{ size?: number }>;
-  count?: { n: number; word?: string; tone?: Tone; title: string };
+  /** Only on a page that can ask something of a person. The title follows the number. */
+  count?: { word: keyof NavCounts; tone?: Tone; title: string };
 }
 
 export function Sidebar({
@@ -66,22 +69,23 @@ export function Sidebar({
     { page: 'bridge', label: 'Bridge', Icon: House },
   ];
   const LIVE: Item[] = [
-    { page: 'breaches', label: 'Breaches', Icon: Siren, count: counts.open ? { n: counts.open, word: 'open', tone: 'red', title: `${counts.open} real breaches with the crew now` } : undefined },
+    { page: 'breaches', label: 'Breaches', Icon: Siren, count: { word: 'open', tone: 'red', title: 'real breaches with the crew now' } },
     { page: 'signals', label: 'Signals', Icon: Bell },
-    { page: 'refits', label: 'Refits', Icon: CalendarClock, count: counts.late ? { n: counts.late, word: 'late', tone: 'orange', title: `${counts.late} past their planned end` } : undefined },
+    { page: 'refits', label: 'Refits', Icon: CalendarClock, count: { word: 'late', tone: 'orange', title: 'past their planned end' } },
   ];
   const TUNING: Item[] = [
-    { page: 'directives', label: 'Directives', Icon: Filter, count: counts.waiting ? { n: counts.waiting, word: 'waiting', tone: 'amber', title: `${counts.waiting} petitioned directives waiting for a decision` } : undefined },
+    { page: 'directives', label: 'Directives', Icon: Filter, count: { word: 'waiting', tone: 'amber', title: 'petitioned directives waiting for a decision' } },
     { page: 'debrief', label: 'Debrief', Icon: History },
     { page: 'projection', label: 'Projections', Icon: Telescope },
   ];
   const COMMAND: Item[] = [
-    { page: 'clearance', label: 'Clearance', Icon: Users, count: counts.summoned ? { n: counts.summoned, word: 'summoned', title: `${counts.summoned} summonses not accepted yet` } : undefined },
+    { page: 'clearance', label: 'Clearance', Icon: Users, count: { word: 'summoned', title: 'summonses not accepted yet' } },
     { label: 'Ship’s log', Icon: BookText },
   ];
 
   const row = ({ page: to, label, Icon, count }: Item) => {
     const key = to && goKey(to);
+    const n = count && counts?.[count.word];
     return (
       <a
         key={label}
@@ -93,10 +97,14 @@ export function Sidebar({
       >
         <Icon size={16} />
         <span className="mn-nav-text">{label}</span>
-        {count && (
-          <span className="mn-nav-count" data-tone={count.tone} title={count.title}>
-            <b>{count.n}</b>
-            {count.word && ` ${count.word}`}
+        {count && !counts && (
+          <span className="mn-nav-count" aria-hidden>
+            <Word w={COUNT_WIDTH[count.word]} />
+          </span>
+        )}
+        {count && !!n && (
+          <span className="mn-nav-count" data-tone={count.tone} title={`${n} ${count.title}`}>
+            <b>{n}</b> {count.word}
           </span>
         )}
       </a>
@@ -127,7 +135,7 @@ export function Sidebar({
 
       {/* Scrolls on a short window; the commander pages and you stay put. */}
       <div className="mn-side-body">
-        <nav className="mn-nav" aria-label="Pages">
+        <nav className="mn-nav" aria-label="Pages" aria-busy={!counts}>
           {START.map(row)}
           {section('live', 'Live', LIVE)}
           {section('tuning', 'Tuning', TUNING)}
@@ -136,7 +144,7 @@ export function Sidebar({
         {children}
       </div>
 
-      <nav className="mn-nav mn-nav-command" aria-label="Command">
+      <nav className="mn-nav mn-nav-command" aria-label="Command" aria-busy={!counts}>
         {section('command', 'Command', COMMAND)}
       </nav>
 
