@@ -1,9 +1,9 @@
-/* The bridge: a greeting, and a way into every page with one line on how that page stands.
- * It has nothing to decide and no state of its own. Each line is read from the page's own data
- * (the same counts the sidebar uses), so it can't say something the page doesn't. */
+/* The bridge: a greeting, search, and a way into every page, in the middle of an otherwise empty
+ * screen. It has nothing to decide and no state of its own. The counts are the sidebar's own, so
+ * the two can't disagree. */
 
-import { useMemo, useState } from 'react';
-import { Bell, CalendarClock, Filter, History, PanelLeftClose, PanelLeftOpen, Siren, Telescope, Users } from 'lucide-react';
+import { useState } from 'react';
+import { Bell, CalendarClock, Filter, History, PanelLeftClose, PanelLeftOpen, Search, Siren, Telescope, Users } from 'lucide-react';
 import { NightScene } from '../../components/Halloween/NightScene';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
 import { useNavCounts } from '../../components/Sidebar/navCounts';
@@ -13,13 +13,11 @@ import { useTheme } from '../../hooks/useTheme';
 import { navigate } from '../../lib/route';
 import { CURRENT_USER } from '../directives/data/mockData';
 import { useSignalStream } from '../signals/hooks/useSignalStream';
-import { tally } from '../signals/model/stream';
 import { BridgePalette } from './components/Palette/BridgePalette';
 import './BridgePage.css';
 
 export function BridgePage() {
-  const { now, signals } = useSignalStream();
-  const { hailed } = useMemo(() => tally(signals), [signals]);
+  const { now } = useSignalStream(); // the live clock, so the greeting moves on if the page is left open
   const { open, late, waiting, summoned } = useNavCounts();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [hideSide, setHideSide] = useState(false);
@@ -34,13 +32,13 @@ export function BridgePage() {
   });
 
   const pages = [
-    { href: '#/breaches', name: 'Breaches', Icon: Siren, line: open ? `${open} open with a crew` : 'Nothing open' },
-    { href: '#/signals', name: 'Signals', Icon: Bell, line: `${hailed} reached an officer this hour` },
-    { href: '#/refits', name: 'Refits', Icon: CalendarClock, line: late ? `${late} past ${late === 1 ? 'its' : 'their'} planned end` : 'All on time' },
-    { href: '#/directives', name: 'Directives', Icon: Filter, line: waiting ? `${waiting} waiting for a decision` : 'Nothing waiting' },
-    { href: '#/debrief', name: 'Debrief', Icon: History, line: 'What keeps going wrong, and why' },
-    { href: '#/projection', name: 'Projections', Icon: Telescope, line: 'What the next few weeks should hold' },
-    { href: '#/clearance', name: 'Clearance', Icon: Users, line: summoned ? `${summoned} ${summoned === 1 ? 'summons' : 'summonses'} not accepted yet` : 'Who can see what' },
+    { href: '#/breaches', name: 'Breaches', Icon: Siren, n: open, word: 'open', tone: 'red' },
+    { href: '#/signals', name: 'Signals', Icon: Bell },
+    { href: '#/refits', name: 'Refits', Icon: CalendarClock, n: late, word: 'late', tone: 'orange' },
+    { href: '#/directives', name: 'Directives', Icon: Filter, n: waiting, word: 'waiting', tone: 'amber' },
+    { href: '#/debrief', name: 'Debrief', Icon: History },
+    { href: '#/projection', name: 'Projections', Icon: Telescope },
+    { href: '#/clearance', name: 'Clearance', Icon: Users, n: summoned, word: 'summoned' },
   ];
 
   // "Good afternoon, Admiral." The rank is the first word of the name.
@@ -65,16 +63,25 @@ export function BridgePage() {
         </button>
 
         <div className="hm-page">
-          <header>
-            <h1>{hello}</h1>
-            <p className="hm-date">{date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-          </header>
-          <nav className="hm-cards" aria-label="Every page">
-            {pages.map(({ href, name, Icon, line }) => (
-              <a key={href} className="hm-card" href={href}>
-                <Icon size={16} />
+          <h1>{hello}</h1>
+          <p className="hm-date">{date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <button type="button" className="hm-search" onClick={() => setPaletteOpen(true)}>
+            <Search size={17} />
+            <span>Search or jump to…</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <nav className="hm-pages" aria-label="Every page">
+            {pages.map(({ href, name, Icon, n, word, tone }) => (
+              <a key={href} href={href}>
+                <span className="hm-tile">
+                  <Icon size={20} />
+                </span>
                 <span className="hm-name">{name}</span>
-                <span className="hm-line">{line}</span>
+                {!!n && (
+                  <span className="hm-count" data-tone={tone}>
+                    <b>{n}</b> {word}
+                  </span>
+                )}
               </a>
             ))}
           </nav>

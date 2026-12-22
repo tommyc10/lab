@@ -328,9 +328,10 @@ person ("4 waiting", "1 late"), and only its number takes a status colour. No co
 groups. Only the panes scroll, never the page. `[` and `]` tuck the sidebar and the
 list away; from the button the grid columns animate over 240ms, from the key they move at once, and the detail pane takes the room.
 
-**Home** (the Bridge) is a greeting over one card per page: icon, name, and one line on how that page
-stands, read from the page's own data. The cards are links and fill the pane's width. Nothing on it
-asks for a decision, and it has no charts or art.
+**Home** (the Bridge) sits in the middle of an otherwise empty pane: a 32px greeting, the date, a 52px
+search button that opens ⌘K, then every page as a 56px icon tile with its name. Under a name goes the
+sidebar's own count ("8 waiting"), and only when there is one. Nothing on it asks for a decision, and it
+has no charts, cards or art.
 
 **A pane** is a flex column with `min-width: 0; min-height: 0`; its scrolling child is
 `flex: 1; min-height: 0; overflow-y: auto`. A scrolling list fades at its edges with a

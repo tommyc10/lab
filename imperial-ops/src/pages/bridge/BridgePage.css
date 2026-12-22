@@ -1,5 +1,5 @@
-/* The bridge: a greeting over a card for each page. It lays itself out from its own width, not the
- * window's, because the sidebar beside it can be tucked away. */
+/* The bridge: a greeting, search and the pages, in the middle of the pane. It lays itself out from
+ * its own width, not the window's, because the sidebar beside it can be tucked away. */
 
 /* No list column: the sidebar, then the page. */
 .mn.hm {
@@ -24,15 +24,21 @@
 }
 
 .hm-page {
-  padding: 72px 40px 48px;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 40px 112px; /* sits a little above the middle, where it looks centred */
+  text-align: center;
 }
 
 .hm-page h1 {
   margin: 0;
-  font-size: 26px;
+  font-size: 32px;
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
 }
 
 .hm-date {
@@ -40,81 +46,133 @@
   color: var(--fg-3);
 }
 
-/* Four, then three a little wider, so both rows reach the edge. */
-.hm-cards {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 32px;
-}
-
-.hm-card {
+/* The sidebar's search button, larger: both open ⌘K. */
+.hm-search {
   display: flex;
-  flex-direction: column;
-  grid-column: span 4;
-  min-height: 128px;
-  padding: 16px;
-  border-radius: 12px;
+  align-items: center;
+  gap: 12px;
+  width: min(560px, 100%);
+  height: 52px;
+  margin: 36px 0 44px;
+  padding: 0 14px 0 18px;
+  border: 0;
+  border-radius: 14px;
   background: var(--l3);
   box-shadow:
     inset 0 1px 0 var(--card-edge),
-    inset 0 0 0 1px var(--line);
-  color: var(--fg);
-  text-decoration: none;
+    inset 0 0 0 1px var(--line-2);
+  color: var(--fg-3);
+  font-size: 15px;
+  text-align: left;
   transition:
     background-color 150ms ease,
     transform 160ms var(--ease-out);
 }
 
-.hm-card:nth-child(-n + 4) {
-  grid-column: span 3;
+.hm-search span {
+  flex: 1;
 }
 
-.hm-card:active {
+.hm-search:active {
   transform: scale(0.98);
 }
 
-.hm-card:focus-visible {
+.hm-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 8px;
+}
+
+.hm-pages a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 104px;
+  border-radius: 14px;
+  color: var(--fg);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.hm-search:focus-visible,
+.hm-pages a:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-.hm-card svg {
-  margin-bottom: auto;
-  color: var(--fg-3);
+.hm-tile {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: var(--l3);
+  box-shadow:
+    inset 0 1px 0 var(--card-edge),
+    inset 0 0 0 1px var(--line);
+  color: var(--fg-2);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.hm-pages a:active .hm-tile {
+  transform: scale(0.95);
 }
 
 .hm-name {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 500;
 }
 
-.hm-line {
-  color: var(--fg-2);
+/* As in the sidebar: only the number takes the status colour. */
+.hm-count {
+  color: var(--fg-3);
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
+.hm-count b {
+  color: var(--fg-2);
+  font-weight: 500;
+}
+
+.hm-count[data-tone='red'] b {
+  color: var(--red);
+}
+
+.hm-count[data-tone='orange'] b {
+  color: var(--orange);
+}
+
+.hm-count[data-tone='amber'] b {
+  color: var(--amber);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .hm-card:hover {
+  .hm-search:hover,
+  .hm-pages a:hover .hm-tile {
     background: var(--l4);
+  }
+  .hm-pages a:hover .hm-tile {
+    color: var(--fg);
   }
 }
 
 @container bridge (max-width: 860px) {
   .hm-page {
-    padding: 56px 24px 32px;
+    padding-inline: 24px;
   }
-  .hm-card:nth-child(n) {
-    grid-column: span 6;
-  }
-  .hm-card:last-child {
-    grid-column: span 12;
+  .hm-pages {
+    max-width: 448px; /* four, then three */
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hm-card {
+  .hm-search,
+  .hm-tile {
     transition: background-color 150ms ease;
   }
 }
