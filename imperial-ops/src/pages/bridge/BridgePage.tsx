@@ -9,7 +9,7 @@
  * The two are tied: J and K turn to the next thing, and the station turns to the crew it
  * belongs to. Clicking a crew on the station jumps to what's waiting for it. */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
@@ -28,6 +28,9 @@ import './BridgePage.css';
 /** What the station is doing: facing the thing you're on, facing a crew you clicked, or turning freely. */
 type Facing = { kind: 'need' } | { kind: 'crew'; id: string } | { kind: 'free' };
 
+/** Set once the page has arrived in this load of the app. Coming back to it, it's simply there. */
+let arrived = false;
+
 export function BridgePage() {
   const data = useStation();
   const { counts, queue, crews, now } = data;
@@ -38,6 +41,10 @@ export function BridgePage() {
   const [hideSide, setHideSide] = useState(false);
   const [theme, toggleTheme] = useTheme();
   const halloween = useHalloween();
+  const [entering] = useState(() => !arrived);
+  useEffect(() => {
+    arrived = true;
+  }, []);
 
   const at = Math.min(picked, Math.max(0, queue.length - 1));
   const need = queue[at];
@@ -77,7 +84,7 @@ export function BridgePage() {
   const hello = `${hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'}, ${CURRENT_USER.split(' ')[0]}.`;
 
   return (
-    <div className="mn hm" data-hide-side={hideSide || undefined}>
+    <div className="mn hm" data-enter={entering || undefined} data-hide-side={hideSide || undefined}>
       <Sidebar hidden={hideSide} page="bridge" onOpenPalette={() => setPaletteOpen(true)} theme={theme} onToggleTheme={toggleTheme} />
 
       <section className="mn-detail hm-pane">

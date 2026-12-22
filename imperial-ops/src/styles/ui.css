@@ -132,7 +132,18 @@
   font-weight: 500;
   transition:
     background-color 150ms ease,
-    color 150ms ease;
+    box-shadow 150ms ease,
+    color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.mn-tab:active:not([data-active], :disabled) {
+  transform: scale(0.97);
+}
+
+.mn-tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .mn-tab span {
@@ -181,6 +192,11 @@
 
 .mn-icon-btn:active {
   transform: scale(0.95);
+}
+
+.mn-icon-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .mn-icon-btn[data-popup-open] {

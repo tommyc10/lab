@@ -35,6 +35,10 @@
 
 .ol-desk[data-wide] .ol-dock {
   border-left: 0;
+}
+
+/* Widened with the pointer it arrives; with T it's just there. */
+.ol-desk[data-wide='pointer'] .ol-dock {
   animation: ol-arrive 220ms var(--ease-out) both;
 }
 
@@ -172,9 +176,22 @@
   color: var(--fg-2);
 }
 
-/* A chapter arrives softly when it's picked. */
+/* A chapter arrives softly when it's picked with the pointer, and at once with its key. A
+ * transition, not keyframes, so picking quickly between chapters never restarts it. */
 .ol-chapter {
-  animation: ol-arrive 200ms var(--ease-out) both;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    filter 200ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+    filter: blur(4px);
+  }
+}
+
+:root[data-mn-key] :is(.ol-chapter, .ol-chnav-thumb) {
+  transition: none;
 }
 
 .ol-ch {
@@ -1150,8 +1167,14 @@ span.ol-caught-link {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ol-chapter,
-  .ol-desk[data-wide] .ol-dock {
+  .ol-chapter {
+    transition: opacity 150ms ease;
+    @starting-style {
+      transform: none;
+      filter: none;
+    }
+  }
+  .ol-desk[data-wide='pointer'] .ol-dock {
     animation: none;
   }
   .ol-chnav-thumb,

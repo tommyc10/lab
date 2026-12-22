@@ -30,6 +30,18 @@
   transform: scale(0.97);
 }
 
+.mn-gp-trigger:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mn-gp-trigger:hover:not([data-filtered], [data-popup-open]) {
+    background: var(--l3);
+    color: var(--fg-2);
+  }
+}
+
 /* A filter that's on reads as a chip, so a narrowed list is never a surprise. */
 .mn-gp-trigger[data-filtered] {
   background: var(--l4);

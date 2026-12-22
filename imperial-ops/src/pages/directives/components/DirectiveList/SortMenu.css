@@ -24,6 +24,16 @@
   transform: scale(0.96);
 }
 
+/* Leaving is quicker than arriving. */
+.mn-menu[data-ending-style] {
+  transition-duration: 100ms;
+}
+
+/* Opened with a key, or shut with Esc: at once. Base UI marks both. */
+.mn-menu[data-instant] {
+  transition-duration: 0ms;
+}
+
 .mn-menu-label {
   padding: 6px 10px 4px;
   font-size: 12px;

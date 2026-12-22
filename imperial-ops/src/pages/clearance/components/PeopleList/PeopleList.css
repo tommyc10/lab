@@ -71,6 +71,10 @@
   transition: background-color 120ms ease;
 }
 
+:root[data-mn-key] .ac-row {
+  transition: none;
+}
+
 /* Someone just summoned rises into place. Nothing else arrives: rows a search lets back in
  * are simply there. */
 .ac-row[data-arrived] {

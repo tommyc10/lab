@@ -44,7 +44,7 @@ export function NavItem({ active, className, ...props }: React.ComponentProps<"a
       data-active={active || undefined}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-8 items-center gap-2.5 rounded-md px-2.5 text-base text-fg-2 transition-colors duration-150 [&>svg]:size-4 [&>svg]:text-fg-3",
+        "flex h-8 items-center gap-2.5 rounded-md px-2.5 text-base text-fg-2 transition-[scale,background-color,color] duration-150 active:scale-[0.98] [&>svg]:size-4 [&>svg]:text-fg-3",
         "hover:bg-l3 hover:text-fg data-active:bg-chip data-active:font-medium data-active:text-fg data-active:shadow-chip data-active:[&>svg]:text-fg",
         // inside a list, the focus outline sits just inside the edge
         "focus-visible:outline-offset-[-2px]!",

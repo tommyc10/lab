@@ -326,7 +326,7 @@ Ship’s log) pushed to the bottom above the user. Section labels are 12px/500 `
 sentence case, 16px above each. A count sits beside a page only when it asks something of a
 person ("4 waiting", "1 late"), and only its number takes a status colour. No collapsible
 groups. Only the panes scroll, never the page. `[` and `]` tuck the sidebar and the
-list away; the grid columns animate over 240ms and the detail pane takes the room.
+list away; from the button the grid columns animate over 240ms, from the key they move at once, and the detail pane takes the room.
 
 **A pane** is a flex column with `min-width: 0; min-height: 0`; its scrolling child is
 `flex: 1; min-height: 0; overflow-y: auto`. A scrolling list fades at its edges with a
@@ -413,7 +413,7 @@ a 4px track filled with `fg`, scaled with
 orange for an override. Bold words inside use the `-strong` token.
 
 **Menu, toast, tooltip, dialog, palette.** Materials as above. Menus scale in from their
-trigger (0.96 to 1, 150ms). The toast is 340px, bottom right, with a white check disc.
+trigger (0.96 to 1, 150ms in, 100ms out). The toast is 340px, bottom right, with a white check disc.
 The palette opens with no animation at all: it is used a hundred times a day.
 
 **Hold to confirm.** Overriding a safety check needs a two-second hold. The fill is a
@@ -448,12 +448,15 @@ colour (what the directive caught, in green); every other series is a grey from 
   differ in width, which moves by `transform` and changes `width` with it (240ms, in-out),
   because `scaleX` would squash its corners. A thumb over options of equal width only
   translates. A bar that grows is a fixed-width mark scaled with `scaleX` from its anchored end.
-- **Press:** `scale(0.97)` on `:active`. **Hover** only inside
+- **Press:** `scale(0.97)` on `:active`, `0.98` on something the width of its column (a nav item,
+  the search button). A list row has no press: selecting it is the answer. **Hover** only inside
   `@media (hover: hover) and (pointer: fine)`.
 - **Arriving:** `@starting-style { opacity: 0; transform: translateY(8px) scale(0.99);
   filter: blur(4px) }`. Menus use Base UI's `data-starting-style` / `data-ending-style`.
 - **Keyboard-opened things appear instantly;** pointer-opened things animate. The decision
-  form gets `data-animate` only when opened with the mouse.
+  form gets `data-animate` only when opened with the mouse. A page's own keys run with
+  `data-mn-key` on `<html>` for two frames (`useKeyboardShortcuts`): anything a key changes that
+  would slide or fade has a `:root[data-mn-key]` rule turning its transition off.
 - **Reduced motion:** movement is removed, a short opacity fade may stay.
 - **The beam** (`mn-beam`) is a 1px grey light that travels round an element's edge. It has one
   use: the backtest well while the fleet computer is working. It always marks a state that ends,

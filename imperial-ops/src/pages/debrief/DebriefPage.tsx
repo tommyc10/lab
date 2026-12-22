@@ -67,7 +67,8 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
   const [chapter, setChapter] = useState<ChapterId>('verdict');
   const [groupBy, setGroupBy] = useState<GroupBy>('verdict');
   const [chosen, setChosen] = useState<Record<string, boolean>>({});
-  const [wide, setWide] = useState(false);
+  // How the dock was widened: with the pointer it arrives, with T it's just there.
+  const [wide, setWide] = useState<false | 'pointer' | 'key'>(false);
   const [theme, toggleTheme] = useTheme();
   const searchRef = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -199,7 +200,7 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
         else setSelected(null);
       },
       '[': () => setHideSide((h) => !h),
-      t: () => setWide((w) => !w),
+      t: () => setWide((w) => !w && 'key'),
       b: nextGroup,
       ...Object.fromEntries(
         CHAPTERS.map((c) => [
@@ -313,8 +314,8 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
       limit={limit}
       onMore={() => setLimit((l) => (l < visible.length ? l + PAGE : l))}
       stale={!run.done}
-      wide={wide}
-      onWide={() => setWide((w) => !w)}
+      wide={wide !== false}
+      onWide={(e) => setWide((w) => !w && (e.detail ? 'pointer' : 'key'))}
       showSystem={shown?.scope.systemId === 'all'}
       ready={shown !== null}
     />

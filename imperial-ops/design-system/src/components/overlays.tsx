@@ -19,8 +19,9 @@ import { cn } from "@/lib/utils"
 // Base UI lets className be a function of state; ours are always plain strings.
 type Plain<Props> = Omit<Props, "className"> & { className?: string }
 
-// Scale in from the trigger: 0.96 to 1 over 150ms.
-const POP = "origin-(--transform-origin) outline-none transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-[0.96] data-starting-style:opacity-0 data-ending-style:scale-[0.96] data-ending-style:opacity-0"
+// Scale in from the trigger: 0.96 to 1 over 150ms, and out in 100ms. Opened with a key, or shut
+// with Esc, it's at once: Base UI marks both with data-instant.
+const POP = "origin-(--transform-origin) outline-none transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-[0.96] data-starting-style:opacity-0 data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-100 data-instant:duration-0!"
 
 /* ---------- menu ---------- */
 

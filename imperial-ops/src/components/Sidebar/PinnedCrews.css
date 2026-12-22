@@ -28,7 +28,17 @@
   text-align: left;
   transition:
     background-color 150ms ease,
-    color 150ms ease;
+    color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.mn-crew:active {
+  transform: scale(0.98);
+}
+
+.mn-crew:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .mn-crew > span:first-child {

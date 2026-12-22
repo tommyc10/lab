@@ -7,7 +7,7 @@
  * one row of columns. J and K walk the dispatches that are showing; Enter opens one's replay. More
  * load as the list scrolls near its end. */
 
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { ChevronRight, Maximize2, Minimize2, Search, X } from 'lucide-react';
 import { num } from '../../../../lib/format';
 import { systemName } from '../../data/mockData';
@@ -79,7 +79,7 @@ export function Dispatches({
   onMore: () => void;
   stale: boolean;
   wide: boolean;
-  onWide: () => void;
+  onWide: (e: MouseEvent) => void;
   showSystem: boolean;
   ready: boolean;
 }) {

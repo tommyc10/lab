@@ -78,6 +78,10 @@
   }
 }
 
+:root[data-mn-key] .al-row {
+  transition: none;
+}
+
 .al-row + .al-row {
   margin-top: 1px;
 }

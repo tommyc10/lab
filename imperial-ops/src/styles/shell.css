@@ -103,6 +103,11 @@
   height: auto;
 }
 
+/* [ and ] tuck a column away at once; the buttons slide it. */
+:root[data-mn-key] :is(.mn, .mn-side, .mn-list) {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mn {
     transition: none;

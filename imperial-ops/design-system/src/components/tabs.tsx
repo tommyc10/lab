@@ -61,7 +61,7 @@ export function Tabs<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(item.value)}
             className={cn(
-              "inline-flex h-7 items-center gap-1.5 rounded-md px-[9px] text-sm font-medium whitespace-nowrap text-fg-3 outline-none transition-colors duration-150",
+              "inline-flex h-7 items-center gap-1.5 rounded-md px-[9px] text-sm font-medium whitespace-nowrap text-fg-3 outline-none transition-[scale,background-color,color,box-shadow] duration-150 not-data-active:active:scale-[0.97]",
               "hover:text-fg-2 disabled:pointer-events-none disabled:opacity-40",
               "data-active:bg-chip data-active:text-fg data-active:shadow-chip data-active:inset-ring data-active:inset-ring-line data-active:hover:text-fg"
             )}

@@ -14,6 +14,16 @@
 import { useEffect, useRef } from 'react';
 import { GO, navigate } from '../lib/route';
 
+/** Run what a key does with movement off, so its result is simply there: [ ] and the chapter keys are
+ *  pressed all day, and J held down would trail fading rows. Styles that should land at once read
+ *  `:root[data-mn-key]`. It covers the two frames React takes to paint the change, then clears. */
+function atOnce(run: () => void) {
+  const root = document.documentElement;
+  root.dataset.mnKey = '';
+  run();
+  requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset.mnKey));
+}
+
 /** How long G waits for its letter. */
 const CHORD_MS = 1200;
 
@@ -90,7 +100,7 @@ export function useKeyboardShortcuts(shortcuts: Shortcuts) {
       const run = s.keys[e.key];
       if (run) {
         e.preventDefault();
-        run();
+        atOnce(run);
       }
     };
     // `true` = capture phase: the page hears the key before anything inside it.

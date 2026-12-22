@@ -62,6 +62,10 @@
   transition: background-color 120ms ease;
 }
 
+:root[data-mn-key] .mn-row {
+  transition: none;
+}
+
 .mn-row + .mn-row {
   margin-top: 1px;
 }

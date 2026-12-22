@@ -57,6 +57,10 @@
   transition: background-color 120ms ease;
 }
 
+:root[data-mn-key] .cw-crew {
+  transition: none;
+}
+
 .cw-crew[data-every] {
   min-height: 38px;
   margin-bottom: 6px;

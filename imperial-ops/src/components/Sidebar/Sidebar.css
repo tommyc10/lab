@@ -64,6 +64,11 @@
   transform: scale(0.98);
 }
 
+.mn-jump:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .mn-nav {
   display: flex;
   flex-direction: column;
@@ -82,7 +87,12 @@
   cursor: pointer;
   transition:
     background-color 150ms ease,
-    color 150ms ease;
+    color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.mn-nav-item:active {
+  transform: scale(0.98);
 }
 
 .mn-nav-item svg {
@@ -212,7 +222,13 @@
   color: inherit;
   font: inherit;
   text-align: left;
-  transition: background 120ms ease;
+  transition:
+    background-color 120ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.mn-user-me:active {
+  transform: scale(0.98);
 }
 
 .mn-user-me:focus-visible {
