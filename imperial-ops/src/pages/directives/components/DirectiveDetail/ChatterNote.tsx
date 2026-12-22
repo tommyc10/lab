@@ -13,9 +13,9 @@ import '../Composer/Composer.css';
 import './ChatterNote.css';
 
 /** The header's way in, while the directive has no note. */
-export function FlagButton({ onClick }: { onClick: () => void }) {
+export function FlagButton({ onClick }: { /** Left out while there's no directive to mark yet: the button is there, and does nothing. */ onClick?: () => void }) {
   return (
-    <button className="mn-btn mn-btn-ghost mn-flag-btn" onClick={onClick}>
+    <button className="mn-btn mn-btn-ghost mn-flag-btn" onClick={onClick} inert={!onClick}>
       <Flag size={14} aria-hidden /> Mark not chatter <kbd>F</kbd>
     </button>
   );

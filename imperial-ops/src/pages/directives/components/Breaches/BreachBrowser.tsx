@@ -5,10 +5,11 @@
 
 import { useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { Word } from '../../../../components/Skeleton';
 import { allBreaches } from '../../data/mockData';
 import { RESOLUTION_LABEL } from '../../model/labels';
 import type { RelatedBreach, Resolution, Directive } from '../../model/types';
-import { BreachList } from './BreachList';
+import { BreachList, BreachListSkeleton } from './BreachList';
 import './BreachBrowser.css';
 
 // Referred first: those are the real breaches a directive must not hide.
@@ -107,6 +108,46 @@ export function BreachBrowser({
           <ChevronLeft size={15} />
         </button>
         <button className="mn-icon-btn" disabled={page >= pages - 1} onClick={() => turn(page + 1)} aria-label="Next page">
+          <ChevronRight size={15} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** The browser while its breaches are on their way: a full page of them. Its search and filters
+ *  belong to one directive, so they wait with it. */
+export function BreachBrowserSkeleton({ pageSize }: { pageSize: number }) {
+  return (
+    <div className="mn-inc-browser" aria-hidden inert>
+      <label className="mn-search">
+        <Search size={14} />
+        <input placeholder="Search ID, title or device" />
+      </label>
+      <div className="mn-tabs mn-inc-filters">
+        {(['all', ...RESOLUTIONS] as const).map((res) => (
+          <button key={res} className="mn-tab" data-active={res === 'all' || undefined}>
+            {res === 'all' ? 'All' : RESOLUTION_LABEL[res]}
+            <span>
+              <Word w={res === 'all' ? 14.4 : 7.2} />
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="mn-inc-scroll" style={{ '--rows': pageSize } as CSSProperties}>
+        <BreachListSkeleton rows={pageSize} wide={false} />
+      </div>
+      <div className="mn-inc-pager">
+        <span className="mn-subtle">
+          <Word w={64} />
+        </span>
+        <span className="mn-subtle">
+          <Word w={62} />
+        </span>
+        <button className="mn-icon-btn" disabled>
+          <ChevronLeft size={15} />
+        </button>
+        <button className="mn-icon-btn" disabled>
           <ChevronRight size={15} />
         </button>
       </div>

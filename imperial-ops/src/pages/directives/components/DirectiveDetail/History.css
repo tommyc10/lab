@@ -42,6 +42,12 @@
   box-shadow: none;
 }
 
+/* While the history is on its way: a soft disc, not the newest entry's white one. */
+.mn-timeline[data-skeleton] li::before {
+  background: var(--tint-2);
+  box-shadow: none;
+}
+
 .mn-tl-head {
   display: flex;
   align-items: center;
