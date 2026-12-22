@@ -6,13 +6,26 @@
 
 import { useRef, type CSSProperties } from 'react';
 import { ArrowUpRight, CalendarClock, Filter } from 'lucide-react';
+import { Word, spread } from '../../../../components/Skeleton';
 import { num } from '../../../../lib/format';
 import { useFlip } from '../../hooks/useFlip';
 import { useTweenedRows } from '../../hooks/useTween';
+import type { Expect } from '../../model/expect';
 import type { Focus } from '../../model/narrow';
 import type { Replay, SourceRow } from '../../model/replay';
+import { Like, Mark } from '../Shapes';
 
 type Frames = ReturnType<typeof useTweenedRows<SourceRow, { matches: number; only: number; unevaluable: number; breaches: number }>>;
+
+const NoSources = () => <p className="ol-empty">No active directives or sanctioned refits cover this scope. Everything closed by hand is a gap: see Tune next.</p>;
+
+const Columns = ({ title }: { title: string }) => (
+  <div className="ol-caught-cols" aria-hidden>
+    <span>{title}</span>
+    <span>Matches, closed by hand</span>
+    <span title="Of the matches, the ones that became breaches: what softening it would touch">Breaches</span>
+  </div>
+);
 
 export function CaughtBy({ r, focus, onFocus }: { r: Replay; focus: Focus | null; onFocus: (f: Focus | null) => void }) {
   const rows = r.sources;
@@ -22,15 +35,15 @@ export function CaughtBy({ r, focus, onFocus }: { r: Replay; focus: Focus | null
   const sum = rows.reduce((n, s) => n + s.matches, 0);
   const picked = focus?.kind === 'source' ? focus.id : null;
 
-  if (rows.length === 0) return <p className="ol-empty">No active directives or sanctioned refits cover this scope. Everything closed by hand is a gap: see Tune next.</p>;
+  if (rows.length === 0) return <NoSources />;
 
   const list = (kind: SourceRow['kind']) => frames.filter((f) => (f.row ?? rows.find((x) => x.id === f.key))?.kind === kind);
 
   return (
     <div className="ol-ch">
-      <header className="ol-ch-sum ol-fade">
+      <header className="ol-ch-sum">
         <p>
-          <b>{num(r.groups.explained)}</b> dispatches explained by <b>{num(rows.length)}</b> {rows.length === 1 ? 'source' : 'sources'}.
+          <b className="ol-fade">{num(r.groups.explained)}</b> dispatches explained by <b className="ol-fade">{num(rows.length)}</b> {rows.length === 1 ? 'source' : 'sources'}.
         </p>
         <ul className="ol-legend" aria-label="How to read the bars">
           <li>
@@ -62,11 +75,7 @@ function SourceList({ title, frames, top, picked, onFocus }: { title: string; fr
   if (frames.length === 0) return null;
   return (
     <section className="ol-caught-list" aria-label={title}>
-      <div className="ol-caught-cols" aria-hidden>
-        <span>{title}</span>
-        <span>Matches, closed by hand</span>
-        <span title="Of the matches, the ones that became breaches: what softening it would touch">Breaches</span>
-      </div>
+      <Columns title={title} />
       <ul className="ol-caught" ref={ref}>
         {frames.map(({ key, values, presence, row }, i) => {
           if (!row) return null;
@@ -102,6 +111,75 @@ function SourceList({ title, frames, top, picked, onFocus }: { title: string; fr
             </li>
           );
         })}
+      </ul>
+    </section>
+  );
+}
+
+/** Every source in scope gets a row, whatever it matched, so the two lists are already as long as they'll be. */
+export function CaughtBySkeleton({ expect: { directives, refits, digits } }: { expect: Expect }) {
+  if (directives + refits === 0) return <NoSources />;
+  const explained = digits('explained');
+  return (
+    <div className="ol-ch" inert>
+      <header className="ol-ch-sum">
+        <p>
+          <b><Like>{explained}</Like></b> dispatches explained by <b><Like>{directives + refits > 9 ? '00' : '0'}</Like></b> {directives + refits === 1 ? 'source' : 'sources'}.
+        </p>
+        <ul className="ol-legend">
+          {['Only this one', 'Shared with another', 'Couldn’t read a field'].map((part) => (
+            <li key={part}>
+              <i className="mn-skel" /> {part}
+            </li>
+          ))}
+          <li className="ol-legend-note">
+            <span>
+              Rows overlap: <Like>{explained}</Like> matches, <Like>{explained}</Like> dispatches
+            </span>
+          </li>
+        </ul>
+      </header>
+      <div className="ol-caught-lists">
+        <SourceListSkeleton title="Active directives" rows={directives} open />
+        <SourceListSkeleton title="Sanctioned refits" rows={refits} />
+      </div>
+    </div>
+  );
+}
+
+function SourceListSkeleton({ title, rows, open }: { title: string; rows: number; /** Each row ends in a way to open it. */ open?: boolean }) {
+  if (rows === 0) return null;
+  return (
+    <section className="ol-caught-list">
+      <Columns title={title} />
+      <ul className="ol-caught">
+        {Array.from({ length: rows }, (_, i) => (
+          <li key={i}>
+            <div className="ol-caught-row">
+              <span className="ol-caught-name">
+                <Mark size={13} />
+                <code>
+                  <Like>DIR-0000</Like>
+                </code>
+                <span className="mn-truncate">
+                  <Word w={`${open ? spread(i, 17, 25) : spread(i, 9, 16)}em`} />
+                </span>
+              </span>
+              <span className="ol-caught-bar">
+                <span className="ol-caught-track">
+                  <span className="mn-skel ol-segment-skel" />
+                </span>
+                <b>
+                  <Like>00</Like>
+                </b>
+              </span>
+              <span className="ol-caught-inc">
+                <Like>0</Like>
+              </span>
+            </div>
+            <span className={open ? 'mn-icon-btn ol-caught-link' : 'ol-caught-link'}>{open && <Mark size={14} />}</span>
+          </li>
+        ))}
       </ul>
     </section>
   );

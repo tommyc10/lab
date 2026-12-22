@@ -8,9 +8,10 @@
 import { useState, type CSSProperties } from 'react';
 import { num, pct } from '../../../../lib/format';
 import { useTweenedNumbers } from '../../hooks/useTween';
+import type { Expect } from '../../model/expect';
 import type { Replay } from '../../model/replay';
 import { LIFECYCLE, LIFE_KEYS, LIFE_TONE, type LifeKey } from '../../model/words';
-
+import { Like } from '../Shapes';
 
 const share = (n: number, of: number) => (of > 0 ? n / of : 0);
 
@@ -44,7 +45,7 @@ export function Population({ population, picked, onPick }: { population: Replay[
       </div>
       <ul className="ol-pop-key">
         {LIFE_KEYS.map((k, i) => (
-          <li key={k} style={{ '--i': i } as CSSProperties} className="ol-fade">
+          <li key={k} style={{ '--i': i } as CSSProperties}>
             <button
               className="ol-key-btn"
               data-picked={picked === k || undefined}
@@ -56,9 +57,36 @@ export function Population({ population, picked, onPick }: { population: Replay[
             >
               <i className="ol-swatch" data-tone={LIFE_TONE[k]} />
               <span className="ol-key-label">{LIFECYCLE[k]}</span>
-              <b>{num(Math.round(shown[k]))}</b>
-              <span className="ol-key-share">{pct(share(shown[k], total))}</span>
+              <b className="ol-fade">{num(Math.round(shown[k]))}</b>
+              <span className="ol-key-share ol-fade">{pct(share(shown[k], total))}</span>
             </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The bar and its key before the count: what a dispatch can come to is known, how many aren't. */
+export function PopulationSkeleton({ digits }: Expect) {
+  return (
+    <div className="ol-pop">
+      <div className="ol-seg-bar">
+        <span className="mn-skel ol-segment-skel" />
+      </div>
+      <ul className="ol-pop-key">
+        {LIFE_KEYS.map((k) => (
+          <li key={k}>
+            <span className="ol-key-btn">
+              <i className="mn-skel ol-swatch" />
+              <span className="ol-key-label">{LIFECYCLE[k]}</span>
+              <b>
+                <Like>{digits(k)}</Like>
+              </b>
+              <span className="ol-key-share">
+                <Like>{k === 'open' || k === 'other' ? '0%' : '00%'}</Like>
+              </span>
+            </span>
           </li>
         ))}
       </ul>

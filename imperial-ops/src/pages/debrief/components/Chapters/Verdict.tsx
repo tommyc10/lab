@@ -3,14 +3,17 @@
  * Every part is a button that narrows the dispatch dock to exactly what it counts. */
 
 import { useState, type CSSProperties } from 'react';
+import { Table2 } from 'lucide-react';
 import { num, pct } from '../../../../lib/format';
 import { useTweenedNumbers } from '../../hooks/useTween';
 import { inWords } from '../../model/chapters';
+import type { Expect } from '../../model/expect';
 import type { Focus } from '../../model/narrow';
 import { GROUPS, GROUP_OF, type Replay, type Verdict, type VerdictGroup } from '../../model/replay';
 import { GROUP, GROUP_NOTE, VERDICT, VERDICT_TONE } from '../../model/words';
 import { Panel } from '../Panel/Panel';
-import { WeekChart, WeekTable, type WeekRange } from '../Replay/WeekChart';
+import { WeekChart, WeekChartSkeleton, WeekTable, type WeekRange } from '../Replay/WeekChart';
+import { Like, Lines } from '../Shapes';
 
 /** Caught first, then not, then unknown, so the eye reads the ramp left to right. */
 const BAR_ORDER: Verdict[] = ['directive', 'both', 'refit', 'none', 'hypothetical', 'unevaluable', 'unavailable'];
@@ -19,6 +22,8 @@ const KINDS: Record<VerdictGroup, Verdict[]> = {
   unexplained: ['none', 'hypothetical'],
   unknown: ['unevaluable', 'unavailable'],
 };
+
+const DRAG = 'Drag across weeks to narrow the dispatches';
 
 type Pick = Extract<Focus, { kind: 'group' } | { kind: 'verdict' }>;
 const same = (a: Focus | null, b: Pick) => !!a && a.kind === b.kind && (a.kind === 'group' ? a.group === (b as { group: VerdictGroup }).group : (a as { verdict: Verdict }).verdict === (b as { verdict: Verdict }).verdict);
@@ -74,10 +79,10 @@ export function VerdictChapter({ r, focus, onFocus, range, onRange }: { r: Repla
         {GROUPS.map((g, i) => {
           const on = focus?.kind === 'group' && focus.group === g;
           return (
-            <section key={g} className="ol-vtile ol-fade" data-group={g} data-picked={on || undefined} style={{ '--i': i } as CSSProperties}>
+            <section key={g} className="ol-vtile" data-group={g} data-picked={on || undefined} style={{ '--i': i } as CSSProperties}>
               <button className="ol-vtile-head" aria-pressed={on} title={GROUP_NOTE[g]} onPointerEnter={() => setHot(g)} onPointerLeave={() => setHot(null)} onClick={() => pick({ kind: 'group', group: g })}>
                 <span className="ol-vtile-name">{GROUP[g]}</span>
-                <span className="ol-vtile-num">
+                <span className="ol-vtile-num ol-fade">
                   <b>{num(Math.round(shown[`g:${g}`]))}</b>
                   <small>{pct(r.groups[g] / hand)}</small>
                 </span>
@@ -90,7 +95,7 @@ export function VerdictChapter({ r, focus, onFocus, range, onRange }: { r: Repla
                       <button className="ol-key-btn" data-picked={vOn || undefined} data-hot={hot === v || undefined} aria-pressed={vOn} onPointerEnter={() => setHot(v)} onPointerLeave={() => setHot(null)} onClick={() => pick({ kind: 'verdict', verdict: v })}>
                         <i className="ol-swatch" data-tone={VERDICT_TONE[v]} />
                         <span className="ol-key-label">{VERDICT[v]}</span>
-                        <b>{num(Math.round(shown[v]))}</b>
+                        <b className="ol-fade">{num(Math.round(shown[v]))}</b>
                       </button>
                     </li>
                   );
@@ -101,11 +106,71 @@ export function VerdictChapter({ r, focus, onFocus, range, onRange }: { r: Repla
         })}
       </div>
 
-      <Panel area="weeks" title="Week by week" meta={range ? 'Drag again to change, Esc to let go' : 'Drag across weeks to narrow the dispatches'} table={<WeekTable weeks={r.weeks} />}>
+      <Panel area="weeks" title="Week by week" meta={range ? 'Drag again to change, Esc to let go' : DRAG} table={<WeekTable weeks={r.weeks} />}>
         <div className="ol-vweeks">
           <WeekChart weeks={r.weeks} range={range} onRange={onRange} />
         </div>
       </Panel>
+      </div>
+    </div>
+  );
+}
+
+/** The same page before the count: what the verdicts are is known, how many of each isn't. */
+export function VerdictSkeleton({ expect }: { expect: Expect }) {
+  return (
+    <div className="ol-ch" data-fill inert>
+      <p className="ol-vline">
+        <Lines chars={134} />
+      </p>
+      <div className="ol-seg-bar ol-vbar">
+        <span className="mn-skel ol-segment-skel" />
+      </div>
+      <div className="ol-vgrid">
+        <div className="ol-vboard">
+          {GROUPS.map((g) => (
+            <section key={g} className="ol-vtile">
+              <div className="ol-vtile-head">
+                <span className="ol-vtile-name">{GROUP[g]}</span>
+                <span className="ol-vtile-num">
+                  <b>
+                    <Like>{expect.digits(g)}</Like>
+                  </b>
+                  <small>
+                    <Like>{g === 'unknown' ? '0%' : '00%'}</Like>
+                  </small>
+                </span>
+              </div>
+              <ul>
+                {KINDS[g].map((v) => (
+                  <li key={v}>
+                    <span className="ol-key-btn">
+                      <i className="mn-skel ol-swatch" />
+                      <span className="ol-key-label">{VERDICT[v]}</span>
+                      <b>
+                        <Like>{expect.digits(v)}</Like>
+                      </b>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+        <Panel
+          area="weeks"
+          title="Week by week"
+          meta={DRAG}
+          actions={
+            <span className="mn-icon-btn ol-panel-toggle">
+              <Table2 size={14} className="ol-toggle-table" />
+            </span>
+          }
+        >
+          <div className="ol-vweeks">
+            <WeekChartSkeleton from={expect.scope.from} weeks={expect.weeks} />
+          </div>
+        </Panel>
       </div>
     </div>
   );

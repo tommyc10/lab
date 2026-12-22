@@ -11,7 +11,7 @@ import { num } from '../../../../lib/format';
 import { Tip } from '../charts/Tip';
 import { useSize } from '../../hooks/useSize';
 import { slots, useTweenedSeries } from '../../hooks/useTween';
-import { dayMonth, monthName, niceAxis } from '../../model/labels';
+import { WEEK, dayMonth, monthName, niceAxis } from '../../model/labels';
 import type { WeekVerdicts } from '../../model/replay';
 
 export type WeekRange = [number, number];
@@ -64,11 +64,6 @@ export function WeekChart({ weeks, range, onRange }: { weeks: WeekVerdicts[]; ra
   const inRange = (i: number) => !shownRange || (i >= shownRange[0] && i <= shownRange[1]);
   const h = (v: number) => `${(v / axis.top) * 100}%`;
   const hovered = hover !== null ? weeks[hover] : null;
-  // A label where each month starts. The first week's month only gets one if its own month runs
-  // on for three weeks or more, so two labels never sit on top of each other.
-  const starts = weeks.map((w, i) => i > 0 && monthName(w.start) !== monthName(weeks[i - 1].start));
-  const firstTurn = starts.indexOf(true);
-  const months = weeks.map((w, i) => (starts[i] || (i === 0 && (firstTurn < 0 || firstTurn >= 3)) ? monthName(w.start) : null));
 
   return (
     <div className="ol-weeks">
@@ -138,15 +133,43 @@ export function WeekChart({ weeks, range, onRange }: { weeks: WeekVerdicts[]; ra
           />
         )}
       </div>
-      <div className="ol-weeks-x" aria-hidden>
-        {months.map((m, i) =>
-          m ? (
-            <span key={weeks[i].start} style={{ left: `${(i / weeks.length) * 100}%` } as CSSProperties}>
-              {m}
-            </span>
-          ) : null,
-        )}
+      <Months starts={weeks.map((w) => w.start)} />
+    </div>
+  );
+}
+
+/** A label where each month starts. The first week's month only gets one if its own month runs
+ *  on for three weeks or more, so two labels never sit on top of each other. */
+function Months({ starts }: { starts: (string | number)[] }) {
+  const turns = starts.map((w, i) => i > 0 && monthName(w) !== monthName(starts[i - 1]));
+  const firstTurn = turns.indexOf(true);
+  return (
+    <div className="ol-weeks-x" aria-hidden>
+      {starts.map((w, i) =>
+        turns[i] || (i === 0 && (firstTurn < 0 || firstTurn >= 3)) ? (
+          <span key={w} style={{ left: `${(i / starts.length) * 100}%` } as CSSProperties}>
+            {monthName(w)}
+          </span>
+        ) : null,
+      )}
+    </div>
+  );
+}
+
+/** The chart before its bars: its plot as one quiet shape, a mark at each end of its scale, and the
+ *  months, which the scope already says. */
+export function WeekChartSkeleton({ from, weeks }: { from: number; weeks: number }) {
+  return (
+    <div className="ol-weeks">
+      <div className="ol-weeks-axis">
+        {[0, 100].map((at) => (
+          <span key={at} className="mn-skel" data-shape="word" style={{ bottom: `${at}%`, width: 13 }} />
+        ))}
       </div>
+      <div className="ol-weeks-plot">
+        <span className="mn-skel ol-weeks-skel" data-shape="card" />
+      </div>
+      <Months starts={Array.from({ length: weeks }, (_, i) => from + i * WEEK)} />
     </div>
   );
 }
