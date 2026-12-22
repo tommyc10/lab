@@ -24,7 +24,7 @@ export function RefitsPalette({
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Every refit, in list order. */
+  /** Every refit, in list order; none until they land. */
   refits: Refit[];
   now: number;
   onSelect: (key: string) => void;
@@ -69,14 +69,16 @@ export function RefitsPalette({
           </Command.Group>
         )}
 
-        <Command.Group heading="Refit">
-          {refits.map((w) => (
-            <Command.Item key={w.key} value={`refit ${w.id} ${w.name} ${w.key}`} onSelect={run(() => onSelect(w.key))}>
-              <span className="mn-truncate">{w.name}</span>
-              <span className="mn-palette-meta">{timing(w, now)}</span>
-            </Command.Item>
-          ))}
-        </Command.Group>
+        {refits.length > 0 && (
+          <Command.Group heading="Refit">
+            {refits.map((w) => (
+              <Command.Item key={w.key} value={`refit ${w.id} ${w.name} ${w.key}`} onSelect={run(() => onSelect(w.key))}>
+                <span className="mn-truncate">{w.name}</span>
+                <span className="mn-palette-meta">{timing(w, now)}</span>
+              </Command.Item>
+            ))}
+          </Command.Group>
+        )}
 
         <Command.Group heading="Go to">
           <Command.Item value="go to signals stream" onSelect={run(() => onNavigate('#/signals'))}>

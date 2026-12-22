@@ -128,6 +128,19 @@
   background: var(--cw-late);
 }
 
+/* On its way (RowShape): nothing to point at, and the meter's shape is its whole track. */
+.cw-crew[aria-hidden] {
+  pointer-events: none;
+}
+
+.cw-crew[aria-hidden] .cw-crew-meter {
+  background: none;
+}
+
+.cw-crew-meter .mn-skel {
+  width: 100%;
+}
+
 .cw-crew[aria-current] {
   background: var(--l4);
   box-shadow: inset 0 0 0 1px var(--line);

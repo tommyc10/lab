@@ -198,6 +198,11 @@
   color: var(--fg);
 }
 
+/* On its way (RefitDetailSkeleton): the track is a shape, not an empty run. */
+.cw-detail[aria-hidden] .cw-run-track {
+  background: none;
+}
+
 /* ---------- covers | details ---------- */
 
 .cw-detail-grid {

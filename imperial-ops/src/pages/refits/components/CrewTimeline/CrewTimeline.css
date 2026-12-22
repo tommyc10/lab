@@ -355,6 +355,31 @@
   color: var(--fg-3);
 }
 
+/* ---------- while the refits are on their way (PlotSkeleton) ---------- */
+
+.cw-gl-track .cw-gl-skel-tick {
+  position: absolute;
+  top: 10px;
+  width: 30px;
+  height: 8px;
+  transform: translateX(-50%);
+}
+
+.cw-gl-track .cw-gl-skel-strip {
+  flex: 1;
+  height: 100%;
+  margin: 0 7%;
+  border-radius: 4px;
+}
+
+.cw-gl-track .cw-gl-skel-bar {
+  position: absolute;
+  top: calc(50% - 9px);
+  left: 7%;
+  width: 86%;
+  height: 18px;
+}
+
 /* The pager's foot, under the lanes. */
 .cw-gl-lanes .cw-pager-foot {
   position: relative;

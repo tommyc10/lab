@@ -67,6 +67,11 @@
   color: var(--fg);
 }
 
+/* On its way (RefitPlanSkeleton): shapes just fill each line, so the last is as short as the words'. */
+.cw-detail[aria-hidden] .cw-plan-say {
+  text-wrap: wrap;
+}
+
 .cw-plan-by {
   margin: -4px 0 0;
   font-size: 12px;
@@ -236,6 +241,13 @@
   margin: -6px 0 0 -8px;
   padding: 0 8px;
   font-size: 12px;
+}
+
+/* A button to come (RefitPlanSkeleton). */
+.cw-plan-head .cw-plan-skel-btn {
+  width: 77px;
+  height: 34px;
+  border-radius: 9px;
 }
 
 /* ---------- the form ---------- */

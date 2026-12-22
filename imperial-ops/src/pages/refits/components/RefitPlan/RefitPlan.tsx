@@ -15,12 +15,14 @@
 
 import { useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
+import { Word, spread } from '../../../../components/Skeleton';
 import { usePlansStore } from '../../hooks/usePlansStore';
 import type { PlanForm } from '../../hooks/usePlanForm';
 import { FATE_TONE, SOFT, fades, planEnd, planLive, planStart, tallyOf, verdictOf, workEnd, workLevel, type Fate, type Tally } from '../../model/plans';
 import type { Refit, RefitPlan as Plan, PlanDispatch } from '../../model/types';
 import { HOUR, UNASSIGNED, crewOf, hourLabel, howLong, inPlace, when } from '../../model/refits';
 import { PlanFormView } from './PlanForm';
+import { Words } from '../Words';
 import './RefitPlan.css';
 
 /** How many dispatches to list before "Show all". */
@@ -248,5 +250,74 @@ function DispatchRow({ dispatch: t, plan, now, onSend }: { dispatch: PlanDispatc
         </button>
       )}
     </li>
+  );
+}
+
+/** The section while the refit is on its way, laid out as it is with a plan in place: what it does,
+ *  who set it, the tally, and the dispatches it caught. */
+export function RefitPlanSkeleton() {
+  return (
+    <section className="cw-plan">
+      <div className="cw-plan-head">
+        <h3>Refit plan</h3>
+        <span className="mn-mono mn-subtle">
+          <Word w={58} />
+        </span>
+        <span className="mn-skel" data-shape="pill" style={{ width: 79, height: 24 }} />
+        <span className="cw-plan-grow" />
+        <span className="mn-btn mn-btn-ghost">
+          <Word w={47} />
+        </span>
+        <span className="mn-skel cw-plan-skel-btn" data-shape="card" />
+      </div>
+      <p className="cw-plan-say">
+        <Words widths={[88, 130, 150, 120, 96, 148, 84, 140, 142, 130, 118, 118, 72]} />
+      </p>
+      <p className="cw-plan-by">
+        <Words widths={[130, 160, 60, 120, 110, 124]} />
+      </p>
+      <div className="cw-plan-well">
+        {[
+          [48, 34],
+          [48],
+          [50, 46],
+          [46, 38],
+          [48, 40],
+        ].map((label, i) => (
+          <div key={i}>
+            <b>
+              <Word w={12} />
+            </b>
+            <span>
+              <Words widths={label} />
+            </span>
+          </div>
+        ))}
+      </div>
+      <ul className="cw-dispatches">
+        {Array.from({ length: SHOWN }, (_, i) => (
+          <li key={i} className="cw-dispatch">
+            <span className="mn-skel" data-shape="pill" style={{ width: 8, height: 8 }} />
+            <span className="cw-dispatch-main">
+              <span className="cw-dispatch-title mn-truncate">
+                <Word w={spread(i, 180, 214)} />
+              </span>
+              <span className="cw-dispatch-meta mn-truncate">
+                <Word w={146} />
+              </span>
+            </span>
+            <span className="cw-dispatch-fate">
+              <Word w={spread(i + 2, 130, 156)} />
+            </span>
+          </li>
+        ))}
+      </ul>
+      <span className="mn-btn mn-btn-ghost cw-dispatches-more">
+        <Word w={58} />
+      </span>
+      <p className="cw-plan-never">
+        <Words widths={[110, 120, 96, 136]} />
+      </p>
+    </section>
   );
 }

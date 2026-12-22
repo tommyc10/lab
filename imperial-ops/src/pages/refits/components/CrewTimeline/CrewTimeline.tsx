@@ -12,14 +12,19 @@
  *               anything past the planned end, an outline for a refit not started
  *
  * When a category, a tab or a stretch of time is picked, the bars draw themselves in, left
- * to right. J and K move through them without any of that. */
+ * to right. J and K move through them without any of that.
+ *
+ * While the refits are on their way the tabs and the time already work; the rest is shapes in the
+ * same grid (HeadingSkeleton, PlotSkeleton). */
 
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { Word, spread } from '../../../../components/Skeleton';
 import type { Crew } from '../../model/categories';
 import { fades, planEnd, planLive, planStart, withRefit, workEnd } from '../../model/plans';
 import type { Refit, RefitPlan, Range } from '../../model/types';
 import { HOUR, RANGES, dayLabel, endOf, hourLabel, howLong, rangeOf, statusOf, timing, when } from '../../model/refits';
 import { Pager } from '../Pager/Pager';
+import { Words } from '../Words';
 import './CrewTimeline.css';
 
 /** How many refits to a page of the timeline. */
@@ -64,8 +69,27 @@ function ticksFor(from: number, to: number) {
   return ticks;
 }
 
+/** The key under the lanes. */
+const KEY = (
+  <div className="cw-gl-key" aria-hidden>
+    <span>
+      <i /> Done
+    </span>
+    <span>
+      <i data-part="to-go" /> Still planned
+    </span>
+    <span>
+      <i data-part="late" /> Past planned end
+    </span>
+    <span>
+      <i data-part="upcoming" /> Not started
+    </span>
+  </div>
+);
+
 /** The detail pane: the picked category's refits on a timeline. */
 export function CrewTimeline({
+  loading,
   crew,
   now,
   selectedKey,
@@ -73,6 +97,8 @@ export function CrewTimeline({
   onOrder,
   plans,
 }: {
+  /** The refits haven't landed yet: draw this many lanes to come. */
+  loading: { lanes: number } | null;
   crew?: Crew;
   now: number;
   /** Each window's refit plan, by its key: a chip by its name and a line under its bar. */
@@ -121,6 +147,53 @@ export function CrewTimeline({
       peak: counts.indexOf(Math.max(...counts)),
     };
   }, [shown, from, to, now]);
+
+  const tools = (
+    <div className="cw-crews-tools" data-tour="cw-tools">
+      <div className="mn-tabs" role="tablist" aria-label="Which refits">
+        {TABS.map((t) => (
+          <button
+            key={t.key}
+            role="tab"
+            aria-selected={tab === t.key}
+            className="mn-tab"
+            data-active={tab === t.key || undefined}
+            data-late={(t.key === 'late' && counts.late > 0) || undefined}
+            onClick={() => setTab(t.key)}
+          >
+            {t.label} <span>{loading ? <Word w={7.2} /> : counts[t.key]}</span>
+          </button>
+        ))}
+      </div>
+      <div className="cw-range" role="radiogroup" aria-label="How much time the timeline shows">
+        <div className="mn-tabs">
+          {[{ hours: 'fit' as const, label: 'Fit' }, ...RANGES].map((option) => (
+            <button
+              key={option.hours}
+              role="radio"
+              aria-checked={span === option.hours}
+              className="mn-tab"
+              data-active={span === option.hours || undefined}
+              title={option.hours === 'fit' ? 'Stretch the timeline to the refits showing' : undefined}
+              onClick={() => setSpan(option.hours)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  if (loading) {
+    return (
+      <section className="cw-crews-main" aria-busy>
+        <HeadingSkeleton />
+        {tools}
+        <PlotSkeleton lanes={loading.lanes} />
+      </section>
+    );
+  }
 
   if (!crew) return <div className="mn-empty">No refits match</div>;
 
@@ -210,40 +283,7 @@ export function CrewTimeline({
         </div>
       </header>
 
-      <div className="cw-crews-tools" data-tour="cw-tools">
-        <div className="mn-tabs" role="tablist" aria-label="Which refits">
-          {TABS.map((t) => (
-            <button
-              key={t.key}
-              role="tab"
-              aria-selected={tab === t.key}
-              className="mn-tab"
-              data-active={tab === t.key || undefined}
-              data-late={(t.key === 'late' && counts.late > 0) || undefined}
-              onClick={() => setTab(t.key)}
-            >
-              {t.label} <span>{counts[t.key]}</span>
-            </button>
-          ))}
-        </div>
-        <div className="cw-range" role="radiogroup" aria-label="How much time the timeline shows">
-          <div className="mn-tabs">
-            {[{ hours: 'fit' as const, label: 'Fit' }, ...RANGES].map((option) => (
-              <button
-                key={option.hours}
-                role="radio"
-                aria-checked={span === option.hours}
-                className="mn-tab"
-                data-active={span === option.hours || undefined}
-                title={option.hours === 'fit' ? 'Stretch the timeline to the refits showing' : undefined}
-                onClick={() => setSpan(option.hours)}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      {tools}
 
       {/* Keyed by what's showing, so a different category, tab or stretch of time draws its bars in afresh. */}
       <div className="cw-gl-plot" data-tour="cw-timeline" key={`${crew.category.key} ${tab} ${span}`} style={{ '--cw-now': `${at(now)}%` } as CSSProperties}>
@@ -303,24 +343,80 @@ export function CrewTimeline({
             <p className="cw-gl-none">{TABS.find((t) => t.key === tab)!.none}</p>
           )}
         </div>
-        <div className="cw-gl-key" aria-hidden>
-          <span>
-            <i /> Done
-          </span>
-          <span>
-            <i data-part="to-go" /> Still planned
-          </span>
-          <span>
-            <i data-part="late" /> Past planned end
-          </span>
-          <span>
-            <i data-part="upcoming" /> Not started
-          </span>
-        </div>
+        {KEY}
       </div>
     </section>
   );
 }
+
+/** The category's name and its sentence, on their way. */
+const HeadingSkeleton = () => (
+  <header aria-hidden>
+    <div>
+      <h2>
+        <Word w={130} />
+      </h2>
+      <p>
+        <Words widths={[270, 90, 56, 110]} />
+      </p>
+    </div>
+  </header>
+);
+
+/** The timeline on its way, in its own grid. How much time it covers and where the bars start and
+ *  stop are the refits' to say, so the axis has a few labels' shapes, and each lane one plain bar
+ *  most of the way across. The rules and "Now" wait for the time they mark. */
+const PlotSkeleton = ({ lanes }: { lanes: number }) => (
+  <div className="cw-gl-plot" aria-hidden>
+    <div className="cw-gl cw-gl-head">
+      <span>
+        <Word w={134} />
+      </span>
+      <span className="cw-gl-track">
+        {[8, 38, 73].map((at) => (
+          <span key={at} className="mn-skel cw-gl-skel-tick" style={{ left: `${at}%` }} />
+        ))}
+      </span>
+      <span />
+    </div>
+    <div className="cw-gl cw-gl-strip">
+      <span>
+        In place at once,{' '}
+        <b>
+          <Word w={7.2} />
+        </b> at the most
+      </span>
+      <span className="cw-gl-track">
+        <span className="mn-skel cw-gl-skel-strip" data-shape="card" />
+      </span>
+      <span />
+    </div>
+    <div className="cw-gl-lanes">
+      {Array.from({ length: lanes }, (_, i) => (
+        <div key={i} className="cw-gl">
+          <span className="cw-gl-name">
+            <span className="mn-truncate">
+              <Word w={spread(i + 1, 130, 230)} />
+            </span>
+            <small className="mn-truncate">
+              <span className="mn-mono">
+                <Word w={53} />
+              </span>
+              <Word w={132} />
+            </small>
+          </span>
+          <span className="cw-gl-track">
+            <span className="mn-skel cw-gl-skel-bar" />
+          </span>
+          <span className="cw-gl-when">
+            <Word w={78} />
+          </span>
+        </div>
+      ))}
+    </div>
+    {KEY}
+  </div>
+);
 
 /** A plan under its window's bar: a line for the work it covers, and a fading tail when it
  *  fades out rather than switching off. */

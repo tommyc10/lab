@@ -13,6 +13,7 @@
  * way time runs. Moved to with J and K, they're simply there. */
 
 import type { CSSProperties } from 'react';
+import { Word } from '../../../../components/Skeleton';
 import type { Categories } from '../../model/categories';
 import type { Refit } from '../../model/types';
 import { endOf, howLong, statusOf, timing, when } from '../../model/refits';
@@ -147,6 +148,51 @@ export function RefitLanes({
             Nothing else for <span className={own.mono ? 'cw-wl-code' : undefined}>{own.label}</span> is in place during it.
           </>
         )}
+      </p>
+    </section>
+  );
+}
+
+/** The timeline while the refit is on its way. This refit's own bar always fills the picture but for a
+ *  little either side, so its shape is exactly where the bar will be; one neighbour's stands under it. */
+export function RefitLanesSkeleton() {
+  return (
+    <section className="cw-wl">
+      <h3>
+        Timeline
+        <span className="mn-subtle">
+          <Word w={61} />
+        </span>
+      </h3>
+      <div className="cw-wl-axis" data-side="top">
+        <div>
+          <i className="mn-skel" data-edge="mid" />
+        </div>
+      </div>
+      <div className="cw-wl-plot">
+        <div className="cw-wl-lane" data-own>
+          <span className="cw-wl-name">This refit</span>
+          <div className="cw-wl-track">
+            <i className="mn-skel" />
+          </div>
+        </div>
+        <div className="cw-wl-lane">
+          <span className="cw-wl-name mn-truncate">
+            <Word w={127} />
+          </span>
+          <div className="cw-wl-track">
+            <i className="mn-skel" />
+          </div>
+        </div>
+      </div>
+      <div className="cw-wl-axis">
+        <div>
+          <i className="mn-skel" data-edge="start" />
+          <i className="mn-skel" data-edge="end" />
+        </div>
+      </div>
+      <p className="cw-wl-note">
+        <Word w={262} />
       </p>
     </section>
   );

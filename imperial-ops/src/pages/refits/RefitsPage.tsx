@@ -19,14 +19,20 @@
  * address, so a refit can be linked to). A window's status is never stored; it's worked
  * out from its times and the time now (see model/refits.ts). The plans live in a store
  * (hooks/usePlansStore.ts) so they outlast a visit; the plan form's state is the page's, so
- * its one key listener can give Esc and ⌘↵ to the form while it's open. */
+ * its one key listener can give Esc and ⌘↵ to the form while it's open.
+ *
+ * Until the refits land (hooks/useFetched.ts) the page is its own skeleton: what's known is real, the
+ * rest are shapes. A linked refit keeps its place in the address and its rail beside the timeline,
+ * and is opened, or dropped if there's no such refit, when they do. */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { PaneToggles } from '../../components/PaneToggles';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
+import { useFetched } from '../../hooks/useFetched';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
+import { useSheen } from '../../hooks/useSheen';
 import { useTheme } from '../../hooks/useTheme';
 import { NOW } from '../../lib/clock';
 import { navigate } from '../../lib/route';
@@ -36,10 +42,10 @@ import { tourMode, useTour } from '../../../tours/useTour';
 import { CrewList } from './components/CrewList/CrewList';
 import { CrewTimeline } from './components/CrewTimeline/CrewTimeline';
 import { RefitsPalette } from './components/Palette/RefitsPalette';
-import { RefitDetail } from './components/RefitDetail/RefitDetail';
-import { RefitLanes } from './components/RefitLanes/RefitLanes';
+import { RefitDetail, RefitDetailSkeleton } from './components/RefitDetail/RefitDetail';
+import { RefitLanes, RefitLanesSkeleton } from './components/RefitLanes/RefitLanes';
 import { RefitsBar } from './components/RefitsBar/RefitsBar';
-import { RefitPlan } from './components/RefitPlan/RefitPlan';
+import { RefitPlan, RefitPlanSkeleton } from './components/RefitPlan/RefitPlan';
 import { SAMPLES } from './data/mockData';
 import { DISPATCHES } from './data/planData';
 import { usePlanForm } from './hooks/usePlanForm';
@@ -51,19 +57,27 @@ import { crewOf, sortRefits } from './model/refits';
 import './RefitsPage.css';
 
 export function RefitsPage({ initialId }: { /** Open on this refit (a link: its dispatch number). */ initialId?: string }) {
+  const landed = useFetched('refits');
   // The prototype's clock is frozen. In the real app this is the time now, refreshed every minute.
   const now = NOW.getTime();
   // Prototype only: two made-up estates, to see the page with neat data and with a real feed's shape.
   const [sample, setSample] = useState<Sample>(() => (sessionStorage.getItem('mn-refits-sample') === 'busy' ? 'busy' : 'tidy'));
-  const refits = useMemo(() => sortRefits(SAMPLES[sample], now), [sample, now]);
+  const refits = useMemo(() => (landed ? sortRefits(SAMPLES[sample], now) : []), [landed, sample, now]);
   const categories = useMemo(() => categorise(refits), [refits]);
 
-  const [selectedKey, setSelectedKey] = useState<string | null>(() => refits.find((w) => w.id === initialId)?.key ?? null);
-  // A linked refit opens with its category showing.
-  const [groupKey, setGroupKey] = useState<string | null>(() => {
-    const linked = refits.find((w) => w.key === selectedKey);
-    return linked ? categories.of(linked).key : null;
-  });
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [groupKey, setGroupKey] = useState<string | null>(null);
+  // A linked refit is looked up once, as the refits land, and opens with its category showing. Done
+  // while rendering, so the first thing drawn after the skeleton already has it.
+  const [opened, setOpened] = useState(false);
+  if (landed && !opened) {
+    const linked = refits.find((w) => w.id === initialId);
+    setOpened(true);
+    setSelectedKey(linked?.key ?? null);
+    setGroupKey(linked ? categories.of(linked).key : null);
+  }
+  /** The refit the address asks for, while it's on its way. */
+  const awaited = landed ? undefined : initialId;
   // Whether the refit showing was picked with the pointer: then its timeline draws itself in.
   // Moved to with J and K, it's simply there.
   const [byPointer, setByPointer] = useState(false);
@@ -76,6 +90,8 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
   const plans = usePlansStore((s) => s.plans);
   const form = usePlanForm();
   const mainRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useSheen(rootRef);
   const tour = useTour(REFITS_TOUR.length, { auto: false, seenKey: 'mn-refits-tour-seen' });
   // The order the timeline is showing the refits in, for J and K (it reports its own).
   const order = useRef<string[]>([]);
@@ -110,10 +126,12 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
     if (form.refitKey && form.refitKey !== selected?.key) form.close();
   }, [selected?.key]);
 
-  // Keep the address in step, without adding a Back step for every J and K.
+  // Keep the address in step, without adding a Back step for every J and K. Not before the refits
+  // land: until then the address is what says which one to open.
   useEffect(() => {
+    if (!landed) return;
     navigate(`#/refits${selected ? `/${selected.id}` : ''}`, true);
-  }, [selected]);
+  }, [landed, selected]);
 
   // Keep the picked lane in sight when J and K move it (the pager follows it onto the next page).
   useEffect(() => {
@@ -144,6 +162,7 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
 
   // The tour's last step points at the rail, so it starts with a refit picked.
   const startTour = () => {
+    if (!landed) return;
     setHideSide(false);
     setHideList(false);
     setPaletteOpen(false);
@@ -174,7 +193,7 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
   });
 
   return (
-    <div className="mn cw" inert={tour.open} data-hide-side={hideSide || undefined} data-hide-list={hideList || undefined}>
+    <div className="mn cw" ref={rootRef} inert={tour.open} data-hide-side={hideSide || undefined} data-hide-list={hideList || undefined}>
       <Sidebar
         hidden={hideSide}
         page="refits"
@@ -184,9 +203,24 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
         onToggleTheme={toggleTheme}
       />
 
-      <CrewList hidden={hideList} crews={crews} crew={crew} onPick={setGroupKey} noun={categories.noun} query={query} onQuery={setQuery} searchRef={searchRef} />
+      <CrewList
+        hidden={hideList}
+        loading={!landed}
+        crews={crews}
+        crew={crew}
+        onPick={setGroupKey}
+        noun={categories.noun}
+        query={query}
+        onQuery={setQuery}
+        searchRef={searchRef}
+      />
 
       <section className="mn-detail cw-pane">
+        {!landed && (
+          <span className="mn-sr" role="status">
+            Fetching {awaited ?? 'the refits'}…
+          </span>
+        )}
         <RefitsBar
           toolbar={
             <PaneToggles
@@ -209,23 +243,36 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
         />
 
         {/* The timeline, and beside it the rail, which is only there while a refit is picked. */}
-        <div className="cw-frame" data-rail={selected ? true : undefined}>
+        <div className="cw-frame" data-rail={selected || awaited ? true : undefined}>
           <div className="cw-frame-main" ref={mainRef}>
-            <CrewTimeline crew={crew} now={now} selectedKey={selected?.key ?? null} onSelect={select} onOrder={onOrder} plans={plans} />
+            <CrewTimeline
+              // A crew has one or two refits in place at a time; a linked one tends to have company.
+              loading={landed ? null : { lanes: awaited ? 2 : 1 }}
+              crew={crew}
+              now={now}
+              selectedKey={selected?.key ?? null}
+              onSelect={select}
+              onOrder={onOrder}
+              plans={plans}
+            />
           </div>
-          {selected && (
-            <aside className="cw-rail" aria-label="The picked refit">
+          {(selected || awaited) && (
+            <aside className="cw-rail" aria-label="The picked refit" aria-busy={!landed}>
               <button className="mn-icon-btn cw-rail-close" onClick={() => setSelectedKey(null)} aria-label="Close" title="Close  Esc">
                 <X size={15} />
               </button>
-              <RefitDetail
-                refit={selected}
-                all={refits}
-                now={now}
-                onSelect={select}
-                timeline={<RefitLanes refit={selected} all={refits} now={now} categories={categories} onSelect={select} animate={byPointer} />}
-                plan={<RefitPlan refit={selected} plan={plan} dispatches={dispatches} now={now} form={form} />}
-              />
+              {selected ? (
+                <RefitDetail
+                  refit={selected}
+                  all={refits}
+                  now={now}
+                  onSelect={select}
+                  timeline={<RefitLanes refit={selected} all={refits} now={now} categories={categories} onSelect={select} animate={byPointer} />}
+                  plan={<RefitPlan refit={selected} plan={plan} dispatches={dispatches} now={now} form={form} />}
+                />
+              ) : (
+                awaited && <RefitDetailSkeleton id={awaited} timeline={<RefitLanesSkeleton />} plan={<RefitPlanSkeleton />} />
+              )}
             </aside>
           )}
         </div>

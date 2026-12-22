@@ -2,16 +2,51 @@
  * where nobody set a crew), with how many are in place and late in each. The ones with
  * something late lead. Pick one and the detail pane draws its refits (see CrewTimeline).
  *
- * It's the same frame as every other page's list column: title, search, rows, keys. */
+ * It's the same frame as every other page's list column: title, search, rows, keys. While the
+ * refits are on their way, what a category is and the rows are shapes (RowShape). */
 
 import type { RefObject } from 'react';
 import { Search } from 'lucide-react';
+import { Word, spread } from '../../../../components/Skeleton';
 import { EVERY, type Crew } from '../../model/categories';
 import './CrewList.css';
+
+/** How many categories to draw while they're on their way: "Every refit", and
+ *  about as many crews as usually have some. */
+const SHAPES = 10;
+
+/** A category to come, in a real row's layout. The first is "Every refit", which has no second line
+ *  and no meter. The meter's shape is its whole track: how full it is, only the refits know. */
+function RowShape({ i }: { i: number }) {
+  const every = i === 0;
+  return (
+    <div className="cw-crew" data-every={every || undefined} aria-hidden>
+      <span className="cw-crew-name mn-truncate">
+        <b>
+          <Word w={every ? 67 : spread(i, 72, 150)} />
+        </b>
+        {!every && (
+          <small>
+            <Word w={spread(i + 4, 52, 108)} />
+          </small>
+        )}
+      </span>
+      <span className="cw-crew-count">
+        <Word w={8} />
+      </span>
+      {!every && (
+        <span className="cw-crew-meter">
+          <span className="mn-skel" />
+        </span>
+      )}
+    </div>
+  );
+}
 
 /** The list column: every category, what's in place and late in each. */
 export function CrewList({
   hidden,
+  loading,
   crews,
   crew,
   onPick,
@@ -21,6 +56,8 @@ export function CrewList({
   searchRef,
 }: {
   hidden: boolean;
+  /** The refits haven't landed yet. */
+  loading: boolean;
   crews: Crew[];
   crew?: Crew;
   onPick: (key: string) => void;
@@ -43,12 +80,13 @@ export function CrewList({
           <kbd>/</kbd>
         </label>
         <div className="cw-crews-cols">
-          <span>By {noun}</span>
+          <span>By {loading ? <Word w={27} /> : noun}</span>
           <span>In place</span>
         </div>
       </header>
 
-      <nav className="cw-rows cw-crews-list" aria-label={`Each ${noun}`}>
+      <nav className="cw-rows cw-crews-list" aria-label={loading ? 'Categories' : `Each ${noun}`} aria-busy={loading}>
+        {loading && Array.from({ length: SHAPES }, (_, i) => <RowShape key={i} i={i} />)}
         {crews.map((g) => (
           <button
             key={g.category.key}
@@ -76,7 +114,7 @@ export function CrewList({
             )}
           </button>
         ))}
-        {!crews.length && <div className="mn-empty">No refits match</div>}
+        {!loading && !crews.length && <div className="mn-empty">No refits match</div>}
       </nav>
 
       <footer className="cw-list-foot">

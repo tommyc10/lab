@@ -4,12 +4,14 @@
 
 import { useState, type ReactNode } from 'react';
 import { AlertTriangle } from 'lucide-react';
+import { Word } from '../../../../components/Skeleton';
 import { num } from '../../../../lib/format';
 import type { Refit } from '../../model/types';
 import { HOUR, STATUS_LABEL, UNASSIGNED, crewOf, heldTotal, hourLabel, howLong, overlapping, statusOf, timing, when } from '../../model/refits';
 
 /** How many overlapping refits to list before "and N more". */
 const OTHERS_SHOWN = 5;
+import { Words } from '../Words';
 import './RefitDetail.css';
 
 export function RefitDetail({
@@ -216,5 +218,106 @@ function Run({ refit: w, now }: { refit: Refit; now: number }) {
         )}
       </div>
     </div>
+  );
+}
+
+/** The rail while a linked refit is on its way. The address already says which one, so its number is
+ *  real, and so are the headings every refit has; the rest is shapes in the same layout. What only
+ *  some refits have (running late) isn't guessed at. */
+export function RefitDetailSkeleton({ id, timeline, plan }: { id: string; timeline: ReactNode; plan: ReactNode }) {
+  return (
+    <section className="cw-detail" aria-hidden inert>
+      <div className="cw-detail-top">
+        <span className="mn-mono mn-subtle">{id}</span>
+        <span className="mn-skel" data-shape="pill" style={{ width: 84, height: 24 }} />
+      </div>
+      <h2>
+        <Word w={196} />
+      </h2>
+      <p className="cw-reason">
+        <Words widths={[130, 150, 110, 90, 160]} />
+      </p>
+
+      {timeline}
+
+      <div className="cw-run">
+        <div className="cw-run-head">
+          {[83, 72, 112].map((w) => (
+            <span key={w}>
+              <Word w={w} />
+            </span>
+          ))}
+        </div>
+        {/* A panel, not columns: how many signals it held back, only the refit knows. */}
+        <div className="cw-run-plot">
+          <div className="mn-skel" data-shape="card" />
+        </div>
+        <div className="cw-run-track">
+          <i className="mn-skel" style={{ height: '100%' }} />
+        </div>
+        <div className="cw-run-foot">
+          <Word w={154} />
+        </div>
+      </div>
+
+      {plan}
+
+      <div className="cw-detail-grid">
+        <div>
+          <h3>Covers</h3>
+          <div className="cw-code">
+            <div>
+              <span className="cw-code-kw">where</span> device <span className="cw-code-kw">matches</span> <Word w={90} />
+            </div>
+            <div>
+              {'  '}
+              <Word w={172} />
+            </div>
+          </div>
+          <h3 className="cw-also">
+            <span>
+              <Word w={142} />
+            </span>
+            <span className="mn-subtle">
+              <Word w={91} />
+            </span>
+          </h3>
+          <ul className="cw-others">
+            <li>
+              <button>
+                <span className="mn-skel" style={{ width: 14, height: 6 }} />
+                <span className="mn-truncate">
+                  <Word w={138} />
+                </span>
+                <span className="mn-subtle">
+                  <Word w={45} />
+                </span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Details</h3>
+          <dl className="cw-facts">
+            {[
+              [45, 46],
+              [83, 40],
+              [54, 103],
+              [72, 106],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt>
+                  <Word w={label} />
+                </dt>
+                <dd>
+                  <Word w={value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
   );
 }

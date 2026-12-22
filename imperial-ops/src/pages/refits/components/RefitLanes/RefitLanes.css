@@ -203,6 +203,46 @@
   color: var(--fg-2);
 }
 
+/* ---------- while the refit is on its way (RefitLanesSkeleton) ----------
+ * The picture is the refit's run with 7% of it either side, so the run is 7/114 to 107/114 across. */
+
+.cw-wl-track .mn-skel {
+  position: absolute;
+  top: calc(50% - 3px);
+  left: calc(100% * 7 / 114);
+  width: calc(100% * 100 / 114);
+  height: 6px;
+  border-radius: 2px;
+}
+
+.cw-wl-lane[data-own] .mn-skel {
+  top: calc(50% - 8px);
+  height: 16px;
+  border-radius: 4px;
+}
+
+.cw-wl-axis .mn-skel {
+  position: absolute;
+  top: 3px;
+  width: 70px;
+  height: 8px;
+}
+
+.cw-wl-axis .mn-skel[data-edge='start'] {
+  left: calc(100% * 7 / 114);
+}
+
+.cw-wl-axis .mn-skel[data-edge='mid'] {
+  left: 55%;
+  width: 56px;
+  transform: translateX(-50%);
+}
+
+.cw-wl-axis .mn-skel[data-edge='end'] {
+  right: calc(100% * 7 / 114);
+  width: 96px;
+}
+
 /* With room to spare (the rail has dropped under the timeline), the names get more of it. */
 @container refits (min-width: 760px) {
   .cw-wl {
