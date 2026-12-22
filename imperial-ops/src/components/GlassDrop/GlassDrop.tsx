@@ -19,12 +19,14 @@ import './GlassDrop.css';
 const TABS = '.mn-tabs:not(.ol-thumbed)';
 
 /** How quickly it travels, and how quickly it swells and sinks. Higher is quicker. */
-const TRAVEL = 19;
-const SWELL = 22;
-/** How much longer it gets for its speed, in seconds of travel. */
-const STRETCH = 0.085;
+const TRAVEL = 42;
+const SWELL = 44;
+/** How much longer it gets for its speed, in seconds of travel, and the most it ever gets, in pixels: a
+ *  trip down the whole sidebar is still a chip moving, not a panel. */
+const STRETCH = 0.018;
+const LONGEST = 18;
 /** How far full glass reaches past the chip on every side, and so past its row, in pixels. */
-const GROW = 5;
+const GROW = 2;
 /** Room round the options for the glass to reach into. */
 const ROOM = 12;
 const CHIP_RADIUS = 7;
@@ -57,6 +59,8 @@ function follow(at: number, speed: number, goal: number, rate: number, seconds: 
   const left = Math.exp(-rate * seconds);
   return [goal + (off + pull) * left, (speed - rate * pull) * left];
 }
+
+const stretch = (speed: number) => LONGEST * Math.tanh((Math.abs(speed) * STRETCH) / LONGEST);
 
 export function GlassDrop() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -127,7 +131,7 @@ export function GlassDrop() {
       const goal = { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height };
       if (phase !== 'held') for (const k of AXES) chip[k].step(goal[k], seconds);
       const left = Math.hypot(goal.x - chip.x.at, goal.y - chip.y.at);
-      const arrived = phase !== 'held' && left < 1.5;
+      const arrived = phase !== 'held' && left < 3;
       [lit, lighting] = follow(lit, lighting, arrived ? 1 : 0, SWELL, seconds);
       if (phase === 'going' && lit > 0.6) land();
       [swell, swelling] = follow(swell, swelling, phase === 'landing' ? 0 : 1, SWELL, seconds);
@@ -146,7 +150,7 @@ export function GlassDrop() {
       lens!.draw({
         ...colours,
         ...edges,
-        box: [chip.x.at - area.x, chip.y.at - area.y, (full[0] + Math.abs(chip.x.speed) * STRETCH) / 2, (full[1] + Math.abs(chip.y.speed) * STRETCH) / 2],
+        box: [chip.x.at - area.x, chip.y.at - area.y, (full[0] + stretch(chip.x.speed)) / 2, (full[1] + stretch(chip.y.speed)) / 2],
         radius: CHIP_RADIUS + (full[1] / 2 - CHIP_RADIUS) * swell,
         swell,
         // The words grow no more than the glass does, so none are pushed out of it.

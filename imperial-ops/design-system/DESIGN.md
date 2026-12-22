@@ -404,9 +404,9 @@ chip. A count sits beside the label, lighter, in tabular figures. When tabs choo
 *mode* (a time range, a version), put them in a sunken well track.
 
 **The glass drop.** Choosing a tab or a sidebar page with the pointer carries the chip across as a
-drop of clear glass (`components/GlassDrop/`). A press lifts it, 5px past the chip on every side. The
-click sends it: the front edge leaves first and the back edge follows, so it stretches with its speed
-and never bounces. It is clear, not frosted: words in the middle are sharp and a little larger, and
+drop of clear glass (`components/GlassDrop/`). A press lifts it, 2px past the chip on every side. The
+click sends it: the front edge leaves first and the back edge follows, so it stretches with its speed,
+by 18px at most, and never bounces. It is clear, not frosted: words in the middle are sharp and a little larger, and
 only a narrow band at the rim bends them, splitting into colour. It rests on the new choice, lights
 it, and sinks back into the ordinary chip; until then the new choice stays unlit. It exists only while
 it moves. Nothing at rest is this glass: no page, card or panel. From the keyboard, and with reduced
@@ -464,7 +464,7 @@ colour (what the directive caught, in green); every other series is a grey from 
   each frame from the in-between figures (see Charts), the sliding thumb of a segmented control whose options
   differ in width, which moves by `transform` and changes `width` with it (240ms, in-out),
   because `scaleX` would squash its corners (a thumb over options of equal width only translates),
-  and the glass drop, which draws itself each frame: it arrives in about 500ms and is a chip again by 900ms, while the page changes at once. A bar that grows is a fixed-width mark scaled with `scaleX` from its anchored end.
+  and the glass drop, which draws itself each frame: it arrives in about 250ms and is a chip again by 400ms, while the page changes at once. A bar that grows is a fixed-width mark scaled with `scaleX` from its anchored end.
 - **Press:** `scale(0.97)` on `:active`, `0.98` on something the width of its column (a nav item,
   the search button). A list row has no press: selecting it is the answer. **Hover** only inside
   `@media (hover: hover) and (pointer: fine)`.
