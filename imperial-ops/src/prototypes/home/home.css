@@ -1,508 +1,252 @@
-/* The home pages. Type, space and hairlines, edge to edge. Gutters and space grow with the pane
- * (cqi); type grows only a little, so a wide screen gets more room, not louder words. */
+/* The home page. The one page with its own colour and typeface: the sky runs behind everything,
+ * and the sidebar and cards are glass on top of it. The glass itself (its bend, tint and rim) is
+ * painted with the sky in sky.ts from each [data-glass] element's box, radius and --tint; here
+ * are only the shapes and the words. */
 
-.hp {
-  grid-template-columns: 240px minmax(0, 1fr);
+.mn.hs {
+  --ink: #ffffff;
+  --ink-2: rgba(255, 255, 255, 0.9);
+  --ink-3: rgba(255, 255, 255, 0.76);
+  --tint: 0.54;
+  --plain: rgba(12, 17, 30, 0.55);
+  --drop: rgba(255, 255, 255, 0.13);
+  --rim: rgba(255, 255, 255, 0.75);
+  --rim-low: rgba(255, 255, 255, 0.14);
+  --urgent: #ffc9a3;
+  position: relative;
+  grid-template-columns: 252px minmax(0, 1fr);
+  background: linear-gradient(#1f3d63, #456a90);
 }
 
-.hp-theme {
+:root[data-mn-theme='light'] .mn.hs {
+  --ink: #14202e;
+  --ink-2: rgba(20, 32, 46, 0.88);
+  --ink-3: rgba(20, 32, 46, 0.74);
+  --tint: 0.42;
+  --plain: rgba(255, 255, 255, 0.55);
+  --drop: rgba(255, 255, 255, 0.42);
+  --rim: rgba(255, 255, 255, 1);
+  --rim-low: rgba(255, 255, 255, 0.5);
+  --urgent: #8a3206;
+  background: linear-gradient(#b4d2ea, #fcdcc4);
+}
+
+.hs-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The sidebar floats: a slab with the sky all round it. */
+.hs > .mn-side {
+  --fg: var(--ink);
+  --fg-2: var(--ink-2);
+  --fg-3: var(--ink-3);
+  position: relative;
+  margin: 12px 0 12px 12px;
+  border: 0;
+  border-radius: 26px;
+  background: none;
+}
+
+.hs .mn-nav {
+  position: relative;
+  display: block;
+}
+
+.hs-items,
+.hs-through {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* The words are cut away where the drop is, because the drop shows its own copy. */
+.hs-items {
+  -webkit-mask: linear-gradient(#000 var(--from), transparent 0 var(--to), #000 0);
+  mask: linear-gradient(#000 var(--from), transparent 0 var(--to), #000 0);
+}
+
+:root .hs .mn-nav .mn-nav-item.mn-nav-item {
+  background: none;
+  box-shadow: none;
+  color: var(--ink-2);
+}
+
+:root .hs .hs-through .mn-nav-item.mn-nav-item {
+  color: var(--ink);
+}
+
+.hs .mn-nav a:focus-visible {
+  outline: none;
+}
+
+.hs .mn-nav:has(a:focus-visible) .hs-drop {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.hs-drop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--drop);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hs-through {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+/* The same rim as the slabs: bright at the top left and bottom right. */
+.hs-drop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(165deg, var(--rim), var(--rim-low) 32% 68%, var(--rim));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.hs-theme {
   margin-top: auto;
 }
 
-.hp-pane {
+.hs[data-plain] [data-glass] {
+  background: var(--plain);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+}
+
+.hs-pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
   container: home / inline-size;
 }
 
-.hp-page {
-  --gutter: clamp(24px, 4cqi, 96px);
-  --small: clamp(13px, 0.2cqi + 10.5px, 15px);
-  --body: clamp(14px, 0.25cqi + 11px, 17px);
-  --gap: clamp(24px, 3cqi, 72px);
+.hs-page {
+  --gutter: clamp(24px, 4cqi, 88px);
   display: flex;
-  flex: 1;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 56px;
   box-sizing: border-box;
-  min-height: 0;
-  padding: clamp(32px, 5vh, 64px) var(--gutter) 88px;
-  overflow-y: auto;
-  font-size: var(--small);
-  line-height: 1.5;
+  min-height: 100%;
+  padding: clamp(56px, 13vh, 168px) var(--gutter) 88px;
 }
 
-.hp-page[data-arrive] {
-  transition: opacity 220ms var(--ease-out);
+.hs-hello h1 {
+  margin: 0;
+  font-family: 'Newsreader Variable', Georgia, serif;
+  font-size: clamp(34px, 3cqi, 50px);
+  font-weight: 380;
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.hs-hello p {
+  margin: 10px 0 0;
+  max-width: 48ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.hs-cards {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(10px, 1cqi, 18px);
+}
+
+.hs-card {
+  display: flex;
+  grid-column: span 3;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: clamp(148px, 18vh, 208px);
+  padding: 20px 22px;
+  border-radius: 26px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Four cards, then three wider ones. */
+.hs-card:nth-child(n + 5) {
+  grid-column: span 4;
+}
+
+.hs-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hs-news {
+  margin-top: 12px;
+  max-width: 42ch;
+  font-size: clamp(15px, 0.3cqi + 11px, 18px);
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.hs-when {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.hs-card[data-urgent] .hs-name {
+  color: var(--urgent);
+}
+
+.hs-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+}
+
+/* Once per load: the greeting, then the words on each slab as it forms. */
+.hs-hello,
+.hs-card > * {
+  transition: opacity 600ms var(--ease-out);
   @starting-style {
     opacity: 0;
   }
 }
 
-.hp-page ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.hs-card > * {
+  transition-delay: 180ms;
 }
 
-:where(.hp-page) a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.hp-page a:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 4px;
-  border-radius: 6px;
-}
-
-.hp-page :is(time, small) {
-  font-size: var(--small);
-  color: var(--fg-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.hp-page em {
-  font-style: normal;
-  color: var(--orange);
-}
-
-.hp-hello {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 8px;
-}
-
-.hp-hello :is(h1, p) {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.012em;
-}
-
-.hp-hello p {
-  color: var(--fg-3);
-}
-
-.hp-hello time {
-  margin-left: auto;
-}
-
-/* ---------- 1. Index ---------- */
-
-.hp-lines {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  margin-top: clamp(28px, 5vh, 64px);
-}
-
-.hp-line {
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(120px, 2fr) minmax(0, 5fr) minmax(0, 5fr) 24px;
-  align-items: center;
-  gap: 0 var(--gap);
-  min-height: 56px;
-  max-height: 112px;
-  border-top: 1px solid var(--line);
-  color: var(--fg-2);
-  transition: color 150ms ease;
-}
-
-.hp-line strong {
-  font-size: var(--body);
-  font-weight: 600;
-  color: var(--fg);
-}
-
-.hp-line .hp-summary {
-  font-size: var(--body);
-  color: var(--row-name);
-  text-wrap: pretty;
-}
-
-.hp-last {
-  display: grid;
-  grid-template-columns: 6em minmax(0, 1fr);
-  text-wrap: pretty;
-}
-
-/* ---------- 2. Front page ---------- */
-
-.hp-front {
-  display: grid;
-  grid-template-columns: 5fr 4fr 3fr;
-  margin-top: clamp(28px, 5vh, 64px);
-}
-
-.hp-front > div {
-  display: flex;
-  flex-direction: column;
-  padding-inline: var(--gap);
-  border-left: 1px solid var(--line);
-}
-
-.hp-front > :first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.hp-front > :last-child {
-  padding-right: 0;
-}
-
-.hp-story {
-  display: flex;
-  flex-direction: column;
-}
-
-.hp-story + .hp-story {
-  padding-top: clamp(16px, 2.4vh, 28px);
-  border-top: 1px solid var(--line);
-}
-
-.hp-story h2 {
-  margin: 0;
-  font-size: var(--body);
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--fg);
-  text-wrap: balance;
-}
-
-.hp-story p {
-  margin: 4px 0 0;
-  max-width: 56ch;
-  color: var(--fg-2);
-  text-wrap: pretty;
-}
-
-.hp-from {
-  margin-top: 8px;
-  padding-bottom: clamp(16px, 2.4vh, 28px);
-  color: var(--fg-3);
-  transition: color 150ms ease;
-}
-
-[data-lead] .hp-story + .hp-story h2 {
-  font-size: clamp(16px, 1.05cqi, 20px);
-  letter-spacing: -0.015em;
-}
-
-[data-lead] .hp-story:first-child h2 {
-  font-size: clamp(20px, 1.6cqi, 28px);
-  line-height: 1.2;
-  letter-spacing: -0.024em;
-}
-
-[data-lead] p {
-  margin-top: 10px;
-  font-size: var(--body);
-}
-
-.hp-story ol {
-  margin-top: clamp(16px, 2.6vh, 32px);
-}
-
-.hp-story li {
-  display: grid;
-  grid-template-columns: 6em minmax(0, 1fr);
-  padding: clamp(10px, 1.4vh, 16px) 0;
-  border-top: 1px solid var(--line);
-  color: var(--fg-2);
-}
-
-[data-second] h2 {
-  font-size: clamp(16px, 1.05cqi, 20px);
-  letter-spacing: -0.015em;
-}
-
-[data-second] p {
-  margin-top: 8px;
-}
-
-/* ---------- 3. Threads ---------- */
-
-.hp-threads {
-  flex: 1;
-  width: 100%;
-  max-height: 800px;
-  margin-top: clamp(20px, 4vh, 48px);
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-
-.hp-threads :is(th, td) {
-  padding: clamp(14px, 2vh, 26px) var(--gap) clamp(14px, 2vh, 26px) 0;
-  font-weight: 400;
-  text-align: left;
-  vertical-align: middle;
-}
-
-.hp-threads thead :is(th, td) {
-  height: 1px;
-  padding-block: 0 12px;
-  color: var(--fg-3);
-}
-
-.hp-threads tbody tr {
-  border-top: 1px solid var(--line);
-}
-
-.hp-threads tbody th {
-  font-size: var(--body);
-  font-weight: 600;
-  color: var(--fg);
-}
-
-.hp-threads a {
-  display: block;
-  color: var(--fg-2);
-  text-wrap: pretty;
-  transition: color 150ms ease;
-}
-
-.hp-threads a + a {
-  margin-top: 12px;
-}
-
-.hp-threads small {
-  display: block;
-  margin-top: 2px;
-}
-
-.hp-threads thead th[data-now],
-.hp-threads td[data-now] a {
-  color: var(--fg);
-}
-
-.hp-threads [data-late] {
-  color: var(--orange);
-}
-
-/* ---------- 4. Sheets ---------- */
-
-/* Every sheet is as wide as an open one and lies over the one before it, so opening only slides
- * the later ones along. Nothing reflows. */
-.hp-sheets {
-  --closed: clamp(108px, 10cqi, 200px);
-  --open: calc(100cqi - var(--gutter) * 2 - var(--closed) * 6);
-  position: relative;
-  flex: 1;
-  min-height: 420px;
-  max-height: 900px;
-  margin-top: clamp(28px, 5vh, 64px);
-  overflow: hidden;
-}
-
-.hp-sheet {
-  position: absolute;
-  inset: 0 auto 0 0;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  width: var(--open);
-  padding: 4px 24px 4px 16px;
-  border-left: 1px solid var(--line-2);
-  background: var(--l2);
-  transform: translateX(calc(var(--i) * var(--closed) + var(--after) * (var(--open) - var(--closed))));
-  transition: transform 240ms var(--ease-out);
-}
-
-.hp-page .hp-sheet:focus-visible {
-  outline-offset: -2px;
-}
-
-.hp-sheet strong {
-  font-size: var(--body);
-  font-weight: 500;
-  color: var(--fg-2);
-  transition: color 150ms ease;
-}
-
-.hp-sheet[data-open] strong {
-  color: var(--fg);
-}
-
-.hp-short {
-  color: var(--fg-3);
-  transition: opacity 150ms ease;
-}
-
-.hp-inside {
-  position: absolute;
-  inset: 4px 24px 4px 16px;
-  top: calc(var(--body) * 1.5 + 12px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(24px, 4vh, 48px);
-  opacity: 0;
-  transition: opacity 150ms ease;
-}
-
-.hp-sheet[data-open] .hp-inside {
-  opacity: 1;
-}
-
-.hp-sheet[data-open] .hp-short {
-  opacity: 0;
-}
-
-.hp-inside .hp-summary {
-  max-width: 24ch;
-  font-size: clamp(18px, 1.4cqi, 24px);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.022em;
-  text-wrap: balance;
-}
-
-.hp-recent > span {
-  display: block;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-  color: var(--fg-2);
-}
-
-.hp-recent time {
-  display: block;
-}
-
-/* ---------- 5. Now ---------- */
-
-.hp-now {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr 1fr;
-  margin-top: clamp(28px, 5vh, 64px);
-}
-
-.hp-now section {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(20px, 3.4vh, 40px);
-  padding-inline: var(--gap);
-  border-left: 1px solid var(--line);
-}
-
-.hp-now section:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.hp-now section:last-child {
-  padding-right: 0;
-}
-
-.hp-now h2 {
-  margin: 0;
-  font-size: var(--small);
-  font-weight: 400;
-  color: var(--fg-3);
-}
-
-.hp-now a {
-  color: var(--fg-2);
-  text-wrap: pretty;
-  transition: color 150ms ease;
-}
-
-.hp-now small {
-  display: block;
-  margin-top: 2px;
-}
-
-.hp-now [data-now] a {
-  font-size: clamp(18px, 1.4cqi, 25px);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.018em;
-  color: var(--fg);
-}
-
-.hp-now [data-now] small {
-  margin-top: 6px;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-/* ---------- hover ---------- */
-
-@media (hover: hover) and (pointer: fine) {
-  .hp-line:hover,
-  .hp-threads a:hover,
-  .hp-now a:hover,
-  .hp-story:hover .hp-from {
-    color: var(--fg);
+@container home (max-width: 940px) {
+  .hs-card,
+  .hs-card:nth-child(n + 5) {
+    grid-column: span 6;
+  }
+  .hs-card:last-child {
+    grid-column: 1 / -1;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hp-sheet {
-    transition: none;
-  }
-}
-
-/* ---------- narrow ---------- */
-
-@container home (max-width: 1000px) {
-  .hp-sheets {
-    flex: none;
-    min-height: 0;
-    max-height: none;
-  }
-  .hp-sheet {
-    position: static;
-    width: auto;
-    padding: 14px 0;
-    border-top: 1px solid var(--line);
-    border-left: 0;
-    transform: none;
-  }
-  .hp-inside,
-  .hp-sheet:not([data-open]) .hp-inside {
-    position: static;
-    opacity: 1;
-  }
-  .hp-inside .hp-summary {
-    max-width: none;
-    font-size: var(--body);
-    font-weight: 400;
-    letter-spacing: 0;
-  }
-  .hp-short,
-  .hp-recent {
-    display: none;
-  }
-}
-
-@container home (max-width: 860px) {
-  .hp-line {
-    grid-template-columns: 120px minmax(0, 1fr) 24px;
-  }
-  .hp-last {
-    display: none;
-  }
-}
-
-@container home (max-width: 700px) {
-  .hp-hello time {
-    display: none;
-  }
-  .hp-front,
-  .hp-now {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-    max-height: none;
-  }
-  .hp-front > div,
-  .hp-now section {
-    padding-inline: 0;
-    border-left: 0;
-  }
-  .hp-now [data-now] {
-    order: -1;
-  }
-  .hp-threads :is(th, td) {
-    padding-right: 14px;
+@container home (max-width: 440px) {
+  .hs-card.hs-card {
+    grid-column: 1 / -1;
   }
 }

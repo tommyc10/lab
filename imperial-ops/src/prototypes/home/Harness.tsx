@@ -1,44 +1,33 @@
-/* Throwaway: a plain sidebar, one home page at a time in the pane, and the picker to flip
- * between them. Links open the matching page in the real app. */
+/* Throwaway: the home page with a plain sidebar, and a picker to try each time of day and what
+ * happens when something goes wrong. Links open the matching page in the real app. */
 
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react';
-import { Activity, CalendarClock, History, House, ListFilter, Moon, Siren, Sun, TrendingUp, Users } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
-import { FrontPage } from './variants/FrontPage';
-import { Index } from './variants/Index';
-import { Now } from './variants/Now';
-import { Sheets } from './variants/Sheets';
-import { Threads } from './variants/Threads';
+import { TIMES, timeNow, type Time } from './data';
+import { Home } from './Home';
+import { Nav } from './Nav';
+import { paintSky } from './sky';
 import '../bridge/picker.css';
 import './home.css';
 
-const VARIANTS: { name: string; View: ComponentType }[] = [
-  { name: 'Index', View: Index },
-  { name: 'Front page', View: FrontPage },
-  { name: 'Threads', View: Threads },
-  { name: 'Sheets', View: Sheets },
-  { name: 'Now', View: Now },
-];
-
-const PAGES = [
-  { label: 'Incidents', icon: Siren, href: '#/breaches' },
-  { label: 'Alerts', icon: Activity, href: '#/signals' },
-  { label: 'Maintenance', icon: CalendarClock, href: '#/refits' },
-  { label: 'Rules', icon: ListFilter, href: '#/directives' },
-  { label: 'Review', icon: History, href: '#/debrief' },
-  { label: 'Forecast', icon: TrendingUp, href: '#/projection' },
-  { label: 'People', icon: Users, href: '#/clearance' },
-];
-
-const typing = (el: EventTarget | null) => el instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
+const asked = new URLSearchParams(location.search);
 
 export function Harness() {
   const [theme, toggleTheme] = useTheme();
-  const [current, setCurrent] = useState(() => {
-    const v = Number(new URLSearchParams(location.search).get('v'));
-    return v >= 1 && v <= VARIANTS.length ? v - 1 : 0;
-  });
-  const [mount, setMount] = useState(0);
+  const [time, setTime] = useState<Time>(() => TIMES.find((t) => t.toLowerCase() === asked.get('t')) ?? timeNow());
+  const [clouded, setClouded] = useState(asked.has('wrong'));
+
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const sky = useRef<ReturnType<typeof paintSky>>(null);
+  useEffect(() => {
+    sky.current = paintSky(canvas.current!);
+    return () => sky.current?.stop();
+  }, []);
+  useEffect(() => {
+    sky.current?.show(theme === 'light' ? 'light' : 'dark', time, clouded);
+    history.replaceState(null, '', `?t=${time.toLowerCase()}${clouded ? '&wrong' : ''}`);
+  }, [theme, time, clouded]);
 
   // A link to a page leaves for the real app.
   useEffect(() => {
@@ -47,53 +36,26 @@ export function Harness() {
     return () => window.removeEventListener('hashchange', leave);
   }, []);
 
-  const pick = (i: number) => {
-    setCurrent(i);
-    setMount((m) => m + 1);
-    history.replaceState(null, '', `?v=${i + 1}`);
-  };
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (typing(e.target) || e.metaKey || e.ctrlKey || e.altKey) return;
-      const n = Number(e.key);
-      if (n >= 1 && n <= VARIANTS.length) pick(n - 1);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
-
-  const { View } = VARIANTS[current]!;
   return (
-    <div className="mn hp">
-      <aside className="mn-side">
+    <div className="mn hs" data-time={time}>
+      <canvas className="hs-sky" ref={canvas} aria-hidden />
+      <aside className="mn-side" data-glass>
         <div className="mn-brand">Operations</div>
-        <nav className="mn-nav" aria-label="Pages">
-          <a className="mn-nav-item" data-active href="#/" aria-current="page">
-            <House size={16} />
-            <span className="mn-nav-text">Home</span>
-          </a>
-          {PAGES.map(({ label, icon: Icon, href }) => (
-            <a key={label} className="mn-nav-item" href={href}>
-              <Icon size={16} />
-              <span className="mn-nav-text">{label}</span>
-            </a>
-          ))}
-        </nav>
-        <button className="mn-icon-btn hp-theme" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
+        <Nav />
+        <button className="mn-icon-btn hs-theme" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
           {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
         </button>
       </aside>
-      <main className="mn-detail hp-pane">
-        <View key={`${current}-${mount}`} />
+      <main className="hs-pane">
+        <Home time={time} clouded={clouded} />
       </main>
-      <Picker names={VARIANTS.map((v) => v.name)} current={current} onPick={pick} onReplay={() => setMount((m) => m + 1)} />
+      <Picker time={time} onTime={setTime} clouded={clouded} onClouded={() => setClouded((c) => !c)} />
     </div>
   );
 }
 
-/** Harness chrome, not part of any version. */
-function Picker({ names, current, onPick, onReplay }: { names: string[]; current: number; onPick: (i: number) => void; onReplay: () => void }) {
+/** Harness chrome, not part of the page. */
+function Picker({ time, onTime, clouded, onClouded }: { time: Time; onTime: (t: Time) => void; clouded: boolean; onClouded: () => void }) {
   const nav = useRef<HTMLElement>(null);
   const highlight = useRef<HTMLSpanElement>(null);
 
@@ -102,7 +64,7 @@ function Picker({ names, current, onPick, onReplay }: { names: string[]; current
     if (!el || !highlight.current) return;
     highlight.current.style.width = `${el.offsetWidth}px`;
     highlight.current.style.transform = `translateX(${el.offsetLeft}px)`;
-  }, [current]);
+  }, [time]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => requestAnimationFrame(() => nav.current?.setAttribute('data-ready', '')));
@@ -110,16 +72,16 @@ function Picker({ names, current, onPick, onReplay }: { names: string[]; current
   }, []);
 
   return (
-    <nav className="proto-picker" aria-label="Home page versions" ref={nav}>
+    <nav className="proto-picker" aria-label="Try the page" ref={nav}>
       <span className="proto-picker-highlight" aria-hidden ref={highlight} />
-      {names.map((name, i) => (
-        <button key={name} className="proto-picker-item" data-active={i === current || undefined} aria-current={i === current || undefined} onClick={() => onPick(i)}>
-          {name}
+      {TIMES.map((t) => (
+        <button key={t} className="proto-picker-item" data-active={t === time || undefined} aria-current={t === time || undefined} onClick={() => onTime(t)}>
+          {t}
         </button>
       ))}
       <span className="proto-picker-divider" aria-hidden />
-      <button className="proto-picker-item proto-picker-replay" aria-label="Start this version again" onClick={onReplay}>
-        ↻
+      <button className="proto-picker-item" aria-pressed={clouded} onClick={onClouded}>
+        {clouded ? 'Clear it up' : 'Something goes wrong'}
       </button>
     </nav>
   );
