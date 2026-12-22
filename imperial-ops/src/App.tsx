@@ -4,7 +4,8 @@
  * Pages sit in one grid cell (mn-stage), with the sign-in page in a layer of its own above
  * them, so a sign-in can hand off to the app with a wave (components/Wave). Opened with no
  * session, the app shows the loading screen (IdentLoading) in that layer instead, and the
- * page asked for (the Bridge by default) mounts under it once the Imperial ident net has answered. */
+ * page asked for (the Bridge by default) mounts under it once the Imperial ident net has answered.
+ * Both of those fetch the page they open, so it's whole when the wave carries you in. */
 
 import { useEffect, useRef } from 'react';
 import { Toaster } from 'sonner';
@@ -25,10 +26,15 @@ import { GlassDrop } from './components/GlassDrop/GlassDrop';
 import { useHandoff } from './components/Wave/useHandoff';
 import { HalloweenCard, useHalloweenCard } from './components/Halloween/HalloweenCard';
 import { Haunting } from './components/Halloween/Haunting';
+import { land, type Fetch } from './hooks/useFetched';
 import { useHalloween } from './hooks/useHalloween';
 import { pinFromParam } from './pages/directives/hooks/usePinnedCrews';
 
 const TITLE: Record<PageId, string> = { bridge: 'Bridge', login: 'Sign in', directives: 'Directives', debrief: 'Debrief', projection: 'Projections', signals: 'Signals', refits: 'Refits', breaches: 'Breaches', clearance: 'Clearance' };
+
+/** What each page fetches, besides the sidebar's counts. The Bridge only has those, and Breaches and
+ *  Debrief keep their own waits. */
+const FETCHES: Partial<Record<PageId, Fetch>> = { signals: 'signals', refits: 'refits', directives: 'directives', clearance: 'clearance', projection: 'projection' };
 
 export function App() {
   const route = useRoute();
@@ -51,8 +57,11 @@ export function App() {
   const signInTo = signInRoute.current?.query.get('to') || '#/';
   const inApp = !signIn && session;
   const handoff = useHandoff(inApp);
-  /** Signed in. `from` is where the wave leaves from; none when a cached token answered at once. */
+  /** Signed in. `from` is where the wave leaves from; none when a cached token answered at once,
+   *  before anything was fetched, so the page shows its skeleton as it does on a reload. */
   const signedIn = (from: HTMLElement | null, to?: string) => {
+    const opens = FETCHES[to ? parse(to).page : route.page];
+    if (from) land('counts', ...(opens ? [opens] : []));
     startSession(USER.email);
     if (from) handoff.start(from);
     if (to) navigate(to);
