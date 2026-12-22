@@ -13,13 +13,19 @@
  * The state is small. `playhead` is where the stream is rewound to (null = live), `preview`
  * shows what the petitioned directives would hide, and the rest is what the reader picked: an
  * signal, a tab, a search, a directive. Everything on the page is worked out from the last hour
- * of signals and those few choices. */
+ * of signals and those few choices.
+ *
+ * Until that hour lands (hooks/useFetched.ts) the page is its own skeleton: what's known is real
+ * (titles, search, tabs, labels), the rest are shapes where the signals' numbers, dots and rows will be. */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { PaneToggles } from '../../components/PaneToggles';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
+import { Word } from '../../components/Skeleton';
+import { useFetched } from '../../hooks/useFetched';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
+import { useSheen } from '../../hooks/useSheen';
 import { useTheme } from '../../hooks/useTheme';
 import { num } from '../../lib/format';
 import { navigate } from '../../lib/route';
@@ -28,21 +34,26 @@ import { Tour } from '../../../tours/Tour';
 import { tourMode, useTour } from '../../../tours/useTour';
 import { useDirectivesStore } from '../directives/hooks/useDirectivesStore';
 import { SignalFeed } from './components/SignalFeed/SignalFeed';
-import { SignalTrace } from './components/SignalTrace/SignalTrace';
+import { SignalTrace, SignalTraceSkeleton } from './components/SignalTrace/SignalTrace';
 import { SignalsPalette } from './components/Palette/SignalsPalette';
-import { DirectivesAtWork } from './components/DirectivesAtWork/DirectivesAtWork';
+import { DirectivesAtWork, DirectivesAtWorkSkeleton } from './components/DirectivesAtWork/DirectivesAtWork';
 import { StreamBar } from './components/StreamBar/StreamBar';
 import { Tally } from './components/Tally/Tally';
-import { Waterline } from './components/Waterline/Waterline';
+import { Waterline, WaterlineSkeleton } from './components/Waterline/Waterline';
 import { MINUTE, WINDOW } from './data/mockData';
 import { clock, useSignalStream } from './hooks/useSignalStream';
 import { directivesAtWork, tally } from './model/stream';
-import type { FeedFilter } from './model/types';
+import type { FeedFilter, StreamSignal } from './model/types';
 import './SignalsPage.css';
 
+/** The stream before it has answered. */
+const NONE: StreamSignal[] = [];
+
 export function SignalsPage() {
+  const landed = useFetched('signals');
   const directives = useDirectivesStore((s) => s.directives);
-  const { now, signals } = useSignalStream();
+  const { now, signals: hour } = useSignalStream();
+  const signals = landed ? hour : NONE;
   const [playhead, setPlayhead] = useState<number | null>(null);
   const [preview, setPreview] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -55,6 +66,8 @@ export function SignalsPage() {
   const [hideList, setHideList] = useState(false);
   const [theme, toggleTheme] = useTheme();
   const searchRef = useRef<HTMLInputElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useSheen(rootRef);
   const tour = useTour(SIGNALS_TOUR.length, { auto: false, seenKey: 'mn-signals-tour-seen' });
 
   const live = playhead === null;
@@ -65,7 +78,7 @@ export function SignalsPage() {
   const upTo = useMemo(() => signals.filter((a) => a.at <= cursor), [signals, cursor]);
   const counts = useMemo(() => tally(upTo), [upTo]);
   const atWork = useMemo(() => directivesAtWork(upTo), [upTo]);
-  const petitioned = directives.filter((r) => r.status === 'petitioned').length;
+  const petitioned = landed ? directives.filter((r) => r.status === 'petitioned').length : 0;
   const scopedDirective = directives.find((r) => r.id === directiveId) ?? null;
 
   // The feed: narrowed to a directive and the search first, so the tab counts describe what they found.
@@ -99,17 +112,21 @@ export function SignalsPage() {
     if (next) setSelectedId(next.id);
   };
 
+  /** Put the playhead somewhere, or back to live (null). There's nothing to rewind until the stream is here. */
+  const rewind = (to: number | null) => landed && setPlayhead(to);
+
   /** Rewind or advance the playhead by a minute. Stepping past now goes back to live. */
   const step = (minutes: number) => {
     const to = cursor + minutes * MINUTE;
-    setPlayhead(to >= clock() ? null : Math.max(to, clock() - WINDOW + MINUTE));
+    rewind(to >= clock() ? null : Math.max(to, clock() - WINDOW + MINUTE));
   };
 
-  const toggleLive = () => setPlayhead(live ? clock() : null);
+  const toggleLive = () => rewind(live ? clock() : null);
   const togglePreview = () => petitioned > 0 && setPreview((on) => !on);
   const openDirective = (id: string) => navigate(`#/directives/${id}`);
 
   const startTour = () => {
+    if (!landed) return;
     setHideSide(false);
     setHideList(false);
     setPaletteOpen(false);
@@ -139,7 +156,7 @@ export function SignalsPage() {
   });
 
   return (
-    <div className="mn al" inert={tour.open} data-hide-side={hideSide || undefined} data-hide-list={hideList || undefined}>
+    <div className="mn al" ref={rootRef} inert={tour.open} data-hide-side={hideSide || undefined} data-hide-list={hideList || undefined}>
       <Sidebar
         hidden={hideSide}
         page="signals"
@@ -151,6 +168,7 @@ export function SignalsPage() {
 
       <SignalFeed
         hidden={hideList}
+        loading={!landed}
         signals={feed.shown}
         counts={feed.tabs}
         filter={filter}
@@ -167,6 +185,11 @@ export function SignalsPage() {
       />
 
       <section className="mn-detail">
+        {!landed && (
+          <span className="mn-sr" role="status">
+            Fetching the last hour of signals…
+          </span>
+        )}
         <div className="al-scroll">
           <StreamBar
             toolbar={
@@ -178,37 +201,42 @@ export function SignalsPage() {
                 listLabel="Signal list"
               />
             }
+            waiting={!landed}
             clock={clock}
             playhead={live ? null : cursor}
             preview={preview}
             petitionedCount={petitioned}
             onPreview={togglePreview}
-            onLive={() => setPlayhead(null)}
-            onPause={() => setPlayhead(clock())}
+            onLive={() => rewind(null)}
+            onPause={() => rewind(clock())}
           />
 
-          <div className="al-page">
-            <Tally counts={counts} rewound={!live} />
+          <div className="al-page" aria-busy={!landed}>
+            <Tally counts={landed ? counts : null} rewound={!live} />
 
-            <Waterline
-              signals={signals}
-              counts={counts}
-              clock={clock}
-              playhead={live ? null : cursor}
-              preview={preview}
-              selectedId={shownSignal?.id ?? null}
-              focusDirectiveId={focusDirectiveId ?? directiveId}
-              theme={theme}
-              onSelect={setSelectedId}
-              onScrub={setPlayhead}
-            />
+            {landed ? (
+              <Waterline
+                signals={signals}
+                counts={counts}
+                clock={clock}
+                playhead={live ? null : cursor}
+                preview={preview}
+                selectedId={shownSignal?.id ?? null}
+                focusDirectiveId={focusDirectiveId ?? directiveId}
+                theme={theme}
+                onSelect={setSelectedId}
+                onScrub={setPlayhead}
+              />
+            ) : (
+              <WaterlineSkeleton clock={clock} />
+            )}
 
             {/* Always here, so switching the preview changes its words and not the page's layout. */}
             <p className="al-verdict" data-tone={preview && counts.wouldHideHailed > 0 ? 'bad' : undefined} aria-live="polite">
               {!preview ? (
                 <>
                   Every dot is one signal. The ones above the line were seen by a person; the ones below were hidden by a directive. Press{' '}
-                  <kbd>P</kbd> to see what the {petitioned} petitioned {petitioned === 1 ? 'directive' : 'directives'} would add to that, and drag across the
+                  <kbd>P</kbd> to see what the {landed ? petitioned : <Word w={8} />} petitioned {petitioned === 1 ? 'directive' : 'directives'} would add to that, and drag across the
                   chart to rewind.
                 </>
               ) : counts.wouldHide === 0 ? (
@@ -231,19 +259,28 @@ export function SignalsPage() {
             </p>
 
             <div className="al-below">
-              <SignalTrace
-                signal={shownSignal}
-                following={!picked}
-                activeDirectives={directives.filter((r) => r.status === 'active').length}
-                onOpenDirective={openDirective}
-              />
-              <DirectivesAtWork
-                rows={atWork}
-                selectedId={directiveId}
-                onFocus={setFocusDirectiveId}
-                onSelect={(id) => setDirectiveId(id === directiveId ? null : id)}
-                onOpenDirective={openDirective}
-              />
+              {landed ? (
+                <>
+                  <SignalTrace
+                    signal={shownSignal}
+                    following={!picked}
+                    activeDirectives={directives.filter((r) => r.status === 'active').length}
+                    onOpenDirective={openDirective}
+                  />
+                  <DirectivesAtWork
+                    rows={atWork}
+                    selectedId={directiveId}
+                    onFocus={setFocusDirectiveId}
+                    onSelect={(id) => setDirectiveId(id === directiveId ? null : id)}
+                    onOpenDirective={openDirective}
+                  />
+                </>
+              ) : (
+                <>
+                  <SignalTraceSkeleton />
+                  <DirectivesAtWorkSkeleton />
+                </>
+              )}
             </div>
           </div>
         </div>

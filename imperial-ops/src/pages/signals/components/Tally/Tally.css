@@ -46,6 +46,11 @@
   font-size: 12px;
 }
 
+/* A number's shape is as tall as the number. */
+.al-tally .mn-skel {
+  font-size: inherit;
+}
+
 /* A narrow pane: two by two. */
 @container stream (max-width: 640px) {
   .al-tally {

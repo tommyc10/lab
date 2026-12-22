@@ -19,6 +19,7 @@
  * who can't use the picture. */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Word } from '../../../../components/Skeleton';
 import { useHalloween } from '../../../../hooks/useHalloween';
 import { MINUTE, WINDOW, WINDOW_MINUTES } from '../../data/mockData';
 import { OUTCOME_LABEL } from '../../model/labels';
@@ -481,6 +482,56 @@ export function Waterline({
             </div>
           </div>
         )}
+      </div>
+    </figure>
+  );
+}
+
+/** The chart while its signals are on their way. The words either side of the line and the time
+ *  along the foot need no signals, so they're real; a panel stands where the dots will stack, above
+ *  the line and below it. No line and no dots, so it can't be read as an hour with nothing in it. */
+export function WaterlineSkeleton({ clock }: { clock: () => number }) {
+  const now = clock();
+  const start = now - WINDOW;
+  // Every ten minutes, where the canvas will write them.
+  const ticks: number[] = [];
+  for (let m = Math.ceil(start / (10 * MINUTE)) * 10 * MINUTE; m < now - 4 * MINUTE; m += 10 * MINUTE) ticks.push(m);
+  return (
+    <figure className="al-water" aria-hidden>
+      <div className="al-water-plot">
+        <span className="mn-skel al-water-panel" data-shape="card" data-side="up" />
+        <span className="mn-skel al-water-panel" data-shape="card" data-side="down" />
+        <div className="al-water-label" data-side="up">
+          <span>
+            <i data-kind="hailed" /> Reached an officer{' '}
+            <b>
+              <Word w={15} />
+            </b>
+          </span>
+          <span>
+            <i data-kind="folded" /> Folded into a breach{' '}
+            <b>
+              <Word w={22.5} />
+            </b>
+          </span>
+        </div>
+        <div className="al-water-label" data-side="down">
+          <span>
+            <i data-kind="hidden" /> Hidden by directives{' '}
+            <b>
+              <Word w={22.5} />
+            </b>
+          </span>
+        </div>
+        <div className="al-water-gutter">Incoming</div>
+        <div className="al-water-axis">
+          {ticks.map((m) => (
+            <span key={m} style={{ left: `${((m - start) / WINDOW) * 100}%` }}>
+              {time(m)}
+            </span>
+          ))}
+          <span data-now>Now</span>
+        </div>
       </div>
     </figure>
   );

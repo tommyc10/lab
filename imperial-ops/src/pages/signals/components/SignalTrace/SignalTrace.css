@@ -171,6 +171,24 @@
   color: var(--fg-2);
 }
 
+/* ---------- while it's on its way (SignalTraceSkeleton): a shape where each dot will be ---------- */
+
+.al-trace[data-skeleton] i {
+  width: 7px;
+  height: 7px;
+}
+
+.al-trace[data-skeleton] .al-steps i {
+  position: absolute;
+  top: 7px;
+  left: 3px;
+}
+
+.al-trace[data-skeleton] .al-steps li::before,
+.al-trace[data-skeleton] .al-steps li::after {
+  display: none;
+}
+
 /* A directive's name, as a link to it on the Directives page. */
 .al-directive-link {
   display: inline;

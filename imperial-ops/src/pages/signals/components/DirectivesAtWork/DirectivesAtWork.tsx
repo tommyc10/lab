@@ -4,6 +4,7 @@
  * Point at a directive and its signals light up on the chart. Press it and the feed narrows to them. */
 
 import { ArrowUpRight } from 'lucide-react';
+import { Word, spread } from '../../../../components/Skeleton';
 import { num } from '../../../../lib/format';
 import type { DirectiveAtWork } from '../../model/types';
 import './DirectivesAtWork.css';
@@ -79,6 +80,42 @@ export function DirectivesAtWork({
       ) : (
         <p className="al-note">No signal in this stretch fits a directive.</p>
       )}
+    </section>
+  );
+}
+
+/** How many rows to draw while they're on their way: about as many directives as an hour touches. */
+const SHAPES = 16;
+
+/** The directives while they're on their way: a row each, in the real row's grid. The busiest lead,
+ *  so the bars are drawn shorter down the list; how long each really is, only the signals know. */
+export function DirectivesAtWorkSkeleton() {
+  return (
+    <section className="al-directives" aria-hidden>
+      <h2>
+        Directives at work <span className="mn-subtle">signals that fit each directive</span>
+      </h2>
+      <ul>
+        {Array.from({ length: SHAPES }, (_, i) => (
+          <li key={i}>
+            <div className="al-directive">
+              <span className="mn-skel" data-shape="pill" style={{ width: 6, height: 6 }} />
+              <span className="al-directive-name mn-truncate">
+                <Word w={spread(i, 200, 330)} />
+              </span>
+              <span className="al-directive-count">
+                <Word w={spread(i + 3, 100, 116)} />
+              </span>
+              <span className="al-directive-bar">
+                <i className="mn-skel" style={{ width: `${100 - i * 6}%` }} />
+              </span>
+            </div>
+            <span className="mn-icon-btn">
+              <span className="mn-skel" style={{ width: 10, height: 10 }} />
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

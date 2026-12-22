@@ -78,6 +78,48 @@
   }
 }
 
+/* ---------- while the signals are on their way (WaterlineSkeleton) ----------
+ * The canvas's own measures (Waterline.tsx): 34px clear on top and 30px at the foot, a 64px gutter,
+ * the line 42% of the way down what's between, and 7px either side of it. */
+
+.al-water-plot .al-water-panel {
+  position: absolute;
+  left: 0;
+  right: 64px;
+}
+
+.al-water-panel[data-side='up'] {
+  top: 34px;
+  height: calc((100% - 64px) * 0.42 - 7px);
+}
+
+/* Down to the words at its foot. */
+.al-water-panel[data-side='down'] {
+  top: calc(34px + (100% - 64px) * 0.42 + 7px);
+  bottom: 66px;
+}
+
+.al-water-axis {
+  position: absolute;
+  right: 64px;
+  bottom: 6px;
+  left: 0;
+  height: 14px;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--fg-3);
+}
+
+.al-water-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.al-water-axis [data-now] {
+  left: 100%;
+  color: var(--fg);
+}
+
 /* ---------- the key: a dot drawn exactly as the chart draws it ---------- */
 
 .al i[data-kind] {

@@ -2,7 +2,9 @@
  * checked, and it was hidden, folded or sent to a person. If a petitioned directive fits it, this
  * is where the page says what sanctioning that directive would have done to this exact signal. */
 
+import { Fragment } from 'react';
 import { AlertTriangle, ArrowUpRight } from 'lucide-react';
+import { Word } from '../../../../components/Skeleton';
 import { crewById } from '../../../directives/data/mockData';
 import { statusLabel } from '../../../directives/model/labels';
 import { OUTCOME_LABEL, SEVERITY_LABEL } from '../../model/labels';
@@ -122,6 +124,62 @@ export function SignalTrace({
             )}
           </p>
         </li>
+      </ol>
+    </section>
+  );
+}
+
+/** About how long each step's sentence is, in runs of words, so it wraps where the pane is narrow. */
+const STEPS: { title: string; words: number[] }[] = [
+  { title: 'Received', words: [92, 68, 146] },
+  { title: 'Directives checked', words: [100, 104, 94, 150] },
+  { title: OUTCOME_LABEL.hailed, words: [114, 118, 82, 88] },
+];
+
+/** The signal while it's on its way. With nothing picked it will be the latest to reach an officer,
+ *  so the heading and the three steps are known; what it was and what was said of it are shapes. The
+ *  steps' own dots and line aren't drawn, so it can't be read as a signal that got this far. */
+export function SignalTraceSkeleton() {
+  return (
+    <section className="al-trace" data-skeleton aria-hidden>
+      <h2>
+        Latest to reach an officer
+        <span className="mn-mono mn-subtle">
+          <Word w={72} />
+        </span>
+      </h2>
+      <div className="al-trace-head">
+        <i className="mn-skel" data-shape="pill" />
+        <div>
+          <div className="al-trace-title">
+            <Word w={307} />
+          </div>
+          <div className="al-trace-sub">
+            <Word w={279} />
+          </div>
+        </div>
+      </div>
+      <ol className="al-steps">
+        {STEPS.map(({ title, words }, i) => (
+          <li key={title}>
+            <i className="mn-skel" data-shape="pill" />
+            <div className="al-step-head">
+              <strong>{title}</strong>
+              {i === 0 && (
+                <time className="mn-mono mn-subtle">
+                  <Word w={57.6} />
+                </time>
+              )}
+            </div>
+            <p>
+              {words.map((w, n) => (
+                <Fragment key={n}>
+                  <Word w={w} />{' '}
+                </Fragment>
+              ))}
+            </p>
+          </li>
+        ))}
       </ol>
     </section>
   );
