@@ -13,6 +13,11 @@
   border-radius: 9px;
 }
 
+/* On their way (DirectivesAtWorkSkeleton): nothing to point at. */
+.al-directives[aria-hidden] {
+  pointer-events: none;
+}
+
 .al-directives li + li {
   margin-top: 1px;
 }

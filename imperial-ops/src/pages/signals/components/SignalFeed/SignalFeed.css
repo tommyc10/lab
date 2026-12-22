@@ -82,6 +82,11 @@
   transition: none;
 }
 
+/* A row to come (RowShape): nothing to point at. */
+.al-row[aria-hidden] {
+  pointer-events: none;
+}
+
 .al-row + .al-row {
   margin-top: 1px;
 }
