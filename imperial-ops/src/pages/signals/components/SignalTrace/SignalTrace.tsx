@@ -2,9 +2,8 @@
  * checked, and it was hidden, folded or sent to a person. If a petitioned directive fits it, this
  * is where the page says what sanctioning that directive would have done to this exact signal. */
 
-import { Fragment } from 'react';
 import { AlertTriangle, ArrowUpRight } from 'lucide-react';
-import { Word } from '../../../../components/Skeleton';
+import { Word, Words } from '../../../../components/Skeleton';
 import { crewById } from '../../../directives/data/mockData';
 import { statusLabel } from '../../../directives/model/labels';
 import { OUTCOME_LABEL, SEVERITY_LABEL } from '../../model/labels';
@@ -172,11 +171,7 @@ export function SignalTraceSkeleton() {
               )}
             </div>
             <p>
-              {words.map((w, n) => (
-                <Fragment key={n}>
-                  <Word w={w} />{' '}
-                </Fragment>
-              ))}
+              <Words widths={words} />
             </p>
           </li>
         ))}
