@@ -1,7 +1,13 @@
 /* The two buttons that tuck away the sidebar ( [ ) and the list column ( ] ), so the
- * detail pane gets the room. They sit at the start of the detail pane's header row. */
+ * detail pane gets the room. They sit at the start of the detail pane's header row, so they're
+ * drawn afresh when the pane changes what it is (a skeleton to a directive): the one with the
+ * keyboard's focus passes it on. */
 
+import { useLayoutEffect, useRef } from 'react';
 import { List, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+
+/** Which button had the focus as these went, until the ones taking their place pick it up. */
+let passing = -1;
 
 export function PaneToggles({
   hideSide,
@@ -17,8 +23,20 @@ export function PaneToggles({
   /** What the list column holds on this page, for the button's label. */
   listLabel?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const buttons = [...ref.current!.children] as HTMLElement[];
+    buttons[passing]?.focus({ preventScroll: true });
+    passing = -1;
+    return () => {
+      passing = buttons.indexOf(document.activeElement as HTMLElement);
+      // Only to buttons drawn in the same update.
+      queueMicrotask(() => (passing = -1));
+    };
+  }, []);
+
   return (
-    <div className="mn-pane-toggles">
+    <div className="mn-pane-toggles" ref={ref}>
       <button
         className="mn-icon-btn"
         onClick={onToggleSide}
