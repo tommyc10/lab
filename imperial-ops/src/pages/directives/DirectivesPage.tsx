@@ -25,7 +25,7 @@ import { SuggestionToast } from './components/common/SuggestionToast';
 import { BreachesPanel } from './components/Breaches/BreachesPanel';
 import { BreachView } from './components/Breaches/BreachView';
 import { DirectiveDetail } from './components/DirectiveDetail/DirectiveDetail';
-import { DirectiveSkeleton } from './components/DirectiveDetail/DirectiveSkeleton';
+import { DirectiveSkeleton, OPENS_ON, USUAL } from './components/DirectiveDetail/DirectiveSkeleton';
 import { OvernightBlock, OvernightSkeleton } from './components/DirectiveList/OvernightBlock';
 import { DirectiveList } from './components/DirectiveList/DirectiveList';
 import { UnseenList } from './components/DirectiveList/UnseenList';
@@ -473,7 +473,12 @@ export function DirectivesPage({
 
       <section className="mn-detail" ref={detailRef}>
         {!ready ? (
-          <DirectiveSkeleton id={selectedId} mode={mode} toolbar={toolbar} />
+          <DirectiveSkeleton
+            id={selectedId}
+            drawn={selectedId || view.crewId !== 'all' ? USUAL : OPENS_ON}
+            mode={mode}
+            toolbar={toolbar}
+          />
         ) : selected ? (
           <DirectiveDetail
             directive={selected}

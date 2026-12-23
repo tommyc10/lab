@@ -115,9 +115,9 @@ export function BreachBrowser({
   );
 }
 
-/** The browser while its breaches are on their way: a full page of them. Its search and filters
+/** The browser while its breaches are on their way: `rows` of them, on a page of `pageSize`. Its search and filters
  *  belong to one directive, so they wait with it. */
-export function BreachBrowserSkeleton({ pageSize }: { pageSize: number }) {
+export function BreachBrowserSkeleton({ pageSize, rows }: { pageSize: number; rows: number }) {
   return (
     <div className="mn-inc-browser" aria-hidden inert>
       <label className="mn-search">
@@ -135,7 +135,7 @@ export function BreachBrowserSkeleton({ pageSize }: { pageSize: number }) {
         ))}
       </div>
       <div className="mn-inc-scroll" style={{ '--rows': pageSize } as CSSProperties}>
-        <BreachListSkeleton rows={pageSize} wide={false} />
+        <BreachListSkeleton rows={rows} wide={false} />
       </div>
       <div className="mn-inc-pager">
         <span className="mn-subtle">

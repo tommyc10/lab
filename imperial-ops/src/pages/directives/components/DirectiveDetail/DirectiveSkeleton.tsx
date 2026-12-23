@@ -2,13 +2,13 @@
  * knows. The sections every directive has keep their headings and labels, which are the same whichever
  * lands.
  *
- * What a directive holds varies, so the shapes take the usual size: a petition by the fleet computer
- * (the newest directives are, and the page opens on the newest), with three conditions and nine
- * breaches. What only some directives have is left out: a window, a not-chatter note, a warning. */
+ * What a directive holds varies, so what the pane draws is data (`Drawn`): OPENS_ON for the directive the
+ * page opens on by itself, USUAL for any other. Both are petitions by the fleet computer, as the newest
+ * directives are. */
 
 import type { ReactNode } from 'react';
 import { ShieldCheck } from 'lucide-react';
-import { Word, spread } from '../../../../components/Skeleton';
+import { Word } from '../../../../components/Skeleton';
 import type { PaneMode } from '../../hooks/usePaneMode';
 import { BreachBrowserSkeleton } from '../Breaches/BreachBrowser';
 import { BreachListSkeleton } from '../Breaches/BreachList';
@@ -23,6 +23,58 @@ import './ImpactCard.css';
 import './Petitioner.css';
 import './Stats.css';
 import '../common/WeeklyBars.css';
+
+/** What the pane draws of a directive. Every number is a width in px, but for the breaches. */
+interface Drawn {
+  title: number[];
+  /** Its crew's name, under the title. */
+  crew: number;
+  /** The evidence summary, in pieces that wrap where its own words do. */
+  summary: number[];
+  /** One line of the evidence each, before the crew every directive ends in. */
+  conditions: number[];
+  medianClear: number[];
+  recurrence: number[];
+  created: number[];
+  /** Under the confidence it takes to enforce: a chip in the stats, and a line in the decision card. */
+  low: boolean;
+  /** How many breaches the first page of the full list holds. */
+  breaches: number;
+  /** The reason in its one history entry, the petition. */
+  reason: number[];
+  /** The other directives in its crew. */
+  siblings: number[];
+}
+
+/** The newest directive, which the page opens on when nothing else is asked for. */
+export const OPENS_ON: Drawn = {
+  title: [130, 131, 116, 109],
+  crew: 80,
+  summary: [240, 258, 99, 144, 95],
+  conditions: [278, 158],
+  medianClear: [38],
+  recurrence: [34, 64],
+  created: [16, 28],
+  low: true,
+  breaches: 11,
+  reason: [211, 140],
+  siblings: [298, 272],
+};
+
+/** A directive like most of them. */
+export const USUAL: Drawn = {
+  title: [225, 125, 160],
+  crew: 86,
+  summary: [250, 115, 125, 105, 200],
+  conditions: [250, 190, 220],
+  medianClear: [44],
+  recurrence: [36, 61],
+  created: [45],
+  low: false,
+  breaches: 15,
+  reason: [200, 130, 100],
+  siblings: [260, 235],
+};
 
 /** Several words in a row, so they wrap as the sentence they stand for would. */
 const Words = ({ w }: { w: number[] }) =>
@@ -42,11 +94,13 @@ const ButtonShape = ({ w }: { /** Left out, it shares its row equally. */ w?: nu
 
 export function DirectiveSkeleton({
   id,
+  drawn,
   mode,
   toolbar,
 }: {
   /** The directive the address names, if it names one: all that's known of it. */
   id: string | null;
+  drawn: Drawn;
   mode: PaneMode;
   toolbar: ReactNode;
 }) {
@@ -61,13 +115,13 @@ export function DirectiveSkeleton({
         <FlagButton />
       </div>
       <h2 className="mn-title" aria-hidden>
-        <Words w={[225, 125, 160]} />
+        <Words w={drawn.title} />
       </h2>
       <div className="mn-scope" aria-hidden>
         <ShieldCheck size={14} />
         Scoped to{' '}
         <strong>
-          <Word w={86} />
+          <Word w={drawn.crew} />
         </strong>
         <span className="mn-subtle">
           <Word w={70} />
@@ -82,8 +136,8 @@ export function DirectiveSkeleton({
 
   const evidence = (
     <>
-      <StatsShape />
-      <EvidenceShape />
+      <StatsShape drawn={drawn} />
+      <EvidenceShape drawn={drawn} />
       <section className="mn-sec" aria-hidden>
         <h3>
           Matched breaches per week{' '}
@@ -116,7 +170,7 @@ export function DirectiveSkeleton({
             <Word w={20} />
           </span>
         </h3>
-        <BreachBrowserSkeleton pageSize={15} />
+        <BreachBrowserSkeleton pageSize={15} rows={drawn.breaches} />
       </section>
     ) : (
       <section className="mn-sec" aria-hidden>
@@ -144,7 +198,7 @@ export function DirectiveSkeleton({
           {header}
           {evidence}
           {breaches}
-          <HistoryShape />
+          <HistoryShape drawn={drawn} />
         </div>
         <div className="mn-actionbar" aria-hidden>
           <span className="mn-subtle mn-actionbar-note">Every change needs a written reason</span>
@@ -174,11 +228,11 @@ export function DirectiveSkeleton({
           )}
           <aside className="mn-rail" aria-hidden>
             <div className="mn-rail-card">
-              <DecisionShape />
+              <DecisionShape drawn={drawn} />
             </div>
             <ImpactShape />
-            <HistoryShape />
-            <AlsoInShape />
+            <HistoryShape drawn={drawn} />
+            <AlsoInShape drawn={drawn} />
           </aside>
         </div>
       </div>
@@ -187,7 +241,7 @@ export function DirectiveSkeleton({
 }
 
 /** Stats: the cards and their labels, with the numbers, the meters and the window to come. */
-const StatsShape = () => (
+const StatsShape = ({ drawn }: { drawn: Drawn }) => (
   <div className="mn-stats" aria-hidden>
     {(['Confidence', 'Purity'] as const).map((label) => (
       <div key={label} className="mn-stat">
@@ -196,6 +250,11 @@ const StatsShape = () => (
           <Word w={49} />
         </div>
         <span className="mn-skel" style={{ height: 4, marginTop: 10 }} />
+        {drawn.low && label === 'Confidence' && (
+          <div className="mn-stat-foot">
+            <span className="mn-skel" data-shape="pill" style={{ width: 72, height: 20 }} />
+          </div>
+        )}
       </div>
     ))}
     <div className="mn-stat">
@@ -222,14 +281,14 @@ const StatsShape = () => (
 );
 
 /** Evidence: the summary's two lines, the conditions (every directive ends in its crew), the key facts. */
-const EvidenceShape = () => (
+const EvidenceShape = ({ drawn }: { drawn: Drawn }) => (
   <section className="mn-sec" aria-hidden>
     <h3>Evidence</h3>
     <p className="mn-p">
-      <Words w={[250, 115, 125, 105, 200]} />
+      <Words w={drawn.summary} />
     </p>
     <div className="mn-code">
-      {[250, 190, 220].map((width, i) => (
+      {drawn.conditions.map((width, i) => (
         <div key={i}>
           <span className="mn-code-kw">{i === 0 ? 'where' : '  and'}</span> <Word w={width} />
         </div>
@@ -242,19 +301,19 @@ const EvidenceShape = () => (
       <div>
         <dt>Median clear</dt>
         <dd>
-          <Word w={44} />
+          <Words w={drawn.medianClear} />
         </dd>
       </div>
       <div>
         <dt>Recurrence</dt>
         <dd>
-          <Words w={[36, 61]} />
+          <Words w={drawn.recurrence} />
         </dd>
       </div>
       <div>
         <dt>Created</dt>
         <dd>
-          <Word w={45} />
+          <Words w={drawn.created} />
         </dd>
       </div>
     </dl>
@@ -262,7 +321,7 @@ const EvidenceShape = () => (
 );
 
 /** The decision card: who petitioned it, what it does, and its buttons. */
-const DecisionShape = () => (
+const DecisionShape = ({ drawn }: { drawn: Drawn }) => (
   <div className="mn-decide">
     <div className="mn-petitioner">
       <Disc size={32} />
@@ -283,6 +342,11 @@ const DecisionShape = () => (
       <ButtonShape />
       <ButtonShape />
     </div>
+    {drawn.low && (
+      <p>
+        <Word w={329} />
+      </p>
+    )}
     <p className="mn-decide-foot">Every change needs a written reason.</p>
   </div>
 );
@@ -311,7 +375,7 @@ const ImpactShape = () => (
 );
 
 /** One entry, the petition: what every history starts with. */
-const HistoryShape = () => (
+const HistoryShape = ({ drawn }: { drawn: Drawn }) => (
   <section className="mn-sec" aria-hidden>
     <h3>History</h3>
     <ol className="mn-timeline" data-skeleton>
@@ -328,14 +392,14 @@ const HistoryShape = () => (
           </span>
         </div>
         <p>
-          <Words w={[200, 130, 100]} />
+          <Words w={drawn.reason} />
         </p>
       </li>
     </ol>
   </section>
 );
 
-const AlsoInShape = () => (
+const AlsoInShape = ({ drawn }: { drawn: Drawn }) => (
   <section className="mn-sec">
     <h3>
       <span>
@@ -346,11 +410,11 @@ const AlsoInShape = () => (
       </span>
     </h3>
     <div className="mn-siblings">
-      {[0, 1].map((i) => (
+      {drawn.siblings.map((width, i) => (
         <div key={i} className="mn-sibling">
           <Disc size={6} />
           <span className="mn-truncate">
-            <Word w={spread(i, 230, 290)} />
+            <Word w={width} />
           </span>
           <span className="mn-row-conf">
             <span>
