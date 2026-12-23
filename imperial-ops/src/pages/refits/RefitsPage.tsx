@@ -76,8 +76,13 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
     setSelectedKey(linked?.key ?? null);
     setGroupKey(linked ? categories.of(linked).key : null);
   }
-  /** The refit the address asks for, while it's on its way. */
-  const awaited = landed ? undefined : initialId;
+  /** The refit the address asks for, while it's on its way and hasn't been closed. */
+  const awaited = landed || opened ? undefined : initialId;
+  /** Close the rail. Before its refit lands, that's also not opening it when it does. */
+  const close = () => {
+    setOpened(true);
+    setSelectedKey(null);
+  };
   // Whether the refit showing was picked with the pointer: then its timeline draws itself in.
   // Moved to with J and K, it's simply there.
   const [byPointer, setByPointer] = useState(false);
@@ -188,7 +193,7 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
       ']': () => setHideList((hidden) => !hidden),
       '?': startTour,
       // Esc puts the rail away.
-      ...(selected ? { Escape: () => setSelectedKey(null) } : {}),
+      ...(selected || awaited ? { Escape: close } : {}),
     },
   });
 
@@ -258,7 +263,7 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
           </div>
           {(selected || awaited) && (
             <aside className="cw-rail" aria-label="The picked refit" aria-busy={!landed}>
-              <button className="mn-icon-btn cw-rail-close" onClick={() => setSelectedKey(null)} aria-label="Close" title="Close  Esc">
+              <button className="mn-icon-btn cw-rail-close" onClick={close} aria-label="Close" title="Close  Esc">
                 <X size={15} />
               </button>
               {selected ? (
