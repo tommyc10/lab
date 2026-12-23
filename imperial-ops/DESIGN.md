@@ -875,6 +875,6 @@ the app has drifted from it. Match the scale, not the drift.
   stacking context (`isolation: isolate`, or positioned with a z-index), where they can't
   reach anything else on the page.
 - **No form library, and one loading state.** Sheen (`mn-skel`, see Motion) is the loading
-  state, shipped on the Breaches page. The Tailwind port's `Skeleton` and `useSheen` are the
+  state, on every page that waits. The Tailwind port's `Skeleton` and `useSheen` are the
   same shapes, band and clock. The shadcn port's `Field` and `Skeleton` are styled to fit,
   but nothing has checked its `Skeleton` against the sheen.
