@@ -60,6 +60,12 @@ export function App() {
   else if (booting) signInRoute.current = null;
   const signInTo = signInRoute.current?.query.get('to') || '#/';
   const inApp = !signIn && session;
+  // Whether a page has been shown since the app was opened or signed in to. Home starts with its
+  // sidebar collapsed only when it's the first.
+  const pageShown = useRef(false);
+  useEffect(() => {
+    pageShown.current = inApp;
+  }, [inApp]);
   const handoff = useHandoff(inApp);
   /** Signed in. `from` is where the wave leaves from; none when a cached token answered at once,
    *  before anything was fetched, so the page shows its skeleton as it does on a reload. */
@@ -78,7 +84,7 @@ export function App() {
         {inApp && (
           <div className="mn-stage-layer" ref={handoff.to}>
             {route.page === 'bridge' ? (
-              <BridgePage />
+              <BridgePage startCollapsed={!pageShown.current} />
             ) : route.page === 'breaches' ? (
               // The key gives a link to another breach a fresh page, opened on that breach.
               <BreachesPage key={route.parts[0] ?? ''} initialId={route.parts[0]} />

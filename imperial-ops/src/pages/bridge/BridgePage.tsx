@@ -20,11 +20,16 @@ import { BridgePalette } from './components/Palette/BridgePalette';
 import { SearchGlow } from './components/SearchGlow/SearchGlow';
 import './BridgePage.css';
 
-export function BridgePage() {
+export function BridgePage({
+  startCollapsed,
+}: {
+  /** Start with the sidebar collapsed. Read once, when the page mounts. */
+  startCollapsed: boolean;
+}) {
   const { now } = useSignalStream(); // the live clock, so the greeting moves on if the page is left open
   const counts = useNavCounts();
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [hideSide, setHideSide] = useState(false);
+  const [hideSide, setHideSide] = useState(startCollapsed);
   const [theme, toggleTheme] = useTheme();
   const halloween = useHalloween();
   const rootRef = useRef<HTMLDivElement>(null);

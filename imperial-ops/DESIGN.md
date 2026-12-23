@@ -336,7 +336,8 @@ list away; from the button the grid columns animate over 240ms, from the key the
 **Home** (the Bridge) sits in the middle of an otherwise empty pane: a 32px greeting, the date, a 52px
 search button that opens ⌘K, lit round its edge (see Motion), then every page as a 56px icon tile with its name. Under a name goes the
 sidebar's own count ("8 waiting"), and only when there is one. Nothing on it asks for a decision, and it
-has no charts, cards or art.
+has no charts, cards or art. When the app opens on Home, or a sign-in lands there, the sidebar starts
+collapsed, because the search and the tiles already go everywhere; reached from another page, it starts open.
 
 **A pane** is a flex column with `min-width: 0; min-height: 0`; its scrolling child is
 `flex: 1; min-height: 0; overflow-y: auto`. A scrolling list fades at its edges with a
