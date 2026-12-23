@@ -15,14 +15,13 @@
 
 import { useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
-import { Word, spread } from '../../../../components/Skeleton';
+import { Word, Words, spread } from '../../../../components/Skeleton';
 import { usePlansStore } from '../../hooks/usePlansStore';
 import type { PlanForm } from '../../hooks/usePlanForm';
 import { FATE_TONE, SOFT, fades, planEnd, planLive, planStart, tallyOf, verdictOf, workEnd, workLevel, type Fate, type Tally } from '../../model/plans';
 import type { Refit, RefitPlan as Plan, PlanDispatch } from '../../model/types';
 import { HOUR, UNASSIGNED, crewOf, hourLabel, howLong, inPlace, when } from '../../model/refits';
 import { PlanFormView } from './PlanForm';
-import { Words } from '../Words';
 import './RefitPlan.css';
 
 /** How many dispatches to list before "Show all". */

@@ -8,7 +8,7 @@
 
 import type { ReactNode } from 'react';
 import { ShieldCheck } from 'lucide-react';
-import { Word } from '../../../../components/Skeleton';
+import { Word, Words } from '../../../../components/Skeleton';
 import type { PaneMode } from '../../hooks/usePaneMode';
 import { BreachBrowserSkeleton } from '../Breaches/BreachBrowser';
 import { BreachListSkeleton } from '../Breaches/BreachList';
@@ -76,14 +76,6 @@ export const USUAL: Drawn = {
   siblings: [260, 235],
 };
 
-/** Several words in a row, so they wrap as the sentence they stand for would. */
-const Words = ({ w }: { w: number[] }) =>
-  w.map((width, i) => (
-    <span key={i}>
-      <Word w={width} />{' '}
-    </span>
-  ));
-
 /** A round shape: a dot or an avatar. */
 const Disc = ({ size }: { size: number }) => <span className="mn-skel" data-shape="pill" style={{ width: size, height: size }} />;
 
@@ -115,7 +107,7 @@ export function DirectiveSkeleton({
         <FlagButton />
       </div>
       <h2 className="mn-title" aria-hidden>
-        <Words w={drawn.title} />
+        <Words widths={drawn.title} />
       </h2>
       <div className="mn-scope" aria-hidden>
         <ShieldCheck size={14} />
@@ -264,7 +256,7 @@ const StatsShape = ({ drawn }: { drawn: Drawn }) => (
       </div>
       <div className="mn-stat-foot">
         <span className="mn-subtle">
-          <Words w={[34, 14, 26]} />
+          <Words widths={[34, 14, 26]} />
         </span>
       </div>
     </div>
@@ -285,7 +277,7 @@ const EvidenceShape = ({ drawn }: { drawn: Drawn }) => (
   <section className="mn-sec" aria-hidden>
     <h3>Evidence</h3>
     <p className="mn-p">
-      <Words w={drawn.summary} />
+      <Words widths={drawn.summary} />
     </p>
     <div className="mn-code">
       {drawn.conditions.map((width, i) => (
@@ -301,19 +293,19 @@ const EvidenceShape = ({ drawn }: { drawn: Drawn }) => (
       <div>
         <dt>Median clear</dt>
         <dd>
-          <Words w={drawn.medianClear} />
+          <Words widths={drawn.medianClear} />
         </dd>
       </div>
       <div>
         <dt>Recurrence</dt>
         <dd>
-          <Words w={drawn.recurrence} />
+          <Words widths={drawn.recurrence} />
         </dd>
       </div>
       <div>
         <dt>Created</dt>
         <dd>
-          <Words w={drawn.created} />
+          <Words widths={drawn.created} />
         </dd>
       </div>
     </dl>
@@ -336,7 +328,7 @@ const DecisionShape = ({ drawn }: { drawn: Drawn }) => (
     </div>
     <div className="mn-decide-title">Decision</div>
     <p>
-      <Words w={[200, 130, 120]} />
+      <Words widths={[200, 130, 120]} />
     </p>
     <div className="mn-decide-actions">
       <ButtonShape />
@@ -392,7 +384,7 @@ const HistoryShape = ({ drawn }: { drawn: Drawn }) => (
           </span>
         </div>
         <p>
-          <Words w={drawn.reason} />
+          <Words widths={drawn.reason} />
         </p>
       </li>
     </ol>

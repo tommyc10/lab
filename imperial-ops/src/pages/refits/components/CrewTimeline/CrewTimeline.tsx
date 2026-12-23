@@ -18,13 +18,12 @@
  * same grid (HeadingSkeleton, PlotSkeleton). */
 
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { Word, spread } from '../../../../components/Skeleton';
+import { Word, Words, spread } from '../../../../components/Skeleton';
 import type { Crew } from '../../model/categories';
 import { fades, planEnd, planLive, planStart, withRefit, workEnd } from '../../model/plans';
 import type { Refit, RefitPlan, Range } from '../../model/types';
 import { HOUR, RANGES, dayLabel, endOf, hourLabel, howLong, rangeOf, statusOf, timing, when } from '../../model/refits';
 import { Pager } from '../Pager/Pager';
-import { Words } from '../Words';
 import './CrewTimeline.css';
 
 /** How many refits to a page of the timeline. */

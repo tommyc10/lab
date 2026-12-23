@@ -4,14 +4,13 @@
 
 import { useState, type ReactNode } from 'react';
 import { AlertTriangle } from 'lucide-react';
-import { Word } from '../../../../components/Skeleton';
+import { Word, Words } from '../../../../components/Skeleton';
 import { num } from '../../../../lib/format';
 import type { Refit } from '../../model/types';
 import { HOUR, STATUS_LABEL, UNASSIGNED, crewOf, heldTotal, hourLabel, howLong, overlapping, statusOf, timing, when } from '../../model/refits';
 
 /** How many overlapping refits to list before "and N more". */
 const OTHERS_SHOWN = 5;
-import { Words } from '../Words';
 import './RefitDetail.css';
 
 export function RefitDetail({
