@@ -196,7 +196,7 @@ components:
   command-palette: { width: 620px, top: 16vh, radius: 3xl, material: glass-palette, search: 52px, item: "38px, radius 8px, 14px/500" }
   action-bar: { radius: 3xl, padding: "10px 10px 10px 18px", material: glass, shadow: shadow-float, position: "absolute, 24px from the pane's sides, 80px from its bottom" }
   hold-button: { height: 32px, radius: 8px, fill: "orange 10%", edge: "inset ring orange 45%", fill-on-hold: "orange, revealed left to right over 2s linear" }
-  skeleton: { class: mn-skel, line: "tint, radius xs, cut to the words it stands for", card: "fg 2.5% + inset ring line, radius 2xl", stale: "data-sheen-stale: 55% opacity, takes the band", band: "sheen, 2.4s linear, crosses the window then rests", clock: "useSheen on the page root" }
+  skeleton: { class: mn-skel, line: "tint, radius xs, cut to the words it stands for", word: "a line 0.72em tall, inside the real text element, so the line keeps its height", card: "fg 2.5% + inset ring line, radius 2xl", stale: "data-sheen-stale: 55% opacity, takes the band", band: "sheen, 2.4s linear, crosses the window then rests", clock: "useSheen on the page root" }
 ---
 
 # Imperial Ops design system
@@ -263,7 +263,8 @@ The product is plain CSS. No Tailwind, no CSS-in-JS.
   `src/styles/shell.css`. Command palette: `src/styles/palette.css`. OS preferences:
   `src/styles/accessibility.css`. Every other component keeps its CSS beside its `.tsx`.
 - Each page is self-contained under `src/pages/<page>/` with `model/types.ts` (the
-  contract), `data/mockData.ts` (what the backend replaces), `hooks/` and `components/`.
+  contract), `data/mockData.ts` (what the backend replaces), `hooks/` and `components/`. A new
+  page asks `useFetched` whether its data is here, and draws its skeleton until it is.
 - Tokens are declared on `.mn` and again on `.mn-menu, .mn-palette, .mn-toast, .mn-tour`,
   because those render at the end of `<body>` and would not inherit them otherwise.
 - The theme is `data-mn-theme="light"` on `<html>`; dark is the absence of it.
@@ -546,6 +547,16 @@ colour (what the directive caught, in green); every other series is a grey from 
   entrance, so it looks the same from the keyboard; only the arrival differs (a pointer pick
   rises in over 220ms, a key shows it at once). Reduced motion: the band stops and the shapes
   breathe.
+- **Every page waits this way,** the first time it's opened after a load. What it fetched is then
+  kept, so going back to a page shows it at once (`hooks/useFetched.ts` stands in for the
+  requests while the data is a mock). Whatever doesn't depend on the data is the real thing from the
+  first frame, and works: the sidebar, titles, search, tabs, column heads, section headings that
+  never change, key caps. Only what's fetched is a shape, counts included. Each skeleton lives
+  beside its component and uses that component's own classes, with a `Word` (`components/Skeleton.tsx`)
+  inside the real text element, so changing the layout changes both. Nothing on the page may move
+  when the content lands. Keys that need the data do nothing yet, a linked item stays in the
+  address, and a tour waits for something to point at. The page a sign-in opens was fetched behind its
+  loading screen, so it lands whole.
 - **Theme switch** dissolves through the View Transitions API over 200ms. Turning Halloween
   mode on flickers instead (640ms, two dips); with reduced motion it dissolves.
 
