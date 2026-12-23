@@ -1,13 +1,8 @@
 /* The two buttons that tuck away the sidebar ( [ ) and the list column ( ] ), so the
- * detail pane gets the room. They sit at the start of the detail pane's header row, so they're
- * drawn afresh when the pane changes what it is (a skeleton to a directive): the one with the
- * keyboard's focus passes it on. */
+ * detail pane gets the room. They sit at the start of the detail pane's header row. */
 
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { List, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
-
-/** Which button had the focus as these went, until the ones taking their place pick it up. */
-let passing = -1;
 
 export function PaneToggles({
   hideSide,
@@ -15,6 +10,7 @@ export function PaneToggles({
   onToggleSide,
   onToggleList,
   listLabel = 'Directive list',
+  passFocus,
 }: {
   hideSide: boolean;
   hideList: boolean;
@@ -22,18 +18,22 @@ export function PaneToggles({
   onToggleList: () => void;
   /** What the list column holds on this page, for the button's label. */
   listLabel?: string;
+  /** For a page that draws these afresh when its pane changes what it is (a skeleton to a directive):
+   *  which button had the focus as the old ones went, for the new ones to pick up. The page's own, so
+   *  focus never follows anyone to another page. */
+  passFocus?: RefObject<number>;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
+    if (!passFocus) return;
     const buttons = [...ref.current!.children] as HTMLElement[];
-    buttons[passing]?.focus({ preventScroll: true });
-    passing = -1;
+    buttons[passFocus.current]?.focus({ preventScroll: true });
     return () => {
-      passing = buttons.indexOf(document.activeElement as HTMLElement);
+      passFocus.current = buttons.indexOf(document.activeElement as HTMLElement);
       // Only to buttons drawn in the same update.
-      queueMicrotask(() => (passing = -1));
+      queueMicrotask(() => (passFocus.current = -1));
     };
-  }, []);
+  }, [passFocus]);
 
   return (
     <div className="mn-pane-toggles" ref={ref}>

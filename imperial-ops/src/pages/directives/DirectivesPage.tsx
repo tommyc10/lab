@@ -113,6 +113,7 @@ export function DirectivesPage({
   const [detailRef, mode] = usePaneMode();
   const rootRef = useRef<HTMLDivElement>(null);
   useSheen(rootRef);
+  const passFocus = useRef(-1);
   const searchRef = useRef<HTMLInputElement>(null);
   const breachSearchRef = useRef<HTMLInputElement>(null);
   const tour = useTour(TOUR_STEPS.length, { auto: ready });
@@ -404,6 +405,7 @@ export function DirectivesPage({
 
   const toolbar = (
     <PaneToggles
+      passFocus={passFocus}
       hideSide={hideSide}
       hideList={hideList}
       onToggleSide={() => setHideSide((hidden) => !hidden)}
