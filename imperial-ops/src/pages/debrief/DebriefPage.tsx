@@ -33,11 +33,11 @@ import { Trace } from './components/Replay/Trace';
 import { systemName } from './data/mockData';
 import { EXTRACTS, extractById, directivesFrom, source } from './data/replayData';
 import { useEntrance } from './hooks/useEntrance';
-import { useRun } from './hooks/useRun';
+import { useRun, type Kept } from './hooks/useRun';
 import { useScope } from './hooks/useScope';
 import { snapNextChange } from './hooks/useTween';
 import { expectRun } from './model/expect';
-import { extractSource, runExtract, type Diagnostics as D } from './model/extract';
+import { extractSource, runExtract, type Diagnostics as D, type ExtractReport } from './model/extract';
 import { DEFAULT_LOOKBACK, TODAY, WEEK, dayMonth, plural } from './model/labels';
 import { CHAPTERS, GROUP_BYS, groupDispatches, visibleRows, type ChapterId, type GroupBy } from './model/chapters';
 import { focusWords, narrow, type Focus, type Narrowing } from './model/narrow';
@@ -52,6 +52,9 @@ import './components/Replay/replay.css';
 const EMPTY: Narrowing = { focus: null, life: 'closedByHand', weeks: null, query: '' };
 
 const longDay = (ms: number) => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+const REPLAYS: Kept<Replay> = { last: null };
+const OPENED: Kept<ExtractReport> = { last: null };
 
 /** How long an extract's lists are, which its record says without reading a dispatch. */
 const inRecord = ({ gaps, fields, changed, newRefits }: D) => ({ gaps: gaps.length, fields: fields.length, changed: changed.length, newRefits: newRefits.length });
@@ -83,10 +86,10 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
   const directivesKey = store.map((r) => `${r.id}${r.status[0]}`).join();
   const directives = useMemo(() => directivesFrom(store), [directivesKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const current = useRun(`${systemId}:${weeks}:${directivesKey}`, () => replay(source(directives), { systemId, from: TODAY - weeks * WEEK, to: TODAY }));
+  const current = useRun(REPLAYS, `${systemId}:${weeks}:${directivesKey}`, () => replay(source(directives), { systemId, from: TODAY - weeks * WEEK, to: TODAY }));
   const extract = extractById(extractId)!;
   // The extract opens (and reads) when its view is shown, not before.
-  const past = useRun(`${mode === 'extract' ? 'open' : 'shut'}:${extractId}:${directivesKey}`, () => runExtract(extract, store));
+  const past = useRun(OPENED, `${mode === 'extract' ? 'open' : 'shut'}:${extractId}:${directivesKey}`, () => runExtract(extract, store));
 
   const run = mode === 'replay' ? current : { ...past, next: past.next.replay, shown: past.shown?.replay ?? null };
   const shown: Replay | null = run.shown;

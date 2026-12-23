@@ -25,8 +25,8 @@
  *              shapes in their own layout (JourneySkeleton, StagesSkeleton): as many sections
  *              as the ending says it reached, so what lands fills the shapes it replaces.
  *              Never the journey's line or dot: a waiting journey must not look like one that
- *              stopped. Only the last pick is ever shown: stepping on before a journey
- *              arrives drops it.
+ *              stopped. Only the last pick is ever shown: a journey that arrives after
+ *              stepping on is kept for when it's picked again.
  *
  * Opened by a link, both wait, and the list holds its rows until the journey is in too, so
  * the page lands once.
@@ -41,6 +41,7 @@ import { createPortal } from 'react-dom';
 import { Server } from 'lucide-react';
 import { PaneToggles } from '../../components/PaneToggles';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
+import { useFetched } from '../../hooks/useFetched';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { useSheen } from '../../hooks/useSheen';
 import { NightScene } from '../../components/Halloween/NightScene';
@@ -65,31 +66,24 @@ import './BreachesPage.css';
 const LATEST = 12;
 /** How long after the last keystroke the search is sent. */
 const SEARCH_WAIT = 220;
-/** How long the list's rows take to arrive, the latest few or a search's. Fake, like the data:
- * it stands in for the request, so the waiting state can be seen. */
-const LIST_WAIT = 600;
-/** How long a breach's journey takes to arrive once it's picked. Fake, like the data: it
- * stands in for the request, so the waiting state can be seen. */
-const STORY_WAIT = 700;
+/** How long a search's rows take to arrive. Fake, like the data: it stands in for the request,
+ * so the waiting state can be seen. */
+const FOUND_WAIT = 600;
 
 export function BreachesPage({ initialId }: { /** Open on this breach (a link from another page). */ initialId?: string }) {
   const directives = useDirectivesStore((s) => s.directives);
   const lives = useMemo(() => lifecycles(directives), [directives]);
   const [selectedId, setSelectedId] = useState<string | null>(initialId ?? null);
   const [query, setQuery] = useState('');
-  // The latest few, fetched once when the page opens. Opened by a link, they wait for the
-  // linked journey too, so the list and the pane land together.
-  const [listReady, setListReady] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setListReady(true), initialId ? STORY_WAIT : LIST_WAIT);
-    return () => clearTimeout(timer);
-  }, []);
+  // The latest few. Opened by a link, the linked journey is asked for with them, so the list and
+  // the pane land together.
+  const listReady = useFetched('breaches');
   // The search that has been answered. It trails what's typed, the way a request does: sent
   // a moment after the last keystroke, then answered. Clearing it goes straight back to the
   // latest few, which are already here.
   const [asked, setAsked] = useState('');
   useEffect(() => {
-    const timer = setTimeout(() => setAsked(query.trim()), query.trim() ? SEARCH_WAIT + LIST_WAIT : 0);
+    const timer = setTimeout(() => setAsked(query.trim()), query.trim() ? SEARCH_WAIT + FOUND_WAIT : 0);
     return () => clearTimeout(timer);
   }, [query]);
   // How the breach on screen was opened. The pointer (or a link) plays its journey; the
@@ -120,15 +114,9 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
     });
   }, [lives, asked, listReady]);
 
-  // The journeys that have arrived. One fetched once shows at once when it's picked again.
-  const [fetched, setFetched] = useState<ReadonlySet<string>>(() => new Set());
-  const waiting = selectedId !== null && !fetched.has(selectedId);
-  // A new pick clears the timer, so a journey that arrives late is never shown.
-  useEffect(() => {
-    if (!waiting) return;
-    const timer = setTimeout(() => setFetched((ids) => new Set(ids).add(selectedId)), STORY_WAIT);
-    return () => clearTimeout(timer);
-  }, [selectedId, waiting]);
+  // The picked breach's journey. One fetched once shows at once when it's picked again.
+  const storyReady = useFetched(selectedId ? `breach/${selectedId}` : null);
+  const waiting = selectedId !== null && !storyReady;
 
   // The breach on the page is fetched by its number, so it doesn't have to be in the list.
   // With none picked, or a number that doesn't exist, the pane is empty.
@@ -166,6 +154,7 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
   const jump = (station: StationId) => document.getElementById(`ic-${station}`)?.scrollIntoView({ block: 'start' });
 
   const startTour = () => {
+    if (!listReady || waiting) return; // nothing to point at yet
     setHideSide(false);
     setHideList(false);
     setPaletteOpen(false);

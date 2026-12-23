@@ -9,7 +9,7 @@
 
 import { useEffect, useRef } from 'react';
 import { Toaster } from 'sonner';
-import { navigate, parse, useRoute, type PageId } from './lib/route';
+import { navigate, parse, useRoute, type PageId, type Route } from './lib/route';
 import { ClearancePage } from './pages/clearance/ClearancePage';
 import { SignalsPage } from './pages/signals/SignalsPage';
 import { RefitsPage } from './pages/refits/RefitsPage';
@@ -32,9 +32,13 @@ import { pinFromParam } from './pages/directives/hooks/usePinnedCrews';
 
 const TITLE: Record<PageId, string> = { bridge: 'Bridge', login: 'Sign in', directives: 'Directives', debrief: 'Debrief', projection: 'Projections', signals: 'Signals', refits: 'Refits', breaches: 'Breaches', clearance: 'Clearance' };
 
-/** What each page fetches, besides the sidebar's counts. The Bridge only has those, and Breaches and
- *  Debrief keep their own waits. */
-const FETCHES: Partial<Record<PageId, Fetch>> = { signals: 'signals', refits: 'refits', directives: 'directives', clearance: 'clearance', projection: 'projection' };
+/** What an address fetches: the sidebar's counts, the page's own (the Bridge has none), and a linked
+ *  breach's journey. */
+const fetches = ({ page, parts }: Pick<Route, 'page' | 'parts'>): Fetch[] => [
+  'counts',
+  ...(page === 'bridge' || page === 'login' ? [] : [page]),
+  ...(page === 'breaches' && parts[0] ? [`breach/${parts[0]}` as const] : []),
+];
 
 export function App() {
   const route = useRoute();
@@ -60,8 +64,7 @@ export function App() {
   /** Signed in. `from` is where the wave leaves from; none when a cached token answered at once,
    *  before anything was fetched, so the page shows its skeleton as it does on a reload. */
   const signedIn = (from: HTMLElement | null, to?: string) => {
-    const opens = FETCHES[to ? parse(to).page : route.page];
-    if (from) land('counts', ...(opens ? [opens] : []));
+    if (from) land(...fetches(to ? parse(to) : route));
     startSession(USER.email);
     if (from) handoff.start(from);
     if (to) navigate(to);
