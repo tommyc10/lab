@@ -71,7 +71,7 @@ export function Start({ n }: { n: (id: string) => string }) {
           <a
             key={path.title}
             href={path.href}
-            className="surface-card group flex flex-col gap-2 p-4 transition-colors duration-150 hover:bg-l4"
+            className="rounded-2xl bg-l3 inset-shadow-edge inset-ring inset-ring-line group flex flex-col gap-2 p-4 transition-colors duration-150 hover:bg-l4"
           >
             <path.icon className="size-4 text-fg-3 transition-colors duration-150 group-hover:text-fg" />
             <div className="type-section">{path.title}</div>

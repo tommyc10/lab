@@ -50,6 +50,7 @@ colors:
       glass-toast: "rgba(28,28,28,0.88)" # toast: blur 20px
       glass-edge: "rgba(255,255,255,0.07)" # lit top edge on glass
       card-edge: "rgba(255,255,255,0.03)" # lit top edge on cards
+      card: "linear-gradient(to bottom right, l3/l4 mixed evenly 30%, l2 70%)" # a card's fill: lit from the top left, fading into the page
       tint: "rgba(255,255,255,0.06)" # hover wash, key caps, empty tracks
       tint-2: "rgba(255,255,255,0.07)" # menu highlight, meter track
       sheen: "rgba(255,255,255,0.13)" # the band of light that crosses a waiting page
@@ -74,7 +75,7 @@ colors:
     text: { fg: "#171717", fg-2: "#525252", fg-3: "#737373", row-name: "#262626" }
     status: { green: "#1f9d55", amber: "#d4940f", orange: "#c2570c", red: "#d42a31", orange-wash: "rgba(194,87,12,0.07)", red-wash: "rgba(212,42,49,0.06)", danger-fg: "#c8232a", red-text: "#9f1d22", red-strong: "#7f1116", orange-strong: "#9a3f07" }
     accent: { primary: "#171717", primary-fg: "#ffffff", primary-hover: "#333333" }
-    material: { chip: "#ffffff", shadow-chip: "0 1px 2px rgba(0,0,0,0.05)", glass: "rgba(255,255,255,0.8)", glass-menu: "rgba(255,255,255,0.88)", glass-palette: "rgba(255,255,255,0.6)", glass-toast: "rgba(255,255,255,0.9)", glass-edge: "rgba(255,255,255,0.9)", card-edge: "rgba(255,255,255,0.8)", tint: "rgba(0,0,0,0.04)", tint-2: "rgba(0,0,0,0.05)", sheen: "rgba(255,255,255,0.85)", well: "rgba(255,255,255,0.9)", well-2: "rgba(0,0,0,0.025)", scrim: "rgba(0,0,0,0.08)", overlay: "rgba(0,0,0,0.2)" }
+    material: { chip: "#ffffff", shadow-chip: "0 1px 2px rgba(0,0,0,0.05)", glass: "rgba(255,255,255,0.8)", glass-menu: "rgba(255,255,255,0.88)", glass-palette: "rgba(255,255,255,0.6)", glass-toast: "rgba(255,255,255,0.9)", glass-edge: "rgba(255,255,255,0.9)", card-edge: "rgba(255,255,255,0.8)", card: "l3, flat", tint: "rgba(0,0,0,0.04)", tint-2: "rgba(0,0,0,0.05)", sheen: "rgba(255,255,255,0.85)", well: "rgba(255,255,255,0.9)", well-2: "rgba(0,0,0,0.025)", scrim: "rgba(0,0,0,0.08)", overlay: "rgba(0,0,0,0.2)" }
     focus: { focus-ring: "rgba(0,0,0,0.4)", focus-glow: "rgba(0,0,0,0.05)", selection: "rgba(0,0,0,0.12)" }
     chart: { tone-1: "#171717", tone-2: "#737373", tone-3: "#b0b0b0", tone-4: "#dedede" }
 
@@ -183,7 +184,7 @@ components:
   textarea: { radius: xl, padding: "10px 12px", fill: well, edge: "inset ring line-2", invalid: "inset ring red 60%" }
   list-row: { radius: lg, padding: "10px 10px 10px 12px", gap: 12px, hover: l3, selected: "l4 fill, inset ring line" }
   nav-item: { height: 32px, radius: md, text: fg-2, hover: "l3, fg", active: "l4, fg, weight 500" }
-  card: { radius: 2xl, padding: "14px 16px", fill: l3, elevation: card }
+  card: { radius: 2xl, padding: "14px 16px", fill: card, elevation: card }
   stat-card: { label: "12px/500 fg-3", value: stat, meter: "4px track tint-2, fill fg" }
   metric-well: { radius: lg, min-height: 40px, elevation: well, cell: "4px 14px, divider line" }
   callout: { radius: xl, padding: "11px 14px", fill: red-wash, edge: "inset ring red 20%", text: red-text }
@@ -240,7 +241,9 @@ If you remember nothing else, these eight produce something that belongs.
    (hover). To lift something, step up one rung.
 3. **Edges are white at 7 to 18% opacity,** drawn as a 1px *inset* `box-shadow`, so they
    work on every rung and take no space.
-4. **Cards catch light on their top edge.** A second inset shadow, 1px tall at 3% white.
+4. **Cards catch light from the top left.** The fill (`card`) starts half a rung above `l3` and
+   fades into the page by the far corner; a second inset shadow, 1px tall at 3% white, lights
+   the top edge. In light, the fill is flat.
 5. **Anything floating is glass.** A see-through tint, a blur of what is behind, a brighter
    top edge, a ring and one big soft shadow.
 6. **Text has three tones.** `fg`, `fg-2`, `fg-3`. Emphasis is weight (500 or 600), never a
@@ -362,11 +365,14 @@ There are five materials. Pick by what the thing *is*, not how you want it to lo
 | Material | Recipe | Used for |
 | --- | --- | --- |
 | Flat | A ladder rung, a 1px `line` border between panes | Sidebar, list pane, detail pane |
-| Card | `l3` + lit top edge + inset ring `line` | Stat cards, panels, tables |
+| Card | `card` + lit top edge + inset ring `line` | Stat cards, panels, tables |
 | Well | `well-2` (fields: `well`) + inset ring `line` | Metric strips, segmented tracks, text fields |
 | Raised | `l4` + inset ring `line` | Selected rows, active tabs, the everyday button |
 | Glass | tint + `backdrop-filter` + lit top edge + ring `line-2` + drop shadow | Action bar, menus, palette, toasts |
 
+- **The fade is for cards you read.** Things you press (Home's tiles, fields, badges) stay flat
+  `l3`, so their hover can fade up a rung: a gradient can't transition to a colour.
+  So does a chart panel while it shows its table, whose sticky header needs a solid fill.
 - **Only floating things get a drop shadow.** Nothing that sits on the page has one.
 - **Glass gets thinner as blur gets heavier:** the palette is the thinnest tint (60%) with
   the heaviest blur (40px, saturate 1.8); menus are 86% with 16px.
@@ -707,7 +713,7 @@ No chart library. Bars are divs, lines are SVG, everything is drawn with the sam
 - `prefers-reduced-motion` removes movement.
 - Status is never colour alone: there is always a word, an icon or a shape change.
 - Measured contrast in dark: `fg` on `l2` 16.3:1, `fg-2` on `l2` 7.5:1, `fg-3` on `l2`
-  4.0:1 and on a card 3.8:1. See Known gaps.
+  4.0:1 and on a card 3.7:1 at its lightest. See Known gaps.
 
 ## Halloween mode
 
@@ -866,7 +872,7 @@ the app has drifted from it. Match the scale, not the drift.
   search box) use `--chip` and `--shadow-chip`, defined for light only in `theme.css` and
   matching the port's `chip`. Dark has no chip: the same things are `l4` with a `line` ring.
   The dialog's dim is `--overlay`, in both themes.
-- **`fg-3` on dark surfaces is 4.0:1** (3.8:1 on a card), under the 4.5:1 that WCAG AA asks
+- **`fg-3` on dark surfaces is 4.0:1** (3.7:1 on a card's lit corner), under the 4.5:1 that WCAG AA asks
   of small text. It is used for labels and meta, never for sentences; `prefers-contrast:
   more` lifts it to `#9a9a9a` (about 6.8:1). Do not use `fg-3` for anything an officer must read to do their duty.
 - **`primary-hover` is the only hover with its own token.** Every other hover is a rung.
