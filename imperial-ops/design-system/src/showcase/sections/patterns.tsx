@@ -298,7 +298,7 @@ export function DoAndDont({ n }: { n: string }) {
       />
       <DoDont
         rule="Edges, not shadows, for things on the page"
-        why="A card sits on the page: one rung up, a hairline ring, a lit top edge. Drop shadows are reserved for things that float, which is what makes floating things read as floating."
+        why="A card sits on the page: one rung up, lit from the top left, a hairline ring, a lit top edge. Drop shadows are reserved for things that float, which is what makes floating things read as floating."
         doThis={
           <Card className="w-64"><CardTitle>Evidence</CardTitle><div className="mt-2 text-sm text-fg-2">Pre-charge warnings appear on every firing sequence.</div></Card>
         }

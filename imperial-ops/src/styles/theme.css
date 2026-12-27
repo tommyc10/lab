@@ -38,6 +38,7 @@
   --glass-toast: rgba(28, 28, 28, 0.88);
   --glass-edge: rgba(255, 255, 255, 0.07);
   --card-edge: rgba(255, 255, 255, 0.03);
+  --card: linear-gradient(to bottom right, color-mix(in srgb, var(--l3), var(--l4)) 30%, var(--l2) 70%); /* a card's fill: lit from the top left, fading into the page */
   --shadow-float: 0 20px 48px rgba(0, 0, 0, 0.55);
   --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.5);
   --shadow-palette: 0 24px 64px rgba(0, 0, 0, 0.6);
@@ -117,6 +118,7 @@
   --glass-toast: rgba(255, 255, 255, 0.9);
   --glass-edge: rgba(255, 255, 255, 0.9);
   --card-edge: rgba(255, 255, 255, 0.8);
+  --card: var(--l3);
   --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
   --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
   --shadow-palette: 0 24px 64px rgba(0, 0, 0, 0.16);

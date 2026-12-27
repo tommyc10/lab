@@ -455,7 +455,7 @@ export function DataDisplay({ n }: { n: string }) {
         </Example>
       </Entry>
 
-      <Entry title="Card, lead card and code block" desc="A card is a rung up from the page with a hairline ring and a lit top edge. The lead card is the one important card on a page: stronger ring, rounder corners.">
+      <Entry title="Card, lead card and code block" desc="A card is a rung up from the page, lit from the top left, with a hairline ring and a lit top edge. The lead card is the one important card on a page: stronger ring, rounder corners.">
         <Example className="items-start">
           <Card lead className="flex w-80 flex-col gap-3">
             <CardTitle>Sanction this directive</CardTitle>

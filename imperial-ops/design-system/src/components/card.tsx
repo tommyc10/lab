@@ -1,4 +1,4 @@
-/* A card sits on the page: one rung up (l3), a hairline inset ring, a lit top edge.
+/* A card sits on the page: one rung up, lit from the top left, a hairline inset ring, a lit top edge.
  * No drop shadow. `lead` is the one important card on a page: stronger ring, rounder. */
 import * as React from "react"
 

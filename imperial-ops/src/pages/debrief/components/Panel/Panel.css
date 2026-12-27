@@ -8,10 +8,15 @@
   min-height: 0;
   padding: 12px 14px 14px;
   border-radius: 12px;
-  background: var(--l3);
+  background: var(--card);
   box-shadow:
     inset 0 1px 0 var(--card-edge),
     inset 0 0 0 1px var(--line);
+}
+
+/* A table's sticky header needs a solid fill, which would show as a strip across the fade. */
+.ol-panel:has(.ol-table) {
+  background: var(--l3);
 }
 
 .ol-panel-head {

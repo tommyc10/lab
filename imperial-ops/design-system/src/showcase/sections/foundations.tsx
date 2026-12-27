@@ -272,7 +272,7 @@ export function Materials({ n }: { n: string }) {
         <div className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-5">
           {[
             ["Flat", "bg-l1", "A ladder rung and a 1px border between panes.", "bg-l1 border-r"],
-            ["Card", "surface-card", "A rung up, a hairline ring, a lit top edge.", "surface-card"],
+            ["Card", "surface-card", "A rung up, lit from the top left, a hairline ring, a lit top edge.", "surface-card"],
             ["Well", "surface-well", "Darker than what it sits in. Tracks, fields, metric strips.", "surface-well"],
             ["Raised", "surface-raised rounded-lg", "One more rung, with a ring. Selected rows, active tabs.", "surface-raised"],
           ].map(([name, cls, what, code]) => (

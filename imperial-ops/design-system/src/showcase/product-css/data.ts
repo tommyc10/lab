@@ -51,24 +51,24 @@ export const RECIPES = {
     {
       name: "Card",
       use: "Stat cards, tables, panels",
-      preview: "<div style=\"width:100%;min-height:38px;border-radius:10px;background:var(--l3);padding: 14px 16px; border-radius: 12px; background: var(--l3); box-shadow: inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--line);\"></div>",
+      preview: "<div style=\"width:100%;min-height:38px;border-radius:10px;background:var(--l3);padding: 14px 16px; border-radius: 12px; background: var(--card); box-shadow: inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--line);\"></div>",
       css: `padding: 14px 16px;
 border-radius: 12px;
-background: var(--l3);
+background: var(--card);
 box-shadow: inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--line);`,
-      tailwind: "rounded-xl bg-[#161616] px-4 py-3.5 inset-shadow-[0_1px_0_rgba(255,255,255,0.03)] inset-ring inset-ring-[rgba(255,255,255,0.07)]",
-      theme: "rounded-2xl bg-l3 px-4 py-3.5 inset-shadow-edge inset-ring inset-ring-line",
+      tailwind: "rounded-xl bg-linear-to-br from-[#191919] from-30% to-[#101010] to-70% px-4 py-3.5 inset-shadow-[0_1px_0_rgba(255,255,255,0.03)] inset-ring inset-ring-[rgba(255,255,255,0.07)]",
+      theme: "rounded-2xl [background:var(--card)] px-4 py-3.5 inset-shadow-edge inset-ring inset-ring-line",
     },
     {
       name: "Lead card",
       use: "The one important card on a page",
-      preview: "<div style=\"width:100%;min-height:38px;border-radius:10px;background:var(--l3);padding: 20px; border-radius: 14px; background: var(--l3); box-shadow: inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--line-2);\"></div>",
+      preview: "<div style=\"width:100%;min-height:38px;border-radius:10px;background:var(--l3);padding: 20px; border-radius: 14px; background: var(--card); box-shadow: inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--line-2);\"></div>",
       css: `padding: 20px;
 border-radius: 14px;
-background: var(--l3);
+background: var(--card);
 box-shadow: inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--line-2);`,
-      tailwind: "rounded-[14px] bg-[#161616] p-5 inset-shadow-[0_1px_0_rgba(255,255,255,0.03)] inset-ring inset-ring-[rgba(255,255,255,0.11)]",
-      theme: "rounded-3xl bg-l3 p-5 inset-shadow-edge inset-ring inset-ring-line-2",
+      tailwind: "rounded-[14px] bg-linear-to-br from-[#191919] from-30% to-[#101010] to-70% p-5 inset-shadow-[0_1px_0_rgba(255,255,255,0.03)] inset-ring inset-ring-[rgba(255,255,255,0.11)]",
+      theme: "rounded-3xl [background:var(--card)] p-5 inset-shadow-edge inset-ring inset-ring-line-2",
     },
     {
       name: "Well",
@@ -1003,7 +1003,7 @@ export const SURFACES: Lesson = {
 .demo-card {
   padding: 14px 16px;
   border-radius: 12px;
-  background: var(--l3);
+  background: var(--card); /* lit from the top left, fading into the page */
   box-shadow:
     inset 0 1px 0 var(--card-edge), /* 1px highlight on the top edge */
     inset 0 0 0 1px var(--line);    /* the ring */
@@ -1919,7 +1919,7 @@ export const COMPONENTS: Lesson = {
 .mn-stat {
   padding: 14px 16px;
   border-radius: 12px;
-  background: var(--l3);
+  background: var(--card);
   box-shadow:
     inset 0 1px 0 var(--card-edge),
     inset 0 0 0 1px var(--line);
@@ -2681,8 +2681,8 @@ export const BUILD: Lesson = {
   border-radius: 12px;
 
   /* 2. SURFACE: pick a rung.
-     card: var(--l3)   raised: var(--l4)   well: var(--well-2) */
-  background: var(--l3);
+     card: var(--card)   raised: var(--l4)   well: var(--well-2) */
+  background: var(--card);
 
   /* 3. EDGE: top highlight + ring.
      For a well or raised control, delete the first line. */
@@ -2737,7 +2737,7 @@ export const BUILD: Lesson = {
           rows: [
             [
               "A card",
-              "<code>background: var(--l3)</code> · <code>border-radius: 12px</code> · <code>box-shadow: inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--line)</code>",
+              "<code>background: var(--card)</code> · <code>border-radius: 12px</code> · <code>box-shadow: inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--line)</code>",
             ],
             [
               "A sunken area or input",

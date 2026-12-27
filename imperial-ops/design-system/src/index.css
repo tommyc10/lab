@@ -84,6 +84,7 @@
   --glass-toast: rgba(255, 255, 255, 0.9);
   --glass-edge: rgba(255, 255, 255, 0.9);
   --card-edge: rgba(255, 255, 255, 0.8);
+  --card: var(--l3); /* a card's fill: flat in light */
   /* washes and wells */
   --tint: rgba(0, 0, 0, 0.04);
   --tint-2: rgba(0, 0, 0, 0.05);
@@ -153,6 +154,7 @@
   --glass-toast: rgba(28, 28, 28, 0.88);
   --glass-edge: rgba(255, 255, 255, 0.07); /* lit top edge on glass */
   --card-edge: rgba(255, 255, 255, 0.03); /* lit top edge on cards */
+  --card: linear-gradient(to bottom right, color-mix(in srgb, var(--l3), var(--l4)) 30%, var(--l2) 70%); /* lit from the top left, fading into the page */
   --tint: rgba(255, 255, 255, 0.06); /* hover wash, key caps, empty tracks */
   --tint-2: rgba(255, 255, 255, 0.07);
   --well: rgba(0, 0, 0, 0.35); /* sunken: text fields */
@@ -379,13 +381,16 @@
    classes you could write out yourself; @apply saves the typing.
    ========================================================================== */
 
-/* Sits on the page: a rung up, a hairline ring, a lit top edge. No drop shadow. */
+/* Sits on the page: a rung up, lit from the top left, a hairline ring, a lit top edge. No drop
+   shadow. `background`, not bg-*, because --card is a gradient in dark and a colour in light. */
 @utility surface-card {
-  @apply rounded-2xl bg-l3 inset-shadow-edge inset-ring inset-ring-line;
+  @apply rounded-2xl inset-shadow-edge inset-ring inset-ring-line;
+  background: var(--card);
 }
 /* The one important card on a page: stronger ring, rounder. */
 @utility surface-lead {
-  @apply rounded-3xl bg-l3 inset-shadow-edge inset-ring inset-ring-line-2;
+  @apply rounded-3xl inset-shadow-edge inset-ring inset-ring-line-2;
+  background: var(--card);
 }
 /* Sunken: darker than what it sits in. Metric strips, tracks, fields. */
 @utility surface-well {
