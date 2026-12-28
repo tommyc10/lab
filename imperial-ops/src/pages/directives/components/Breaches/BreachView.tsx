@@ -31,6 +31,7 @@ const EXIT_MS = 150;
 export function BreachView({
   directive,
   breach,
+  among,
   onOpen,
   onStep,
   onAction,
@@ -39,6 +40,8 @@ export function BreachView({
 }: {
   directive: Directive;
   breach: RelatedBreach;
+  /** The list it was opened from, which Previous and Next walk. */
+  among: RelatedBreach[];
   /** Open another breach in its place (the "also on this device" rows). */
   onOpen: (breach: RelatedBreach) => void;
   /** Move to the next (1) or previous (-1) of the directive's breaches, without closing. */
@@ -56,8 +59,8 @@ export function BreachView({
   );
   const { events } = detail;
   const verdict = verdictFor(breach, directive.status === 'active' ? 'hides' : 'would hide');
-  // Where it sits among the directive's sample; -1 for one opened from "also on this device".
-  const position = directive.related.findIndex((i) => i.id === breach.id);
+  // Where it sits in that list; -1 for one opened from "also on this device".
+  const position = among.findIndex((i) => i.id === breach.id);
 
   // Open as a modal when it appears. Closing it before it's removed hands focus back to the row.
   // Focus starts on Close, not on Sanction: a stray Enter shouldn't begin a decision.
@@ -108,11 +111,11 @@ export function BreachView({
           <button className="mn-icon-btn" onClick={() => onStep(-1)} disabled={position <= 0} aria-label="Previous breach" title="Previous (K)">
             <ChevronLeft size={15} />
           </button>
-          <span>{position === -1 ? 'Same device' : `${position + 1} of ${directive.related.length}`}</span>
+          <span>{position === -1 ? 'Same device' : `${position + 1} of ${among.length}`}</span>
           <button
             className="mn-icon-btn"
             onClick={() => onStep(1)}
-            disabled={position === directive.related.length - 1}
+            disabled={position === among.length - 1}
             aria-label="Next breach"
             title="Next (J)"
           >

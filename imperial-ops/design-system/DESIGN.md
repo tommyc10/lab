@@ -564,6 +564,13 @@ colour (what the directive caught, in green); every other series is a grey from 
   when the content lands. Keys that need the data do nothing yet, a linked item stays in the
   address, and a tour waits for something to point at. The page a sign-in opens was fetched behind its
   loading screen, so it lands whole.
+- **Turning to a page that's fetched** (a directive's breaches; `BreachPage.tsx`, `usePageTurn.ts`) is
+  answered by the pager at once. The old rows sit back to 35% for 120ms, so a quick answer never
+  flashes shapes; then shapes, as many as will land. The band starts at the table's left edge
+  (`startSheen`), not on the page's beat, because nothing else on the page is waiting and a short
+  wait would often miss it. Each row's shapes then fade into its words from the top down, 14ms
+  apart, over by 320ms; from the keyboard the rows are just there. The box stays a full page tall
+  throughout, so the pager never moves. Going back is instant.
 - **Theme switch** dissolves through the View Transitions API over 200ms. Turning Halloween
   mode on flickers instead (640ms, two dips); with reduced motion it dissolves.
 
@@ -661,6 +668,11 @@ is (`pages/login/`, `lib/session.ts`).
 
 **Empty and waiting.** An empty list says what would appear here and how to get it, in
 `fg-3`, centred, with no illustration. Waiting states say what is being computed.
+
+**Failed to load.** Said where the content would have been, in its own box at its own size: an
+orange icon ("not your doing"), what didn't load ("Couldn’t load page 3."), what to do ("Check
+your connection and try again.") in `fg-2`, and a secondary "Try again". The rest of the page,
+the pager included, keeps working. Never a toast: it would go while the gap stayed.
 
 **Tours.** `?` starts a guided tour: the page dims and blurs, a spotlight glides between
 real elements (320ms, in-out), and a glass card explains each one.

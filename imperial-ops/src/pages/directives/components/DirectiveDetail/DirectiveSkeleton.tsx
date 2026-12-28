@@ -11,7 +11,7 @@ import { ShieldCheck } from 'lucide-react';
 import { Word, Words } from '../../../../components/Skeleton';
 import type { PaneMode } from '../../hooks/usePaneMode';
 import { BreachBrowserSkeleton } from '../Breaches/BreachBrowser';
-import { BreachListSkeleton } from '../Breaches/BreachList';
+import { RelatedBreachesSkeleton } from '../Breaches/RelatedBreaches';
 import { FlagButton } from './ChatterNote';
 // Its boxes are the real sections' own.
 import './AlsoInCrew.css';
@@ -172,7 +172,7 @@ export function DirectiveSkeleton({
             <Word w={60} />
           </span>
         </h3>
-        <BreachListSkeleton rows={9} wide={wide} />
+        <RelatedBreachesSkeleton wide={wide} />
       </section>
     );
 

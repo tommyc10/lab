@@ -17,7 +17,7 @@ import { ActionButtons } from '../common/ActionButtons';
 import { WeeklyBars } from '../common/WeeklyBars';
 import { Composer } from '../Composer/Composer';
 import { BreachBrowser } from '../Breaches/BreachBrowser';
-import { BreachList } from '../Breaches/BreachList';
+import { RelatedBreaches } from '../Breaches/RelatedBreaches';
 import { AlsoInCrew } from './AlsoInCrew';
 import { DecisionCard, type Landed } from './DecisionCard';
 import { Evidence } from './Evidence';
@@ -135,7 +135,7 @@ export function DirectiveDetail({
             View all {directive.breachCount}
           </button>
         </h3>
-        <BreachList breaches={directive.related} wide={wide} onOpen={onOpenBreach} />
+        <RelatedBreaches key={directive.id} directive={directive} wide={wide} onOpen={onOpenBreach} />
       </section>
     );
 

@@ -1,0 +1,101 @@
+/* A page of breaches, the shapes that wait for the next one, and the message if it doesn't come. */
+
+/* Rows and shapes share one cell, so one fades into the other in place. */
+.mn-inc-page {
+  display: grid;
+  min-height: 100%;
+  outline: none; /* focused only from code, after Try again */
+}
+
+.mn-inc-page > * {
+  display: grid;
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* Asked for: the old rows sit back at once, before there's anything to show in their place. */
+.mn-inc-page li:not(.mn-breaches-head) {
+  transition: opacity 120ms ease;
+}
+
+.mn-inc-page[data-phase='asked'] li:not(.mn-breaches-head) {
+  opacity: 0.35;
+}
+
+/* The shapes take over from where the dimmed rows left off. */
+.mn-inc-shapes li:not(.mn-breaches-head) {
+  animation: mn-shapes-in 160ms ease backwards;
+}
+
+@keyframes mn-shapes-in {
+  from {
+    opacity: 0.35;
+  }
+}
+
+/* Landing: from the top row down, each row's shapes go as its words come. Only opacity, so nothing
+ * moves. A long page's rows past the tenth land together. */
+.mn-inc-page[data-phase='landing'] li:not(.mn-breaches-head) {
+  animation: mn-row-land 180ms ease both;
+  animation-delay: calc(min(var(--i), 10) * 14ms);
+}
+
+.mn-inc-page[data-phase='landing'] .mn-inc-shapes li:not(.mn-breaches-head) {
+  animation-name: mn-row-go;
+}
+
+/* Over the rows now, so only the shapes themselves are drawn. */
+.mn-inc-page[data-phase='landing'] .mn-inc-shapes {
+  pointer-events: none;
+}
+
+.mn-inc-page[data-phase='landing'] .mn-inc-shapes .mn-breaches {
+  background: none;
+  box-shadow: none;
+}
+
+.mn-inc-page[data-phase='landing'] .mn-inc-shapes .mn-breaches-head {
+  visibility: hidden;
+}
+
+@keyframes mn-row-land {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mn-row-go {
+  to {
+    opacity: 0;
+  }
+}
+
+/* It didn't come: said in the table's own box. Orange is "not your doing, wait or retry". */
+.mn-inc-failed {
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.mn-inc-failed > svg {
+  color: var(--orange);
+}
+
+.mn-inc-failed p {
+  margin: 0;
+  color: var(--fg-2);
+}
+
+.mn-inc-failed strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.mn-inc-failed .mn-btn {
+  padding: 0 14px;
+}

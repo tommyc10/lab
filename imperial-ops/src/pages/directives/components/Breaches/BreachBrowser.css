@@ -17,6 +17,7 @@
 
 /* In the panel the list fills the space that's left and scrolls inside it. */
 .mn-inc-scroll {
+  position: relative; /* keeps its screen-reader line inside it */
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -27,6 +28,11 @@
 .mn-sec .mn-inc-scroll {
   flex: none;
   height: calc(var(--rows) * 39px + 7px);
+}
+
+/* The wide table's column heads take another 31px. */
+.mn-sec .mn-inc-scroll[data-wide] {
+  height: calc(var(--rows) * 39px + 38px);
 }
 
 /* The table keeps the full height when the page isn't full. */

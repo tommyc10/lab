@@ -16,7 +16,7 @@
  *
  * Data flows down as props; changes come back up as callbacks (onSelect, onAction…). */
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { toast } from 'sonner';
 import { CommandPalette } from './components/CommandPalette/CommandPalette';
@@ -42,7 +42,7 @@ import { navigate } from '../../lib/route';
 import { TOUR_STEPS } from '../../../tours/directives';
 import { Tour } from '../../../tours/Tour';
 import { tourMode, useTour } from '../../../tours/useTour';
-import { CURRENT_USER, crewById } from './data/mockData';
+import { CURRENT_USER, allBreaches, crewById } from './data/mockData';
 import { MORNING_RUNS, REFRESH_NIGHTS, SUGGESTIONS } from './data/overnightData';
 import { useDecision } from './hooks/useDecision';
 import { usePaneMode } from './hooks/usePaneMode';
@@ -169,12 +169,14 @@ export function DirectivesPage({
     setOpened(null);
     setFlagging(false);
   }, [selectedId]);
+  // What Previous and Next walk: every breach a directive matched, or the sample a suggestion shows.
+  const among = useMemo(() => (selected ? allBreaches(selected) : (owner?.related ?? [])), [selected, owner]);
   const openBreach = (breach: RelatedBreach) => owner && setOpened({ directiveId: owner.id, breach });
   /** With a breach open, move to the next or previous of the directive's breaches in its place. */
   const stepBreach = (by: number) => {
     if (!owner || !breach) return;
-    const at = Math.max(0, owner.related.findIndex((i) => i.id === breach.id));
-    openBreach(owner.related[Math.min(owner.related.length - 1, Math.max(0, at + by))]);
+    const at = Math.max(0, among.findIndex((i) => i.id === breach.id));
+    openBreach(among[Math.min(among.length - 1, Math.max(0, at + by))]);
   };
 
   // What the block, or the Unseen tab, draws: its open suggestions, plus one on its way out,
@@ -533,6 +535,7 @@ export function DirectivesPage({
         <BreachView
           directive={owner}
           breach={breach}
+          among={among}
           onOpen={openBreach}
           onStep={stepBreach}
           onAction={(action) => act(action, 'pointer')}
