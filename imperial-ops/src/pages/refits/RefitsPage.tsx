@@ -39,6 +39,7 @@ import { navigate } from '../../lib/route';
 import { REFITS_TOUR } from '../../../tours/refits';
 import { Tour } from '../../../tours/Tour';
 import { tourMode, useTour } from '../../../tours/useTour';
+import { startsNarrow } from '../../lib/window';
 import { CrewList } from './components/CrewList/CrewList';
 import { CrewTimeline } from './components/CrewTimeline/CrewTimeline';
 import { RefitsPalette } from './components/Palette/RefitsPalette';
@@ -89,7 +90,7 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
   const [byPointer, setByPointer] = useState(false);
   const [query, setQuery] = useState('');
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [hideSide, setHideSide] = useState(false);
+  const [hideSide, setHideSide] = useState(startsNarrow);
   const [hideList, setHideList] = useState(false);
   const [theme, toggleTheme] = useTheme();
   const searchRef = useRef<HTMLInputElement>(null);

@@ -2,7 +2,7 @@
  * where nobody set a crew), with how many are in place and late in each. The ones with
  * something late lead. Pick one and the detail pane draws its refits (see CrewTimeline).
  *
- * It's the same frame as every other page's list column: title, search, rows, keys. While the
+ * It's the same frame as every other page's list column: title, search, rows. While the
  * refits are on their way, what a category is and the rows are shapes (RowShape). */
 
 import type { RefObject } from 'react';

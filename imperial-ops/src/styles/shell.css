@@ -6,7 +6,7 @@
 .mn {
   --mn-list-w: 380px;
   display: grid;
-  grid-template-columns: 240px var(--mn-list-w) 1fr;
+  grid-template-columns: 240px min(var(--mn-list-w), 42vw) 1fr;
   height: 100vh;
   background: var(--page);
   overflow: hidden;
@@ -54,7 +54,7 @@
 }
 
 .mn[data-hide-side] {
-  grid-template-columns: 0px var(--mn-list-w) 1fr;
+  grid-template-columns: 0px min(var(--mn-list-w), 42vw) 1fr;
 }
 
 .mn[data-hide-list] {

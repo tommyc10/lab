@@ -2,7 +2,7 @@
  * in yet. Search finds people by name or email, and also by what they can see: "reactor"
  * lists everyone who can see Reactor Core, which is the question a commander is usually asking.
  *
- * It's the same frame as every other page's list column: title, search, tabs, rows, keys. While the
+ * It's the same frame as every other page's list column: title, search, tabs, rows. While the
  * people are on their way, the counts and the rows are shapes; the rest is already itself. */
 
 import type { RefObject } from 'react';

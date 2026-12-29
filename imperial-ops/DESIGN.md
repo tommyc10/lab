@@ -256,7 +256,8 @@ right. The list fades at its edges (8px top, 16px bottom) and starts 8px down, c
 
 **The detail pane** has 40px at the sides, 24px when narrow. It is a container, and layouts
 answer to *its* width, not the window's: below 760px things stack, above 980px a second
-column may appear, and Directives moves the decision into a rail on the right.
+column may appear, and Directives moves the decision into a rail on the right. In a window under
+1100px a page starts with its sidebar tucked away, and the list never takes more than 42% of it.
 
 **Spacing** is 4, 8, 12, 16, 24 or 40. Down the page: 4 between a name and its detail, 12
 between rows, 24 between groups, 40 between sections.

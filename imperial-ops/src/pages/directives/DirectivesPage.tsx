@@ -42,6 +42,7 @@ import { navigate } from '../../lib/route';
 import { TOUR_STEPS } from '../../../tours/directives';
 import { Tour } from '../../../tours/Tour';
 import { tourMode, useTour } from '../../../tours/useTour';
+import { startsNarrow } from '../../lib/window';
 import { CURRENT_USER, allBreaches, crewById } from './data/mockData';
 import { MORNING_RUNS, REFRESH_NIGHTS, SUGGESTIONS } from './data/overnightData';
 import { useDecision } from './hooks/useDecision';
@@ -105,7 +106,7 @@ export function DirectivesPage({
   const [breachesOpen, setBreachesOpen] = useState(false);
   // The breach that's open, and the directive it was opened from.
   const [opened, setOpened] = useState<{ directiveId: string; breach: RelatedBreach } | null>(null);
-  const [hideSide, setHideSide] = useState(false);
+  const [hideSide, setHideSide] = useState(startsNarrow);
   const [hideList, setHideList] = useState(false);
   // Keyboard-opened decisions appear instantly; pointer-opened ones animate in.
   const [composerVia, setComposerVia] = useState<'key' | 'pointer'>('pointer');

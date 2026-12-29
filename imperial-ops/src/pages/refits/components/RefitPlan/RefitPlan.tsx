@@ -5,7 +5,7 @@
  * section says what happens to those dispatches now:
  *
  *   no plan   they page as usual, and how many have so far. The one white button: Plan
- *             refit (M), which opens the form in place of the section.
+ *             refit, which opens the form in place of the section.
  *   a plan    what it does, in one sentence; who set it and why; its tally; and every dispatch
  *             filed against the refit with what the plan made of it. A held one can be sent
  *             to the queue early. If the work outruns the plan, it says so: new dispatches page

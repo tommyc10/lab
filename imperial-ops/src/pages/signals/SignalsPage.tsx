@@ -32,6 +32,7 @@ import { navigate } from '../../lib/route';
 import { SIGNALS_TOUR } from '../../../tours/signals';
 import { Tour } from '../../../tours/Tour';
 import { tourMode, useTour } from '../../../tours/useTour';
+import { startsNarrow } from '../../lib/window';
 import { useDirectivesStore } from '../directives/hooks/useDirectivesStore';
 import { SignalFeed } from './components/SignalFeed/SignalFeed';
 import { SignalTrace, SignalTraceSkeleton } from './components/SignalTrace/SignalTrace';
@@ -61,7 +62,7 @@ export function SignalsPage() {
   const [directiveId, setDirectiveId] = useState<string | null>(null);
   const [focusDirectiveId, setFocusDirectiveId] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [hideSide, setHideSide] = useState(false);
+  const [hideSide, setHideSide] = useState(startsNarrow);
   const [hideList, setHideList] = useState(false);
   const [theme, toggleTheme] = useTheme();
   const searchRef = useRef<HTMLInputElement>(null);

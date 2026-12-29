@@ -22,6 +22,7 @@ import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { useSheen } from '../../hooks/useSheen';
 import { useTheme } from '../../hooks/useTheme';
 import { navigate } from '../../lib/route';
+import { startsNarrow } from '../../lib/window';
 import { useDirectivesStore } from '../directives/hooks/useDirectivesStore';
 import { AnalysisPalette } from './components/Palette/AnalysisPalette';
 import { Diagnostics, DiagnosticsSkeleton } from './components/Replay/Diagnostics';
@@ -69,7 +70,7 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
   const [dockOpen, setDockOpen] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [hideSide, setHideSide] = useState(false);
+  const [hideSide, setHideSide] = useState(startsNarrow);
   const [chapter, setChapter] = useState<ChapterId>('verdict');
   const [groupBy, setGroupBy] = useState<GroupBy>('verdict');
   const [chosen, setChosen] = useState<Record<string, boolean>>({});

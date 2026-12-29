@@ -85,3 +85,10 @@
     display: none;
   }
 }
+
+@container analysis-bar (max-width: 820px) {
+  .ol-bar {
+    gap: 8px;
+    padding: 0 12px;
+  }
+}

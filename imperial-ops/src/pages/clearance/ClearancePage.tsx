@@ -28,6 +28,7 @@ import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { useSheen } from '../../hooks/useSheen';
 import { useTheme } from '../../hooks/useTheme';
 import { navigate } from '../../lib/route';
+import { startsNarrow } from '../../lib/window';
 import { ClearanceToast } from './components/common/ClearanceToast';
 import { ChangeBar } from './components/common/ChangeBar';
 import { blocks, checkAll } from './components/Summon/EmailField';
@@ -61,7 +62,7 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
   const [via, setVia] = useState<'key' | 'pointer'>('key');
   const [arrived, setArrived] = useState<Set<string>>(() => new Set());
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [hideSide, setHideSide] = useState(false);
+  const [hideSide, setHideSide] = useState(startsNarrow);
   const [hideList, setHideList] = useState(false);
   const [theme, toggleTheme] = useTheme();
   const rootRef = useRef<HTMLDivElement>(null);

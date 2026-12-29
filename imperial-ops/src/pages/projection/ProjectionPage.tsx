@@ -27,6 +27,7 @@ import { useSheen } from '../../hooks/useSheen';
 import { useTheme } from '../../hooks/useTheme';
 import { num, pct } from '../../lib/format';
 import { navigate } from '../../lib/route';
+import { startsNarrow } from '../../lib/window';
 import { AnalysisPalette } from '../debrief/components/Palette/AnalysisPalette';
 import { Panel } from '../debrief/components/Panel/Panel';
 import { TopBar } from '../debrief/components/TopBar/TopBar';
@@ -110,7 +111,7 @@ export function ProjectionPage({
   const [ahead, setAhead] = useState<Ahead>('predictions');
   const [flash, setFlash] = useState<string | null>(arrivedOn);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [hideSide, setHideSide] = useState(false);
+  const [hideSide, setHideSide] = useState(startsNarrow);
   const [theme, toggleTheme] = useTheme();
   const listRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);

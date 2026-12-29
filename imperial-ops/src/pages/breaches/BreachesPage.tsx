@@ -51,6 +51,7 @@ import { navigate } from '../../lib/route';
 import { BREACHES_TOUR } from '../../../tours/breaches';
 import { Tour } from '../../../tours/Tour';
 import { tourMode, useTour } from '../../../tours/useTour';
+import { startsNarrow } from '../../lib/window';
 import { crewById } from '../directives/data/mockData';
 import { useDirectivesStore } from '../directives/hooks/useDirectivesStore';
 import { BreachSearch } from './components/BreachSearch/BreachSearch';
@@ -93,7 +94,7 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
   const [via, setVia] = useState<'pointer' | 'key'>('pointer');
   const [replay, setReplay] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [hideSide, setHideSide] = useState(false);
+  const [hideSide, setHideSide] = useState(startsNarrow);
   const [hideList, setHideList] = useState(false);
   const [theme, toggleTheme] = useTheme();
   const halloween = useHalloween();
