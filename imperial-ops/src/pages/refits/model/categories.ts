@@ -65,6 +65,5 @@ export function crewsOf(refits: Refit[], now: number, categories: Categories): C
   return each.length > 1 ? [summary(EVERY, refits), ...each] : each;
 }
 
-/** The picked category if the search has left it. Otherwise the first real one: the one that most needs a look. */
-export const crewFor = (crews: Crew[], picked: string | null) =>
-  crews.find((g) => g.category.key === picked) ?? crews.find((g) => g.category !== EVERY) ?? crews[0];
+/** The picked category if the search has left it. Otherwise the first: every refit, when there's more than one category. */
+export const crewFor = (crews: Crew[], picked: string | null) => crews.find((g) => g.category.key === picked) ?? crews[0];

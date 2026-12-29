@@ -83,7 +83,7 @@ export function IdentLoading({ identCase, toTitle, onSignedIn }: { identCase: Id
               </>
             ) : (
               <>
-                Continue with Imperial Ident <kbd>↵</kbd>
+                Continue with Imperial Ident
               </>
             )}
           </button>

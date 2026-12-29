@@ -43,7 +43,7 @@ import { CrewList } from './components/CrewList/CrewList';
 import { CrewTimeline } from './components/CrewTimeline/CrewTimeline';
 import { RefitsPalette } from './components/Palette/RefitsPalette';
 import { RefitDetail, RefitDetailSkeleton } from './components/RefitDetail/RefitDetail';
-import { RefitLanes, RefitLanesSkeleton } from './components/RefitLanes/RefitLanes';
+import { RefitLanes } from './components/RefitLanes/RefitLanes';
 import { RefitsBar } from './components/RefitsBar/RefitsBar';
 import { RefitPlan, RefitPlanSkeleton } from './components/RefitPlan/RefitPlan';
 import { SAMPLES } from './data/mockData';
@@ -60,7 +60,8 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
   const landed = useFetched('refits');
   // The prototype's clock is frozen. In the real app this is the time now, refreshed every minute.
   const now = NOW.getTime();
-  // Prototype only: two made-up estates, to see the page with neat data and with a real feed's shape.
+  // Prototype only: two made-up estates, to see the page with neat data and with a real
+  // feed's shape. Switched from ⌘K.
   const [sample, setSample] = useState<Sample>(() => (sessionStorage.getItem('mn-refits-sample') === 'busy' ? 'busy' : 'tidy'));
   const refits = useMemo(() => (landed ? sortRefits(SAMPLES[sample], now) : []), [landed, sample, now]);
   const categories = useMemo(() => categorise(refits), [refits]);
@@ -97,7 +98,7 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
   const mainRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   useSheen(rootRef);
-  const tour = useTour(REFITS_TOUR.length, { auto: false, seenKey: 'mn-refits-tour-seen' });
+  const tour = useTour(REFITS_TOUR.length);
   // The order the timeline is showing the refits in, for J and K (it reports its own).
   const order = useRef<string[]>([]);
   const onOrder = useCallback((keys: string[]) => {
@@ -191,7 +192,6 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
       '/': () => searchRef.current?.focus(),
       '[': () => setHideSide((hidden) => !hidden),
       ']': () => setHideList((hidden) => !hidden),
-      '?': startTour,
       // Esc puts the rail away.
       ...(selected || awaited ? { Escape: close } : {}),
     },
@@ -203,7 +203,6 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
         hidden={hideSide}
         page="refits"
         onOpenPalette={() => setPaletteOpen(true)}
-        onStartTour={startTour}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
@@ -237,22 +236,14 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
             />
           }
           now={now}
-          sample={sample}
-          onSample={(next) => {
-            sessionStorage.setItem('mn-refits-sample', next);
-            setSample(next);
-            setSelectedKey(null);
-            setGroupKey(null);
-            setQuery('');
-          }}
         />
 
         {/* The timeline, and beside it the rail, which is only there while a refit is picked. */}
         <div className="cw-frame" data-rail={selected || awaited ? true : undefined}>
           <div className="cw-frame-main" ref={mainRef}>
             <CrewTimeline
-              // A crew has one or two refits in place at a time; a linked one tends to have company.
-              loading={landed ? null : { lanes: awaited ? 2 : 1 }}
+              // Every refit has a handful of lanes; a linked one's crew has one or two.
+              loading={landed ? null : { lanes: awaited ? 2 : 5 }}
               crew={crew}
               now={now}
               selectedKey={selected?.key ?? null}
@@ -269,14 +260,12 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
               {selected ? (
                 <RefitDetail
                   refit={selected}
-                  all={refits}
                   now={now}
-                  onSelect={select}
                   timeline={<RefitLanes refit={selected} all={refits} now={now} categories={categories} onSelect={select} animate={byPointer} />}
                   plan={<RefitPlan refit={selected} plan={plan} dispatches={dispatches} now={now} form={form} />}
                 />
               ) : (
-                awaited && <RefitDetailSkeleton id={awaited} timeline={<RefitLanesSkeleton />} plan={<RefitPlanSkeleton />} />
+                awaited && <RefitDetailSkeleton id={awaited} plan={<RefitPlanSkeleton />} />
               )}
             </aside>
           )}
@@ -293,6 +282,15 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
         theme={theme}
         onToggleTheme={toggleTheme}
         onStartTour={startTour}
+        busy={sample === 'busy'}
+        onToggleSample={() => {
+          const next = sample === 'busy' ? 'tidy' : 'busy';
+          sessionStorage.setItem('mn-refits-sample', next);
+          setSample(next);
+          setSelectedKey(null);
+          setGroupKey(null);
+          setQuery('');
+        }}
         planFor={plannable ? selected : null}
         onPlan={() => startPlan('key')}
       />

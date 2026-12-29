@@ -17,8 +17,8 @@ Demo sign-in: `ops@imperial.ops` / `hold-the-line`.
 | Page | Key | What it's for |
 |---|---|---|
 | Bridge | `G` `H` | A greeting, search, and a way into every page |
-| Breaches | `G` `B` | Every breach's journey, checkpoint by checkpoint |
-| Signals | `G` `S` | The live stream of signals, and what became of each one |
+| Breaches | `G` `B` | The newest open breach, and every breach's journey, checkpoint by checkpoint |
+| Signals | `G` `S` | How many signals reached an officer, and what became of each one |
 | Refits | `G` `F` | Planned work allowed to be chatty, crew by crew; late ones turn orange |
 | Directives | `G` `D` | Standing orders that silence chatter, and petitions waiting for a decision |
 | Debrief | `G` `E` | Today's directives and refits replayed over past dispatches |
@@ -26,7 +26,8 @@ Demo sign-in: `ops@imperial.ops` / `hold-the-line`.
 | Clearance | `G` `C` | Who's been summoned aboard, and what each of them can see |
 
 On Directives: `S` sanctions, `X` denies, `E` enforces, `R` rescinds. Every decision needs a
-reason. `⌘K` jumps anywhere, and `?` starts a page's tour.
+reason. `⌘K` jumps anywhere, takes a page's tour and switches the sample data, and `?` lists
+every shortcut.
 
 ## Glossary
 
@@ -48,6 +49,6 @@ reason. `⌘K` jumps anywhere, and `?` starts a page's tour.
 
 - `DESIGN.md` is the contract for how it looks and behaves. Read it before changing any UI.
 - `src/pages/<page>/` holds each page, self-contained.
-- `design-system/` is the same system rebuilt in Tailwind v4, with a lesson beside every idea
+- `design-system/` is the same system rebuilt in Tailwind v4, every piece live on one page
   (`cd design-system && npm install && npm run dev`).
 - `tours/` holds the guided tours.

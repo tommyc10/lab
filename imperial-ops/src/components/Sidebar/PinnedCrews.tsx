@@ -18,19 +18,16 @@ import './PinnedCrews.css';
 export function PinnedCrews({
   activePin,
   onPin,
-  hint,
 }: {
   /** The crew the page is filtered to, if it's one of the pins. */
   activePin?: Pin | null;
   /** The Directives page filters itself; without this, a pin opens the Directives page. */
   onPin?: (pin: Pin) => void;
-  /** Say how to pin when there are none (on the Directives page, where the picker is). */
-  hint?: boolean;
 }) {
   const directives = useDirectivesStore((s) => s.directives);
   const [pins] = usePinnedCrews();
   const landed = useFetched('counts');
-  if (!pins.length && !hint) return null;
+  if (!pins.length) return null;
 
   const counts = { crew: crewCounts(directives, 'crew'), division: crewCounts(directives, 'division') };
   const find = (by: GroupBy, id: string) => counts[by].find((c) => c.crew.id === id);
@@ -41,7 +38,6 @@ export function PinnedCrews({
       <div className="mn-nav-label" id="mn-nav-pinned">
         Pinned
       </div>
-      {pins.length === 0 && <div className="mn-pins-empty">Pin a crew from the filter beside “Directives” to keep it here.</div>}
       <div className="mn-crews" aria-busy={!landed}>
         {pins.map((pin, i) => {
           const active = (activePin && samePin(activePin, pin)) || undefined;

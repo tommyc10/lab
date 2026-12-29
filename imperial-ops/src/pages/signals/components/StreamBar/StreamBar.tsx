@@ -72,7 +72,6 @@ export function StreamBar({
         <span className="al-long">
           {waiting ? <Word w={8} /> : petitionedCount} petitioned {petitionedCount === 1 ? 'directive' : 'directives'}
         </span>
-        <kbd>P</kbd>
       </button>
 
       <button
@@ -84,7 +83,6 @@ export function StreamBar({
       >
         {live ? <Pause size={13} /> : <Play size={13} />}
         <span className="al-long">{live ? 'Pause' : 'Go live'}</span>
-        <kbd>Space</kbd>
       </button>
     </div>
   );

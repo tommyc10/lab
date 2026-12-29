@@ -24,12 +24,9 @@ export function DirectivesAtWork({
   onSelect: (directiveId: string) => void;
   onOpenDirective: (directiveId: string) => void;
 }) {
-  const max = Math.max(1, ...rows.map((row) => row.count));
   return (
     <section className="al-directives" data-tour="al-directives">
-      <h2>
-        Directives at work <span className="mn-subtle">signals that fit each directive</span>
-      </h2>
+      <h2>Directives at work</h2>
       {rows.length ? (
         <ul onPointerLeave={() => onFocus(null)}>
           {rows.map(({ directive, count, hailed }) => {
@@ -63,12 +60,6 @@ export function DirectivesAtWork({
                       </>
                     )}
                   </span>
-                  {/* One thin bar per directive, on a shared scale. A petitioned directive's is hollow, and the
-                      part that hailed someone is red. */}
-                  <span className="al-directive-bar" aria-hidden>
-                    <span style={{ width: `${((count - (active ? 0 : hailed)) / max) * 100}%` }} />
-                    {!active && hailed > 0 && <span data-hailed style={{ width: `${(hailed / max) * 100}%` }} />}
-                  </span>
                 </button>
                 <button className="mn-icon-btn" onClick={() => onOpenDirective(directive.id)} aria-label={`Open ${directive.id}`} title="Open the directive">
                   <ArrowUpRight size={14} />
@@ -87,14 +78,11 @@ export function DirectivesAtWork({
 /** How many rows to draw while they're on their way: about as many directives as an hour touches. */
 const SHAPES = 16;
 
-/** The directives while they're on their way: a row each, in the real row's grid. The busiest lead,
- *  so the bars are drawn shorter down the list; how long each really is, only the signals know. */
+/** The directives while they're on their way: a row each, in the real row's grid. */
 export function DirectivesAtWorkSkeleton() {
   return (
     <section className="al-directives" aria-hidden>
-      <h2>
-        Directives at work <span className="mn-subtle">signals that fit each directive</span>
-      </h2>
+      <h2>Directives at work</h2>
       <ul>
         {Array.from({ length: SHAPES }, (_, i) => (
           <li key={i}>
@@ -105,9 +93,6 @@ export function DirectivesAtWorkSkeleton() {
               </span>
               <span className="al-directive-count">
                 <Word w={spread(i + 3, 100, 116)} />
-              </span>
-              <span className="al-directive-bar">
-                <i className="mn-skel" style={{ width: `${100 - i * 6}%` }} />
               </span>
             </div>
             <span className="mn-icon-btn">

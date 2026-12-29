@@ -62,7 +62,6 @@ export function SuggestionRow({
         <span className="mn-row-conf" data-low={isLowConfidence(directive) || undefined}>
           {pct(suggestion.confidence)}
         </span>
-        <span className="mn-subtle">{match.matched.length} inc</span>
       </div>
     </div>
   );

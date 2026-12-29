@@ -7,7 +7,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 24px;
   padding: 24px 16px;
   overflow: auto;
 }
@@ -28,11 +28,9 @@
   width: 100%;
   max-width: 360px;
   padding: 24px;
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow:
-    inset 0 1px 0 var(--card-edge),
-    inset 0 0 0 1px var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--line);
   transition:
     opacity 220ms var(--ease-out),
     transform 220ms var(--ease-out),
@@ -50,8 +48,8 @@
 .lg-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-bottom: 24px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -60,30 +58,30 @@
   margin: 0;
   font-size: 20px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 28px;
   letter-spacing: -0.02em;
 }
 
 .lg-lead {
-  margin: 4px 0 20px;
-  color: var(--fg-2);
+  margin: 4px 0 24px;
+  color: var(--muted);
   text-wrap: pretty;
 }
 
 .lg-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .lg-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .lg-field label {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -92,23 +90,23 @@
   height: 34px;
   padding: 0 12px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 10px;
   outline: 0;
-  background: var(--well);
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  font-size: 13px;
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-size: 14px;
   transition:
     box-shadow 150ms ease,
     opacity 150ms ease;
 }
 
 .lg-input::placeholder {
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .lg-input:focus-visible {
   box-shadow:
-    inset 0 0 0 1px var(--line-3),
+    inset 0 0 0 1px var(--line-strong),
     0 0 0 3px var(--focus-glow);
 }
 
@@ -126,7 +124,7 @@
 }
 
 .lg-pass .lg-input {
-  padding-right: 38px;
+  padding-right: 40px;
 }
 
 .lg-reveal {
@@ -143,17 +141,15 @@
 .lg-err {
   margin: 0;
   font-size: 12px;
-  color: var(--danger-fg);
+  color: var(--red);
 }
 
 /* A failure from the system, above the fields: red for "you got it wrong", orange for
  * "not your doing, wait or retry". */
 .lg-note {
   display: flex;
-  gap: 10px;
-  padding: 11px 14px;
-  border-radius: 10px;
-  font-size: 13px;
+  gap: 12px;
+  font-size: 14px;
   transition:
     opacity 200ms var(--ease-out),
     transform 200ms var(--ease-out);
@@ -168,16 +164,12 @@
   margin-top: 2px;
 }
 
-.lg-note[data-status='red'] {
-  background: var(--red-wash);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 20%, transparent);
-  color: var(--red-text);
+.lg-note[data-status='red'] svg {
+  color: var(--red);
 }
 
-.lg-note[data-status='orange'] {
-  background: var(--orange-wash);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--orange) 20%, transparent);
-  color: var(--orange-strong);
+.lg-note[data-status='orange'] svg {
+  color: var(--orange);
 }
 
 @starting-style {
@@ -191,7 +183,7 @@
   justify-content: center;
   width: 100%;
   margin-top: 4px;
-  padding: 0 14px;
+  padding: 0 16px;
 }
 
 .lg-submit[data-status='submitting'] {
@@ -216,14 +208,14 @@
   margin: 0;
   max-width: 360px;
   font-size: 12px;
-  line-height: 1.7;
-  color: var(--fg-3);
+  line-height: var(--leading);
+  color: var(--muted);
   text-align: center;
 }
 
 .lg-demo code {
   font-family: 'Geist Mono Variable', ui-monospace, monospace;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .lg-sr {
@@ -242,7 +234,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   opacity: 0;
   animation: lg-load-in 300ms var(--ease-out) 400ms forwards;
 }
@@ -267,27 +259,27 @@
   width: 56px;
   height: 56px;
   margin-bottom: 12px;
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--primary);
   color: var(--primary-fg);
 }
 
 .lg-load-name {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 .lg-load-status {
   min-height: 20px;
-  color: var(--fg-2);
-  font-size: 13px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 /* Who the provider said this is, once it has said. */
 .lg-load-who {
   min-height: 18px;
-  color: var(--fg-3);
+  color: var(--muted);
   font-size: 12px;
   opacity: 0;
   transition: opacity 200ms var(--ease-out);
@@ -316,7 +308,7 @@
 
 .lg-fine {
   margin: 12px 0 0;
-  color: var(--fg-2);
+  color: var(--muted);
   font-size: 12px;
   text-align: center;
   text-wrap: pretty;
@@ -328,10 +320,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   padding: 12px;
-  border-radius: 9px;
-  background: var(--well);
+  border-radius: 10px;
+  background: var(--page);
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
@@ -342,9 +334,9 @@
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: var(--avatar);
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  color: var(--fg-2);
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 600;
 }
@@ -356,7 +348,7 @@
 
 .lg-who-sub {
   overflow: hidden;
-  color: var(--fg-3);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 400;
   text-overflow: ellipsis;
@@ -373,12 +365,12 @@
   justify-content: center;
   gap: 4px;
   width: 100%;
-  margin-top: 10px;
-  padding: 6px;
+  margin-top: 12px;
+  padding: 8px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   background: transparent;
-  color: var(--fg-3);
+  color: var(--muted);
   font-size: 12px;
 }
 
@@ -389,7 +381,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .lg-other:not(:disabled):hover {
-    color: var(--fg-2);
+    color: var(--text);
   }
 }
 

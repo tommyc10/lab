@@ -60,8 +60,8 @@ export const TOUR_STEPS: DirectiveTourStep[] = [
     title: 'Read the numbers first',
     body: (
       <>
-        Confidence is how sure the engine is. Purity is how many matches were truly chatter. Referred counts real
-        breaches the directive would have hidden, and you want that at zero.
+        Confidence is how sure the engine is. Purity is how many matches were truly chatter. Real breaches counts
+        the ones the directive would have hidden, and you want that at zero.
       </>
     ),
   },
@@ -113,7 +113,7 @@ export const TOUR_STEPS: DirectiveTourStep[] = [
     title: "You're cleared for duty, Admiral",
     body: (
       <>
-        Replay this tour any time with <kbd>?</kbd>, or from the help button next to your name.
+        Take this tour again from <kbd>⌘K</kbd>. Every shortcut is under <kbd>?</kbd>.
       </>
     ),
   },

@@ -46,7 +46,7 @@ export function BridgePage({
     { href: '#/breaches', name: 'Breaches', Icon: Siren, word: 'open', tone: 'red' },
     { href: '#/signals', name: 'Signals', Icon: Bell },
     { href: '#/refits', name: 'Refits', Icon: CalendarClock, word: 'late', tone: 'orange' },
-    { href: '#/directives', name: 'Directives', Icon: Filter, word: 'waiting', tone: 'amber' },
+    { href: '#/directives', name: 'Directives', Icon: Filter, word: 'waiting', tone: 'orange' },
     { href: '#/debrief', name: 'Debrief', Icon: History },
     { href: '#/projection', name: 'Projections', Icon: Telescope },
     { href: '#/clearance', name: 'Clearance', Icon: Users, word: 'summoned' },

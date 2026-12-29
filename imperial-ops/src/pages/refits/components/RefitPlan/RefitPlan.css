@@ -1,5 +1,5 @@
 /* The refit plan section in the rail, and its form. Status colour only where a status
- * is meant: amber held (waiting on the work), green cleared or in place, orange sent to the
+ * is meant: orange held (waiting on the work), green cleared or in place, orange sent to the
  * queue (needs a look), red a P1 that hailed anyway. Everything else is grey. */
 
 .cw-plan {
@@ -7,19 +7,15 @@
   flex-direction: column;
   gap: 12px;
   margin-top: 24px;
-  padding: 14px 16px 16px;
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow:
-    inset 0 1px 0 var(--card-edge),
-    inset 0 0 0 1px var(--line);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }
 
 .cw-plan-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
+  gap: 8px 12px;
   min-height: 34px;
 }
 
@@ -27,7 +23,7 @@
 .cw-detail .cw-plan h3 {
   display: block;
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -39,12 +35,7 @@
 .cw-plan-state {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 24px;
-  padding: 0 10px 0 9px;
-  border-radius: 999px;
-  background: var(--tint);
-  box-shadow: inset 0 0 0 1px var(--line);
+  gap: 8px;
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
@@ -53,18 +44,18 @@
 .cw-plan-say {
   margin: 0;
   font-size: 14px;
-  line-height: 1.6;
-  color: var(--fg-2);
+  line-height: var(--leading);
+  color: var(--muted);
   text-wrap: pretty;
 }
 
 .cw-plan-say b {
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .cw-plan-device {
-  color: var(--fg);
+  color: var(--text);
 }
 
 /* On its way (RefitPlanSkeleton): shapes just fill each line, so the last is as short as the words'. */
@@ -75,8 +66,8 @@
 .cw-plan-by {
   margin: -4px 0 0;
   font-size: 12px;
-  line-height: 1.5;
-  color: var(--fg-3);
+  line-height: var(--leading);
+  color: var(--muted);
 }
 
 .cw-plan-start {
@@ -86,7 +77,7 @@
 .cw-plan-never {
   margin: 0;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-plan-late {
@@ -102,26 +93,23 @@
   flex: none;
 }
 
-/* ---------- the dot: a status colour with its halo, or a hollow ring for the ordinary ---------- */
+/* ---------- the dot: a status colour, or a hollow ring for the ordinary ---------- */
 
 .cw-plan-dot {
   flex: none;
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1.5px var(--fg-3);
+  box-shadow: inset 0 0 0 1.5px var(--muted);
 }
 
 .cw-plan-dot[data-tone] {
   background: var(--cw-tone);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cw-tone) 14%, transparent);
+  box-shadow: none;
 }
 
 .cw-plan [data-tone='red'] {
   --cw-tone: var(--red);
-}
-.cw-plan [data-tone='amber'] {
-  --cw-tone: var(--amber);
 }
 .cw-plan [data-tone='green'] {
   --cw-tone: var(--green);
@@ -130,27 +118,23 @@
   --cw-tone: var(--orange);
 }
 
-/* ---------- the tally: a metric well ---------- */
+/* ---------- the tally ---------- */
 
 .cw-plan-well {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
-  border-radius: 9px;
-  background: var(--well-2);
-  box-shadow: inset 0 0 0 1px var(--line);
-  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  padding: 4px 0;
 }
 
 .cw-plan-well > div {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 12px;
-  box-shadow: -1px 0 0 var(--line);
 }
 
 .cw-plan-well b {
   font-size: 20px;
+  line-height: 28px;
   font-weight: 600;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -161,9 +145,9 @@
 }
 
 .cw-plan-well span {
-  font-size: 11px;
-  line-height: 1.35;
-  color: var(--fg-3);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
 }
 
 /* ---------- the dispatches ---------- */
@@ -179,9 +163,9 @@
 .cw-dispatch {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-height: 48px;
-  padding: 6px 0;
+  padding: 8px 0;
 }
 
 .cw-dispatch + .cw-dispatch {
@@ -197,23 +181,23 @@
 }
 
 .cw-dispatch-title {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
 /* Hailed as usual, outside any plan: it sits back so the plan's own dispatches lead. */
 .cw-dispatch[data-fate='hails'] .cw-dispatch-title {
   font-weight: 400;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .cw-dispatch-meta {
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-dispatch-meta .mn-mono {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .cw-dispatch-fate {
@@ -221,7 +205,7 @@
   max-width: 45%;
   font-size: 12px;
   text-align: right;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-dispatch-fate[data-tone] {
@@ -238,7 +222,7 @@
 .cw-dispatches-more {
   align-self: flex-start;
   height: 28px;
-  margin: -6px 0 0 -8px;
+  margin: -8px 0 0 -8px;
   padding: 0 8px;
   font-size: 12px;
 }
@@ -247,7 +231,7 @@
 .cw-plan-head .cw-plan-skel-btn {
   width: 77px;
   height: 34px;
-  border-radius: 9px;
+  border-radius: 10px;
 }
 
 /* ---------- the form ---------- */
@@ -255,7 +239,7 @@
 .cw-plan-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 /* Pointer-opened: arrive. Keyboard-opened: appear at once. */
@@ -273,8 +257,8 @@
 
 .cw-plan-form-head p {
   margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--fg-2);
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .cw-plan-would {
@@ -285,39 +269,39 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 8px;
 }
 
 .cw-plan-label {
   font-size: 12px;
   font-weight: 500;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-plan-says {
   max-width: 68ch;
   font-size: 12px;
-  line-height: 1.5;
-  color: var(--fg-2);
+  line-height: var(--leading);
+  color: var(--muted);
 }
 
 .cw-plan-runs {
   max-width: 68ch;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--fg-2);
+  font-size: 14px;
+  line-height: var(--leading);
+  color: var(--muted);
 }
 
 .cw-plan-runs b {
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .cw-plan-seg {
   flex-wrap: wrap;
   padding: 2px;
-  border-radius: 9px;
-  background: var(--well-2);
+  border-radius: 10px;
+  background: var(--page);
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
@@ -328,7 +312,7 @@
 .cw-plan-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .cw-plan-chip {
@@ -336,15 +320,15 @@
   align-items: center;
   gap: 4px;
   height: 28px;
-  padding: 0 10px;
-  border-radius: 7px;
-  background: var(--l4);
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--raised);
   box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--fg);
+  color: var(--text);
 }
 
 .cw-plan-chip:has(button) {
-  padding-right: 5px;
+  padding-right: 4px;
 }
 
 .cw-plan-chip button {
@@ -353,9 +337,9 @@
   width: 18px;
   height: 18px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-plan-chip button:focus-visible {
@@ -366,19 +350,19 @@
 .cw-plan-add {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   height: 28px;
-  padding: 0 10px;
-  border-radius: 7px;
-  background: var(--well);
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  color: var(--fg-3);
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--muted);
   transition: box-shadow 150ms ease;
 }
 
 .cw-plan-add:focus-within {
   box-shadow:
-    inset 0 0 0 1px var(--line-3),
+    inset 0 0 0 1px var(--line-strong),
     0 0 0 3px var(--focus-glow);
 }
 
@@ -387,13 +371,13 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: var(--fg);
+  color: var(--text);
   font-family: 'Geist Mono Variable', ui-monospace, monospace;
   font-size: 12px;
 }
 
 .cw-plan-add input::placeholder {
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-plan-form-foot {
@@ -405,7 +389,7 @@
 @media (hover: hover) and (pointer: fine) {
   .cw-plan-chip button:hover {
     background: var(--tint);
-    color: var(--fg);
+    color: var(--text);
   }
 }
 

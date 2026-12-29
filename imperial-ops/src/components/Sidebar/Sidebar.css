@@ -5,16 +5,16 @@
   flex-direction: column;
   gap: 2px;
   min-height: 0;
-  padding: 14px 10px 12px;
-  background: var(--l0);
+  padding: 16px 12px 12px;
+  background: var(--page);
   border-right: 1px solid var(--line);
 }
 
 .mn-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 8px 14px;
+  gap: 12px;
+  padding: 4px 8px 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: inherit;
@@ -24,7 +24,7 @@
 .mn-brand:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
-  border-radius: 7px;
+  border-radius: 6px;
 }
 
 .mn-brand-mark {
@@ -42,14 +42,14 @@
   align-items: center;
   gap: 8px;
   height: 32px;
-  margin-bottom: 10px;
-  padding: 0 6px 0 10px;
+  margin-bottom: 12px;
+  padding: 0 8px 0 12px;
   border: 0;
-  border-radius: 9px;
-  background: var(--l3);
+  border-radius: 10px;
+  background: var(--page);
   box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--fg-3);
-  font-size: 13px;
+  color: var(--muted);
+  font-size: 14px;
   text-align: left;
   transition:
     background-color 150ms ease,
@@ -78,11 +78,11 @@
 .mn-nav-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   height: 32px;
-  padding: 0 10px;
-  border-radius: 7px;
-  color: var(--fg-2);
+  padding: 0 12px;
+  border-radius: 6px;
+  color: var(--muted);
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -97,7 +97,7 @@
 
 .mn-nav-item svg {
   flex: none;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .mn-nav-text {
@@ -121,10 +121,10 @@
   display: flex;
   align-items: center;
   height: 24px;
-  padding: 0 10px;
+  padding: 0 12px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 /* A count asks something of a person. Only its number takes the status colour. */
@@ -132,13 +132,13 @@
   flex: none;
   font-size: 12px;
   font-weight: 400;
-  color: var(--fg-3);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .mn-nav-count b {
   font-weight: 500;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .mn-nav-count[data-tone='red'] b {
@@ -149,28 +149,20 @@
   color: var(--orange);
 }
 
-.mn-nav-count[data-tone='amber'] b {
-  color: var(--amber);
-}
-
-/* Command sits at the bottom, just above you. */
+/* Clearance sits at the bottom, just above you. */
 .mn-nav-command {
   flex: none;
-  padding-bottom: 10px;
-}
-
-.mn-nav-command .mn-nav-section {
-  margin-top: 10px;
+  padding-bottom: 12px;
 }
 
 .mn-nav-item[data-active] {
-  background: var(--l4);
-  color: var(--fg);
+  background: var(--raised);
+  color: var(--text);
   font-weight: 500;
 }
 
 .mn-nav-item[data-active] svg {
-  color: var(--fg);
+  color: var(--text);
 }
 
 .mn-nav-item:focus-visible {
@@ -198,7 +190,7 @@
   gap: 4px;
   padding: 12px 8px 0;
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .mn-user-text {
@@ -212,12 +204,12 @@
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
   margin-left: -4px;
   padding: 4px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -252,40 +244,27 @@
   white-space: nowrap;
 }
 
-.mn-user-text .mn-subtle {
-  font-size: 12px;
-}
-
 .mn-avatar {
   display: grid;
   place-items: center;
   width: 28px;
   height: 28px;
   border-radius: 999px;
-  background: var(--avatar);
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  font-size: 11px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-size: 12px;
   font-weight: 600;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .mn-nav-item:hover {
-    background: var(--l3);
-    color: var(--fg);
+    background: var(--tint);
+    color: var(--text);
   }
   .mn-jump:hover {
-    background: var(--l4);
+    background: var(--raised);
   }
-}
-
-:root[data-mn-theme='light'] .mn-nav-item[data-active] {
-  background: var(--chip);
-  box-shadow: var(--shadow-chip), inset 0 0 0 1px var(--line);
-}
-
-:root[data-mn-theme='light'] .mn-jump {
-  background: var(--chip);
 }
 
 .mn-theme-btn svg {

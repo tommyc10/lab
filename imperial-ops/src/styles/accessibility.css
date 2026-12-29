@@ -9,7 +9,7 @@
   .mn-palette,
   .mn-toast,
   .mn-tour-pop {
-    background: var(--l4);
+    background: var(--raised);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -22,11 +22,10 @@
 }
 
 @media (prefers-contrast: more) {
-  :root:not([data-mn-theme='light']) :is(.mn, .mn-menu, .mn-palette, .mn-toast, .mn-tour) {
-    --fg-2: #c4c4c4;
-    --fg-3: #9a9a9a;
+  :root:not([data-mn-theme='light']) :is(.mn, .mn-menu, .mn-palette, .mn-toast, .mn-tour, .mn-keys) {
+    --muted: #c4c4c4;
     --line: rgba(255, 255, 255, 0.2);
-    --line-2: rgba(255, 255, 255, 0.3);
+    --line-strong: rgba(255, 255, 255, 0.3);
   }
   .mn-actionbar,
   .ac-bar,
@@ -35,14 +34,13 @@
   .mn-palette,
   .mn-toast,
   .mn-tour-pop {
-    background: var(--l4);
+    background: var(--raised);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  :root[data-mn-theme='light'] :is(.mn, .mn-menu, .mn-palette, .mn-toast, .mn-tour) {
-    --fg-2: #333333;
-    --fg-3: #555555;
+  :root[data-mn-theme='light'] :is(.mn, .mn-menu, .mn-palette, .mn-toast, .mn-tour, .mn-keys) {
+    --muted: #444444;
     --line: rgba(0, 0, 0, 0.2);
-    --line-2: rgba(0, 0, 0, 0.3);
+    --line-strong: rgba(0, 0, 0, 0.3);
   }
 }

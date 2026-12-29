@@ -6,7 +6,7 @@
 
 .mn-overnight-beam {
   margin: 0 -2px 8px;
-  border-radius: 12px;
+  border-radius: 10px;
   /* It leaves from the top, where the list begins. Leaving is quicker than arriving. */
   transform-origin: top center;
   transition:
@@ -22,11 +22,9 @@
 .mn-overnight {
   position: relative;
   padding: 2px;
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow:
-    inset 0 1px 0 var(--card-edge),
-    inset 0 0 0 1px var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .mn-overnight-head {
@@ -35,9 +33,9 @@
   gap: 8px;
   width: 100%;
   height: 34px;
-  padding: 0 8px 0 10px;
+  padding: 0 8px 0 12px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 10px;
   background: none;
   font-size: 12px;
   text-align: left;
@@ -60,7 +58,7 @@
   flex: none;
   /* The chevron sits where the rows' dots do. */
   margin: 0 2px 0 -1px;
-  color: var(--fg-3);
+  color: var(--muted);
   transition: transform 160ms var(--ease-out);
 }
 
@@ -71,13 +69,13 @@
 .mn-overnight-title {
   flex: none;
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .mn-overnight-title b {
   margin-left: 2px;
   font-weight: 500;
-  color: var(--amber);
+  color: var(--orange);
   font-variant-numeric: tabular-nums;
 }
 
@@ -86,50 +84,31 @@
 .mn-overnight-urgent {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   flex: none;
   white-space: nowrap;
-  color: var(--fg-3);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
-
 .mn-overnight-urgent[data-bad] {
-  color: var(--danger-fg);
+  color: var(--red);
 }
 
+/* Only when the refresh failed: the one thing in the heading that can. */
 .mn-overnight-sum {
   flex: 1 0 auto;
-  color: var(--fg-3);
+  color: var(--orange);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-/* The refresh is the one thing in the heading that can fail. Only then does it take a colour. */
-.mn-overnight-sum[data-failed] {
-  color: var(--orange);
-}
-
-/* How the refresh went, apart from what it found: one quiet line under the heading. */
+/* Why it failed, and what that means for the nights below. */
 .mn-overnight-status {
-  display: flex;
-  min-width: 0;
-  padding: 0 10px 6px 12px;
+  margin: 0;
+  padding: 0 12px 8px;
   font-size: 12px;
-  color: var(--fg-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.mn-overnight-status > span {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-/* A refresh that failed and wasn't retried: a sentence, so it wraps and reads in fg-2. */
-.mn-overnight-status .mn-overnight-status-warn {
-  white-space: normal;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 /* A night: its date, then the patterns it found. */
@@ -142,16 +121,16 @@
 .mn-overnight-night-head {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   height: 26px;
-  padding: 0 10px 0 12px;
+  padding: 0 12px 0 12px;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .mn-overnight-night-name {
   font-weight: 500;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .mn-overnight-night-note {
@@ -164,39 +143,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The lifecycle: a pip for each of a night's three refreshes, filled as they pass. A meter, so
- * it's grey; the night that moves next fills a shade brighter. */
-.mn-overnight-age {
-  display: inline-flex;
-  flex: none;
-  gap: 2px;
-  margin-left: 2px;
-}
-
-.mn-overnight-age i {
-  width: 8px;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--tint-2);
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-
-.mn-overnight-age i[data-on] {
-  background: var(--fg-3);
-  box-shadow: none;
-}
-
-.mn-overnight-age[data-full] i[data-on] {
-  background: var(--fg-2);
-}
-
-.mn-overnight-night-note[data-last] {
-  color: var(--fg-2);
-}
-
-/* Rows on a card lift with a tint, and the selected one goes two rungs up, not one. */
+/* Rows in the block lift with a tint. */
 .mn-overnight .mn-row[data-selected] {
-  background: var(--l5);
+  background: var(--raised-hover);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -206,18 +155,6 @@
   .mn-overnight-head:hover {
     background: var(--tint);
   }
-}
-
-:root[data-mn-theme='light'] .mn-overnight {
-  background: var(--l2);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    0 1px 2px var(--tint);
-}
-
-:root[data-mn-theme='light'] .mn-overnight .mn-row[data-selected] {
-  background: var(--l4);
-  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

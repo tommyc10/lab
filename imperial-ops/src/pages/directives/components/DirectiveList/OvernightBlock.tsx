@@ -1,8 +1,7 @@
 /* What the last three refreshes found, pinned above the directives: one row per pattern no directive covers
  * yet, under the night that found it, newest first. A pattern nobody decides on moves to the
- * Unseen tab at its fourth refresh; three pips on each night show how far along it is. The
- * refresh's own health (when it ran, whether a run failed) is kept apart from what it found: in the
- * heading, and on the first line inside. Until someone opens it after a refresh, a grey glow
+ * Unseen tab at its fourth refresh, and the night that moves next says so. The refresh itself is
+ * only mentioned when it failed. Until someone opens it after a refresh, a grey glow
  * breathes slowly inside its edge (the Border beam package, pulse-inner, mono: it waits on a
  * decision, so it breathes rather than travels). Once it has been looked at, it goes still until
  * the next refresh lands. The block goes away once nothing in it is left to decide. */
@@ -101,29 +100,18 @@ export function OvernightBlock({
             <span aria-hidden="true">{urgent.short}</span>
           </span>
         )}
-        <span className="mn-overnight-sum" data-failed={!latest.ok || undefined}>
-          {latest.ok ? `Refreshed ${nightTime(latest.at)}` : `Refresh failed ${nightTime(latest.at)}`}
-        </span>
-        <kbd>O</kbd>
+        {!latest.ok && <span className="mn-overnight-sum">Refresh failed {nightTime(latest.at)}</span>}
       </button>
 
-      {!collapsed && (
-        <div className="mn-overnight-status" title={failed.map((run) => `${nightTime(run.at)}: ${run.note}`).join('\n') || undefined}>
-          {latest.ok ? (
-            <span>
-              {nights[0].total} breaches read
-              {failed.length > 0 && `, after ${failed.length === 1 ? 'one failed run' : `${failed.length} failed runs`}`}
-            </span>
-          ) : (
-            <span className="mn-overnight-status-warn">{latest.note}. Nothing has aged; these are the last {REFRESH_WINDOW} refreshes that ran.</span>
-          )}
-        </div>
+      {!collapsed && !latest.ok && (
+        <p className="mn-overnight-status" title={failed.map((run) => `${nightTime(run.at)}: ${run.note}`).join('\n')}>
+          {latest.note}. Nothing has aged; these are the last {REFRESH_WINDOW} refreshes that ran.
+        </p>
       )}
 
       {!collapsed &&
         nights.map((night) => {
           const here = items.filter((item) => item.suggestion.daysAgo === night.daysAgo);
-          const inPatterns = here.reduce((n, item) => n + item.match.matched.length, 0);
           const last = night.daysAgo === REFRESH_WINDOW - 1;
           return (
             <section key={night.daysAgo} className="mn-overnight-night" aria-label={night.label}>
@@ -132,16 +120,9 @@ export function OvernightBlock({
                 {night.daysAgo > 0 && <span>{night.date}</span>}
                 {here.length === 0 ? (
                   <span className="mn-overnight-night-note">{night.found === 0 ? 'Ran, nothing new' : 'All decided'}</span>
-                ) : last ? (
-                  <span className="mn-overnight-night-note" data-last>
-                    Moves to Unseen at next refresh
-                  </span>
                 ) : (
-                  <span className="mn-overnight-night-note">
-                    {inPatterns} of {night.total} inc
-                  </span>
+                  last && <span className="mn-overnight-night-note">Moves to Unseen at next refresh</span>
                 )}
-                <Age refresh={night.daysAgo + 1} />
               </div>
               {here.map((item) => (
                 <SuggestionRow
@@ -171,29 +152,8 @@ export function OvernightSkeleton() {
           <span className="mn-overnight-title">
             <Word w={103} />
           </span>
-          <span className="mn-overnight-sum">
-            <Word w={91} />
-          </span>
-          <span className="mn-skel" style={{ width: 18, height: 18 }} />
         </div>
       </div>
     </div>
-  );
-}
-
-/** How many of its refreshes a night has used: one pip each, all three on the night that moves next. */
-function Age({ refresh }: { refresh: number }) {
-  return (
-    <span
-      className="mn-overnight-age"
-      role="img"
-      aria-label={`Refresh ${refresh} of ${REFRESH_WINDOW}`}
-      title={`Refresh ${refresh} of ${REFRESH_WINDOW}`}
-      data-full={refresh >= REFRESH_WINDOW || undefined}
-    >
-      {Array.from({ length: REFRESH_WINDOW }, (_, i) => (
-        <i key={i} data-on={i < refresh || undefined} />
-      ))}
-    </span>
   );
 }

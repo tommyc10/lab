@@ -1,31 +1,30 @@
-/* The journey again, in full: one section per checkpoint the breach reached, in order,
- * with the evidence for what that checkpoint decided. The checkpoints it never reached
- * are a single line at the end, so the page is as long as the journey was.
+/* Why, at one checkpoint: the evidence for what it decided. Pressing a checkpoint on the journey
+ * shows its own; the page opens on the one where the journey ended.
  *
  * The enrichment section is the dispatch before and after: what it said when it was raised,
- * and what the Imperial Ops crew added. That's the work the page exists to show. */
+ * and what the Imperial Ops crew added. */
 
 import type { ReactNode } from 'react';
 import { AlertTriangle, ArrowUpRight } from 'lucide-react';
 import { Word } from '../../../../components/Skeleton';
 import { crewById } from '../../../directives/data/mockData';
 import { statusLabel } from '../../../directives/model/labels';
-import { REACHED, STATIONS, STATION_ASKS, STATION_LABEL, clockFace, took } from '../../model/lifecycle';
+import { REACHED, STATIONS, STATION_LABEL, clockFace, took } from '../../model/lifecycle';
 import type { End, Lifecycle, StationId } from '../../model/types';
 import './Stages.css';
 
-export function Stages({ life, activeDirectives, onOpenDirective, onOpenRefit, onOpenBreach }: {
+export function Stage({ life, station, activeDirectives, onOpenDirective, onOpenRefit, onOpenBreach }: {
   life: Lifecycle;
+  /** The checkpoint to explain. */
+  station: StationId;
   /** How many directives are switched on, for "checked against 8 active directives". */
   activeDirectives: number;
   onOpenDirective: (directiveId: string) => void;
   onOpenRefit: (refitId: string) => void;
   onOpenBreach: (breachId: string) => void;
 }) {
-  const { breach, directive, stations } = life;
+  const { breach, directive } = life;
   const crew = crewById(life.crewId);
-  const reached = stations.filter((s) => s.state !== 'unreached');
-  const unreached = stations.filter((s) => s.state === 'unreached');
 
   const body: Record<StationId, ReactNode> = {
     raised: (
@@ -169,37 +168,19 @@ export function Stages({ life, activeDirectives, onOpenDirective, onOpenRefit, o
   };
 
   return (
-    <div className="ic-stages" data-tour="ic-stages">
-      {reached.map((station, i) => (
-        <section key={station.id} id={`ic-${station.id}`} data-state={station.state}>
-          <header>
-            <span className="ic-stage-number">{i + 1}</span>
-            <h3>{STATION_LABEL[station.id]}</h3>
-            <span className="ic-stage-asks">{STATION_ASKS[station.id]}</span>
-            <time className="mn-mono">{clockFace(station.at!)}</time>
-          </header>
-          <div className="ic-stage-body">{body[station.id]}</div>
-        </section>
-      ))}
-      {unreached.length > 0 && (
-        <p className="ic-unreached">
-          Never reached: {unreached.map((s) => STATION_LABEL[s.id]).join(', ')}. {life.end === 'chatter' ? 'There was nothing to deliver.' : 'The journey ended before them.'}
-        </p>
-      )}
-    </div>
+    <section className="ic-stage" id="ic-stage" data-tour="ic-stages" aria-live="polite">
+      <h3>{STATION_LABEL[station]}</h3>
+      <div className="ic-stage-body">{body[station]}</div>
+    </section>
   );
 }
 
-/** The sections while the journey is on its way: one for each checkpoint the breach will
- *  turn out to have reached, each in the real section's layout and as tall as what lands in it.
- *  How it ended (the list row knows) decides both: how far it got, and what each section holds
- *  (a held breach's refit takes two lines, a silenced one's directive shows its
- *  conditions, an enriched one has the dispatch before and after, a delivered one its steps).
- *  The row also knows whether a directive fits it and whether it was real, so the directives section shows
- *  its conditions, and the warning, when they'll land. Opened by its number alone, nothing is
- *  known yet, so four plain sections stand in. */
-export function StagesSkeleton({ end, directive, real }: { end?: End; directive?: boolean; real?: boolean }) {
-  const count = end ? REACHED[end] : 4;
+/** The evidence while the journey is on its way: the last checkpoint the breach reached, as tall as
+ *  what lands in it. How it ended (the list row knows) decides which that is: a silenced one's
+ *  directive shows its conditions, an enriched one has the dispatch before and after, a delivered
+ *  one its steps. Opened by its number alone, nothing is known yet, so a plain one stands in. */
+export function StageSkeleton({ end, directive, real }: { end?: End; directive?: boolean; real?: boolean }) {
+  const station = STATIONS[(end ? REACHED[end] : 1) - 1]!;
   // Lines of finding per checkpoint, and what else lands under them.
   const lines: Record<StationId, number> = {
     raised: 2,
@@ -269,37 +250,19 @@ export function StagesSkeleton({ end, directive, real }: { end?: End; directive?
   };
 
   return (
-    <div className="ic-stages" data-skeleton data-tour="ic-stages" aria-hidden>
-      {STATIONS.slice(0, count).map((station, i) => (
-        <section key={station}>
-          <header>
-            <span className="ic-stage-number mn-skel" data-shape="pill" />
-            <h3>
-              <Word w={STATION_LABEL[station].length * 8.6} />
-            </h3>
-            <span className="ic-stage-asks">
-              <Word w={Math.min(260, STATION_ASKS[station].length * 6.2)} />
-            </span>
-            <time>
-              <Word w={52} />
-            </time>
-          </header>
-          <div className="ic-stage-body">
-            <div className="ic-skel-para">
-              <span className="mn-skel" style={{ width: lines[station] > 1 ? '94%' : `${70 + ((i * 13) % 20)}%` }} />
-              {lines[station] > 1 && <span className="mn-skel" style={{ width: `${48 + ((i * 17) % 30)}%` }} />}
-              {/* On a narrow pane the words wrap to one line more. */}
-              <span className="mn-skel ic-skel-narrow" style={{ width: `${36 + ((i * 19) % 30)}%` }} />
-            </div>
-            {extra[station]}
-          </div>
-        </section>
-      ))}
-      {count < STATIONS.length && (
-        <p className="ic-unreached">
-          <Word w={280} />
-        </p>
-      )}
-    </div>
+    <section className="ic-stage" data-skeleton data-tour="ic-stages" aria-hidden>
+      <h3>
+        <Word w={STATION_LABEL[station].length * 8.6} />
+      </h3>
+      <div className="ic-stage-body">
+        <div className="ic-skel-para">
+          <span className="mn-skel" style={{ width: lines[station] > 1 ? '94%' : '72%' }} />
+          {lines[station] > 1 && <span className="mn-skel" style={{ width: '56%' }} />}
+          {/* On a narrow pane the words wrap to one line more. */}
+          <span className="mn-skel ic-skel-narrow" style={{ width: '44%' }} />
+        </div>
+        {extra[station]}
+      </div>
+    </section>
   );
 }

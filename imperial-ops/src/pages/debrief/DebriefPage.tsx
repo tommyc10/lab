@@ -14,20 +14,19 @@
  * figure comes from model/replay.ts. */
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Eye, FileArchive, Hand, History, Stethoscope } from 'lucide-react';
 import { Command } from 'cmdk';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { useSheen } from '../../hooks/useSheen';
 import { useTheme } from '../../hooks/useTheme';
-import { num } from '../../lib/format';
 import { navigate } from '../../lib/route';
 import { useDirectivesStore } from '../directives/hooks/useDirectivesStore';
 import { AnalysisPalette } from './components/Palette/AnalysisPalette';
 import { Diagnostics, DiagnosticsSkeleton } from './components/Replay/Diagnostics';
 import { ReplayBar, snapNextThumb, type ExtractView, type Mode } from './components/Replay/ReplayBar';
 import { Report } from './components/Replay/Report';
-import { Fig, RunHead } from './components/Replay/RunHead';
 import { PAGE, Dispatches, type Chip } from './components/Replay/Dispatches';
 import { Trace } from './components/Replay/Trace';
 import { systemName } from './data/mockData';
@@ -47,11 +46,9 @@ import './components/charts/charts.css';
 import './layout.css';
 import './components/Replay/replay.css';
 
-/* The dock opens on the dispatches closed by hand: the only ones that get a verdict, so its
+/* The dock starts on the dispatches closed by hand: the only ones that get a verdict, so its
  * groups agree with every figure in the chapters. */
 const EMPTY: Narrowing = { focus: null, life: 'closedByHand', weeks: null, query: '' };
-
-const longDay = (ms: number) => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const REPLAYS: Kept<Replay> = { last: null };
 const OPENED: Kept<ExtractReport> = { last: null };
@@ -68,6 +65,8 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
   const [narrowing, setNarrowing] = useState<Narrowing>(EMPTY);
   const [selected, setSelected] = useState<string | null>(null);
   const [open, setOpen] = useState<{ id: string; animate: boolean } | null>(null);
+  // The dispatches stay out of the way until something is picked, or they're asked for.
+  const [dockOpen, setDockOpen] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [hideSide, setHideSide] = useState(false);
@@ -104,6 +103,13 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
   }, [mode, extractId, view, systemId, weeks]);
 
   // A new scope, view or extract starts the list afresh: picks made on the old figures don't carry.
+  const closeDock = () => {
+    setDockOpen(false);
+    setWide(false);
+    setNarrowing(EMPTY);
+    setChosen({});
+  };
+
   const reset = () => {
     setNarrowing(EMPTY);
     setLimit(PAGE);
@@ -133,6 +139,7 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
 
   const patch = (p: Partial<Narrowing>) => {
     setNarrowing((n) => ({ ...n, ...p }));
+    if (p.focus || p.weeks || p.life) setDockOpen(true);
     setLimit(PAGE);
     setChosen({});
   };
@@ -169,6 +176,7 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
 
   // J and K walk the dispatches that are showing. With every group folded, the first one opens.
   const step = (by: number) => {
+    setDockOpen(true);
     if (rows.length === 0) return;
     if (visible.length === 0) {
       setChosen((c) => ({ ...c, [groups[0].key]: true }));
@@ -193,12 +201,15 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
       k: () => step(-1),
       ArrowUp: () => step(-1),
       Enter: () => selected && setOpen({ id: selected, animate: false }),
-      '/': () => searchRef.current?.focus(),
+      '/': () => {
+        flushSync(() => setDockOpen(true));
+        searchRef.current?.focus();
+      },
       r: () => changeMode('replay', true),
       e: () => changeMode('extract', true),
       a: () => mode === 'extract' && changeView('aggregate', true),
       d: () => mode === 'extract' && changeView('diagnostics', true),
-      // Esc steps back one layer: the drawer, the widened dock, what's picked, the weeks, the outcome, the search.
+      // Esc steps back one layer: the drawer, the widened dock, what's picked, the weeks, the outcome, the search, the dock.
       Escape: () => {
         if (open) setOpen(null);
         else if (wide) setWide(false);
@@ -206,11 +217,18 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
         else if (narrowing.weeks) patch({ weeks: null });
         else if (narrowing.life && narrowing.life !== 'closedByHand') patch({ life: 'closedByHand' });
         else if (narrowing.query) patch({ query: '' });
+        else if (dockOpen) closeDock();
         else setSelected(null);
       },
       '[': () => setHideSide((h) => !h),
-      t: () => setWide((w) => !w && 'key'),
-      b: nextGroup,
+      t: () => {
+        setDockOpen(true);
+        setWide((w) => !w && 'key');
+      },
+      b: () => {
+        setDockOpen(true);
+        nextGroup();
+      },
       ...Object.fromEntries(
         CHAPTERS.map((c) => [
           c.key,
@@ -229,62 +247,10 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
     if (open && shown && !openRow) setOpen(null);
   }, [open, shown, openRow]);
 
-  /* ---------- the opening sentence ---------- */
-
-  const before = (pick: (r: Replay) => number) => (run.shown ? pick(run.shown) : null);
-  const next = run.next;
   const expect = useMemo(
     () => (mode === 'replay' ? expectRun(source(directives), { systemId, from: TODAY - weeks * WEEK, to: TODAY }) : expectRun(extractSource(extract, store), extract)),
     [mode, directives, systemId, weeks, extract, store],
   );
-  const scopeWords = (id: string) => (id === 'all' ? 'across every system' : `for ${systemName(id)}`);
-
-  const head =
-    mode === 'replay' ? (
-      <RunHead
-        eyebrow="Retrospective replay"
-        note="Not a projection. Today’s directives and sanctioned refits, run over dispatches that already happened."
-        waiting={`Replaying ${systemId === 'all' ? 'every system' : systemName(systemId)} over ${weeks} weeks`}
-        step={run.step}
-        done={run.done}
-        lead={
-          <>
-            <p className="ol-lead-1">
-              Today’s <Fig like="0" value={next.activeDirectives} ready={run.step >= 2} before={before((r) => r.activeDirectives)} /> {plural(next.activeDirectives, 'active directive', 'active directives')} and{' '}
-              <Fig like="0" value={next.refits} ready={run.step >= 2} before={before((r) => r.refits)} /> sanctioned change {plural(next.refits, 'refit', 'refits')}, replayed over{' '}
-              <Fig like={expect.digits('total')} value={next.population.total} ready={run.step >= 1} before={before((r) => r.population.total)} /> {plural(next.population.total, 'dispatch')} {scopeWords(systemId)} in the last {weeks} weeks.
-            </p>
-          </>
-        }
-        steps={[
-          { running: `Reading dispatches, ${dayMonth(TODAY - weeks * WEEK)} to ${dayMonth(TODAY - 1)}`, done: <>Read {num(next.population.total)} dispatches</> },
-          { running: 'Loading today’s directives and refits', done: <>{num(next.activeDirectives)} active {plural(next.activeDirectives, 'directive')}, {num(next.refits)} {plural(next.refits, 'refit')}, {num(next.hypothetical.length)} hypothetical</> },
-          { running: `Matching ${num(next.population.closedByHand)} closed by hand`, done: <>Matched {num(next.population.closedByHand)}, one verdict each</> },
-        ]}
-      />
-    ) : (
-      <RunHead
-        eyebrow="Historical extract"
-        note={`Kept as it ran on ${longDay(extract.ranAt)}, by ${extract.by}. A past replay, not a record of what was silenced.`}
-        waiting={`Opening ${extract.id}`}
-        step={run.step}
-        done={run.done}
-        lead={
-          <>
-            <p className="ol-lead-1">
-              <code>{extract.id}</code> replayed <Fig like={expect.digits('total')} value={next.population.total} ready={run.step >= 1} before={before((r) => r.population.total)} /> dispatches {scopeWords(extract.systemId)},{' '}
-              {dayMonth(extract.from)} to {dayMonth(extract.to - 1)}, with the <Fig like="0" value={next.activeDirectives} ready={run.step >= 2} before={before((r) => r.activeDirectives)} /> {plural(next.activeDirectives, 'directive')} active on {dayMonth(extract.ranAt)}.
-            </p>
-          </>
-        }
-        steps={[
-          { running: `Opening ${extract.id}`, done: <>Opened {extract.id}, {num(next.population.total)} dispatches</> },
-          { running: `Loading the directives as of ${dayMonth(extract.ranAt)}`, done: <>{num(next.activeDirectives)} {plural(next.activeDirectives, 'directive')} active then, {num(next.refits)} {plural(next.refits, 'refit')}</> },
-          { running: 'Reading its results', done: <>{num(next.population.closedByHand)} closed by hand, one verdict each</> },
-        ]}
-      />
-    );
-
   const report = (
     <Report
       replay={shown}
@@ -296,7 +262,6 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
       onWeeks={(w) => patch({ weeks: w })}
       chapter={chapter}
       onChapter={setChapter}
-      basis={mode === 'replay' ? 'Today’s directives and refits' : `Directives as of ${dayMonth(extract.ranAt)}`}
       land={land}
     />
   );
@@ -323,6 +288,7 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
       onMore={() => setLimit((l) => (l < visible.length ? l + PAGE : l))}
       stale={!run.done}
       wide={wide !== false}
+      onClose={closeDock}
       onWide={(e) => setWide((w) => !w && (e.detail ? 'pointer' : 'key'))}
       showSystem={(shown ?? expect).scope.systemId === 'all'}
       ready={shown !== null}
@@ -357,13 +323,21 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
           onView={(v) => changeView(v)}
           hideSide={hideSide}
           onToggleSide={() => setHideSide((h) => !h)}
-          asOf={TODAY}
+          dispatches={dockOpen}
+          onToggleDispatches={() => (dockOpen ? closeDock() : setDockOpen(true))}
         />
 
-        <div className="ol-desk" data-wide={wide || undefined}>
+        <div className="ol-desk" data-dock={dockOpen || undefined} data-wide={(dockOpen && wide) || undefined}>
         <div className="ol-scroll ol-desk-main">
           <div className="ol-rpage" data-enter={(entrance === 'story' && !landed) || undefined} data-arrive={arrive || undefined} data-mode={mode} key={`${mode}:${view}`}>
-            {head}
+            {mode === 'extract' && (
+              <p className="ol-extract-line">
+                {extract.systemId === 'all' ? 'Every system' : systemName(extract.systemId)}, {dayMonth(extract.from)} to {dayMonth(extract.to - 1)}, with the {run.next.activeDirectives} {plural(run.next.activeDirectives, 'directive')} active on {dayMonth(extract.ranAt)}.
+              </p>
+            )}
+            <span className="mn-sr" role="status">
+              {run.done ? '' : mode === 'replay' ? `Replaying ${systemId === 'all' ? 'every system' : systemName(systemId)} over ${weeks} weeks` : `Opening ${extract.id}`}
+            </span>
             {mode === 'extract' && view === 'diagnostics' ? (
               <div data-sheen-stale={(past.shown && !past.done) || undefined} aria-busy={!past.done} className="ol-stale">
                 {past.shown ? (
@@ -387,52 +361,11 @@ export function DebriefPage({ systemId: a0, weeks: a1, focus: a2 }: { systemId?:
             )}
           </div>
         </div>
-        {dock}
+        {dockOpen && dock}
         </div>
 
         {openRow && <Trace key={openRow.dispatch.id} replayed={openRow} animate={open!.animate} onClose={() => setOpen(null)} basis={mode === 'replay' ? 'today' : extract.ranAt} />}
 
-        <footer className="ol-keys" aria-label="Keyboard shortcuts">
-          <span>
-            <kbd>R</kbd>
-            <kbd>E</kbd> Replay, extract
-          </span>
-          {mode === 'extract' && (
-            <span>
-              <kbd>A</kbd>
-              <kbd>D</kbd> Aggregate, diagnostics
-            </span>
-          )}
-          <span>
-            <kbd>1</kbd>
-            <kbd>5</kbd> Chapter
-          </span>
-          <span>
-            <kbd>J</kbd>
-            <kbd>K</kbd> Dispatch
-          </span>
-          <span>
-            <kbd>B</kbd> Group
-          </span>
-          <span>
-            <kbd>T</kbd> Widen
-          </span>
-          <span>
-            <kbd>↵</kbd> Its replay
-          </span>
-          <span>
-            <kbd>/</kbd> Search
-          </span>
-          <span>
-            <kbd>Esc</kbd> Step back
-          </span>
-          <span>
-            <kbd>[</kbd> Sidebar
-          </span>
-          <span>
-            <kbd>⌘K</kbd> Commands
-          </span>
-        </footer>
       </section>
 
       <AnalysisPalette

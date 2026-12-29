@@ -116,7 +116,7 @@ export function DirectivesPage({
   const passFocus = useRef(-1);
   const searchRef = useRef<HTMLInputElement>(null);
   const breachSearchRef = useRef<HTMLInputElement>(null);
-  const tour = useTour(TOUR_STEPS.length, { auto: ready });
+  const tour = useTour(TOUR_STEPS.length);
   // Whether the tour opened the decision form (to show it), so it only closes its own.
   const tourDecision = useRef(false);
 
@@ -400,7 +400,6 @@ export function DirectivesPage({
         '[': () => setHideSide((hidden) => !hidden),
         ']': () => setHideList((hidden) => !hidden),
         o: toOvernight,
-        '?': startTour,
       }),
     },
   });
@@ -421,7 +420,6 @@ export function DirectivesPage({
         hidden={hideSide}
         page="directives"
         onOpenPalette={() => setPaletteOpen(true)}
-        onStartTour={startTour}
         theme={theme}
         onToggleTheme={toggleTheme}
         activePin={view.crewId === 'all' ? null : { by: view.groupBy, id: view.crewId }}
@@ -486,7 +484,6 @@ export function DirectivesPage({
         ) : selected ? (
           <DirectiveDetail
             directive={selected}
-            directives={directives}
             mode={mode}
             decision={decision}
             composerVia={composerVia}
@@ -497,7 +494,6 @@ export function DirectivesPage({
             onRemoveFlag={removeFlag}
             toolbar={toolbar}
             onAction={(action) => act(action, 'pointer')}
-            onSelect={setSelectedId}
             onViewBreaches={() => setBreachesOpen(true)}
             onOpenBreach={openBreach}
           />
@@ -505,14 +501,12 @@ export function DirectivesPage({
           <SuggestionDetail
             key={suggested.suggestion.id}
             suggested={suggested}
-            directives={directives}
             mode={mode}
             toolbar={toolbar}
             onPetition={() => petition(suggested)}
             onDismiss={() => dismiss(suggested)}
             arrive={retuned}
             onThreshold={(value) => retune(suggested, value)}
-            onSelect={setSelectedId}
             onOpenBreach={openBreach}
           />
         ) : (

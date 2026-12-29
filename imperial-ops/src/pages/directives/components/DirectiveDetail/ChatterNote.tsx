@@ -6,7 +6,7 @@
  * The editor owns its keys (data-own-keys): Esc cancels and ⌘↵ saves; Enter is a new line. */
 
 import { useState } from 'react';
-import { CornerDownLeft, Flag } from 'lucide-react';
+import { Flag } from 'lucide-react';
 import { ago } from '../../../../lib/format';
 import type { Directive } from '../../model/types';
 import '../Composer/Composer.css';
@@ -16,7 +16,7 @@ import './ChatterNote.css';
 export function FlagButton({ onClick }: { /** Left out while there's no directive to mark yet: the button is there, and does nothing. */ onClick?: () => void }) {
   return (
     <button className="mn-btn mn-btn-ghost mn-flag-btn" onClick={onClick} inert={!onClick}>
-      <Flag size={14} aria-hidden /> Mark not chatter <kbd>F</kbd>
+      <Flag size={14} aria-hidden /> Mark not chatter
     </button>
   );
 }
@@ -53,7 +53,7 @@ export function ChatterNote({
         <span className="mn-note-title">Not chatter</span>
         <span className="mn-note-tools">
           <button className="mn-link" onClick={() => onEdit(true)}>
-            Edit <kbd>F</kbd>
+            Edit
           </button>
           <button className="mn-link" onClick={onRemove}>
             Remove
@@ -62,7 +62,7 @@ export function ChatterNote({
       </div>
       <q className="mn-note-text">{flag.note}</q>
       <div className="mn-note-by">
-        {flag.by} · {ago(flag.at)} · the directive carries on as it is
+        {flag.by} · {ago(flag.at)}
       </div>
     </section>
   );
@@ -96,7 +96,7 @@ function Editor({ initial, changing, onCancel, onSave }: { initial: string; chan
         <Flag size={13} aria-hidden />
         <span className="mn-note-title">{changing ? 'Change the note' : 'Mark not chatter'}</span>
       </div>
-      <p className="mn-note-help">Say what this directive matches that matters. It's a note for whoever reads the directive next: the directive carries on as it is.</p>
+      <p className="mn-note-help">A note for whoever reads this next. It doesn’t change what the directive does.</p>
       <label className="mn-field">
         <textarea
           autoFocus
@@ -106,19 +106,13 @@ function Editor({ initial, changing, onCancel, onSave }: { initial: string; chan
           placeholder="What did you see that wasn't chatter?"
           aria-label="Note"
         />
-        <span className="mn-field-foot">
-          <span className="mn-subtle">Required · saved to the ship’s log with your name</span>
-        </span>
       </label>
       <div className="mn-note-foot">
         <button type="button" className="mn-btn mn-btn-ghost" onClick={onCancel}>
-          Cancel <kbd>Esc</kbd>
+          Cancel
         </button>
         <button type="submit" className="mn-btn" disabled={!ok}>
           Save note
-          <kbd>
-            ⌘<CornerDownLeft size={11} />
-          </kbd>
         </button>
       </div>
     </form>

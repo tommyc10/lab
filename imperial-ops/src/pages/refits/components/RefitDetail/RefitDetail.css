@@ -3,34 +3,27 @@
 .cw-detail-top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .cw-badge {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 24px;
-  padding: 0 10px 0 9px;
-  border-radius: 999px;
-  background: var(--l3);
-  box-shadow: inset 0 0 0 1px var(--line);
+  gap: 8px;
   font-size: 12px;
   font-weight: 500;
 }
 
 .cw-badge[data-status='overrunning'] {
-  background: var(--cw-late-wash);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cw-late) 28%, transparent);
-  color: var(--cw-late);
+  color: var(--orange);
 }
 
 .cw-detail h2 {
   max-width: 760px;
-  margin: 12px 0 6px;
+  margin: 12px 0 8px;
   font-size: 20px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 28px;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -40,31 +33,29 @@
   max-width: 68ch;
   margin: 0;
   font-size: 14px;
-  line-height: 1.6;
-  color: var(--fg-2);
+  line-height: var(--leading);
+  color: var(--muted);
 }
 
 .cw-callout {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   margin-top: 16px;
-  padding: 11px 14px;
-  border-radius: 10px;
-  background: var(--cw-late-wash);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cw-late) 22%, transparent);
-  font-size: 13px;
-  color: var(--cw-late-strong);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
 }
 
 .cw-callout svg {
   flex: none;
   margin-top: 2px;
-  color: var(--cw-late);
+  color: var(--orange);
 }
 
 .cw-callout strong {
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--orange);
 }
 
 /* ---------- the run: start to end, with the signals held back in each half hour ---------- */
@@ -78,7 +69,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  font-size: 13px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -87,7 +78,7 @@
 }
 
 .cw-run-head b[data-status='overrunning'] {
-  color: var(--cw-late);
+  color: var(--orange);
 }
 
 .cw-run-plot {
@@ -95,7 +86,7 @@
   display: flex;
   gap: 2px;
   height: 72px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 /* One strip per half hour, all the same width, so the columns line up with the track below. */
@@ -116,18 +107,18 @@
 }
 
 .cw-run-plot > div[data-over] span {
-  background: var(--cw-late);
+  background: var(--orange);
 }
 
 .cw-run-plot > div[data-hover] span {
-  background: var(--fg);
+  background: var(--text);
 }
 
 /* A dashed rule where the planned end falls, when the run went past it. The plot gets a
  * band of clear space on top for the rule's label, so no column can reach it. */
 .cw-run-plot[data-late] {
   height: 92px;
-  padding-top: 20px;
+  padding-top: 24px;
 }
 
 .cw-run-planned {
@@ -135,7 +126,7 @@
   top: 0;
   bottom: 0;
   width: 0;
-  border-left: 1px dashed var(--line-3);
+  border-left: 1px dashed var(--line-strong);
   pointer-events: none;
 }
 
@@ -146,11 +137,11 @@
   width: auto;
   max-width: none;
   background: none;
-  font-size: 11px;
+  font-size: 12px;
   font-style: normal;
   line-height: 1.2;
   white-space: nowrap;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-run-plot[hidden] {
@@ -158,14 +149,14 @@
 }
 
 .cw-run-plot[hidden] + .cw-run-track {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .cw-run-track {
   position: relative;
   height: 4px;
-  border-radius: 4px;
-  background: var(--tint-2);
+  border-radius: 6px;
+  background: var(--tint);
   overflow: hidden;
 }
 
@@ -182,20 +173,20 @@
 }
 
 .cw-run-track span[data-status='overrunning'] {
-  background: var(--cw-late);
-  box-shadow: -2px 0 0 var(--l2); /* a gap between the planned part and the overrun */
+  background: var(--orange);
+  box-shadow: -2px 0 0 var(--page); /* a gap between the planned part and the overrun */
 }
 
 .cw-run-foot {
   margin-top: 8px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .cw-run-foot b {
   font-weight: 600;
-  color: var(--fg);
+  color: var(--text);
 }
 
 /* On its way (RefitDetailSkeleton): the track is a shape, not an empty run. */
@@ -207,8 +198,8 @@
 
 .cw-detail-grid {
   display: grid;
-  gap: 28px 56px;
-  margin-top: 28px;
+  gap: 24px 56px;
+  margin-top: 24px;
 }
 
 @container refits (min-width: 980px) {
@@ -234,96 +225,36 @@
 }
 
 .cw-code {
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: var(--l1);
-  box-shadow: inset 0 0 0 1px var(--line);
   font-family: 'Geist Mono Variable', ui-monospace, monospace;
-  font-size: 12.5px;
-  line-height: 1.85;
+  font-size: 12px;
+  line-height: var(--leading);
   white-space: pre;
   overflow-x: auto;
 }
 
 .cw-code-kw {
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-code-val {
   font-weight: 500;
-  color: var(--code-val);
-}
-
-:root[data-mn-theme='light'] .cw-code {
-  background: var(--l3);
+  color: var(--text);
 }
 
 .cw-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 24px;
+  gap: 16px 24px;
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .cw-facts dt {
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-facts dd {
   margin: 2px 0 0;
 }
 
-/* ---------- other refits for the same crew ---------- */
-
-.cw-detail h3.cw-also {
-  margin-top: 28px;
-}
-
-.cw-others-more {
-  margin-top: 4px;
-  font-size: 12.5px;
-  color: var(--fg-3);
-}
-
-.cw-others {
-  margin: 0 -10px;
-  padding: 0;
-  list-style: none;
-}
-
-.cw-others button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  height: 36px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  font-size: 13px;
-  text-align: left;
-  transition: background-color 120ms ease;
-}
-
-.cw-others button > .mn-truncate {
-  flex: 1;
-}
-
-.cw-others .mn-subtle {
-  flex: none;
-  font-size: 12px;
-}
-
-.cw-others button:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cw-others button:hover {
-    background: var(--l3);
-  }
-}

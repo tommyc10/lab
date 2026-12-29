@@ -166,7 +166,7 @@ export function Trace({ replayed, onClose, animate, basis }: { replayed: Replaye
         <span className="ol-life" data-life={k}>
           {LIFECYCLE[k]}
         </span>
-        {t.outcome === 'breach' && <span className="ol-pill" data-tone="bad">Became a breach</span>}
+        {t.outcome === 'breach' && <span className="ol-bad">Became a breach</span>}
         <button className="mn-icon-btn ol-trace-close" onClick={(e) => (e.detail === 0 ? onClose() : closeWithPointer())} aria-label="Close" title="Close  Esc">
           <X size={15} />
         </button>

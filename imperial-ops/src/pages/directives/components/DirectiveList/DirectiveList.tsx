@@ -1,4 +1,4 @@
-/* The directive list: title, crew filter, search, status tabs, sort, the rows, and keyboard hints.
+/* The directive list: title, crew filter, search, status tabs, sort and the rows.
  * It shows whatever `visible` it's given; filtering and sorting happen in useDirectiveView.
  * `pinned` is whatever the page wants above the rows (the overnight suggestions), or in their
  * place on the Unseen tab, which lists suggestions rather than directives.
@@ -33,9 +33,6 @@ const RowShape = ({ i }: { i: number }) => (
         <Word w={spread(i, 230, 320)} />
       </div>
       <div className="mn-row-meta">
-        <span className="mn-mono">
-          <Word w={58} />
-        </span>
         <span className="mn-truncate">
           <Word w={spread(i + 5, 50, 110)} />
         </span>
@@ -46,9 +43,6 @@ const RowShape = ({ i }: { i: number }) => (
         <span>
           <Word w={26} />
         </span>
-      </span>
-      <span className="mn-subtle">
-        <Word w={34} />
       </span>
     </div>
   </div>
@@ -118,7 +112,6 @@ export function DirectiveList({
               onChange={(e) => update({ query: e.target.value })}
               placeholder="Search directives, devices, sources"
             />
-            <kbd>/</kbd>
           </label>
           <SortMenu sort={view.sort} dir={view.dir} onChange={update} />
         </div>
@@ -160,7 +153,6 @@ export function DirectiveList({
             <div className="mn-row-main">
               <div className="mn-row-name">{directive.name}</div>
               <div className="mn-row-meta">
-                <span className="mn-mono">{directive.id}</span>
                 {directive.window && (
                   <span className="mn-row-mark">
                     <Clock size={12} aria-hidden />
@@ -180,7 +172,6 @@ export function DirectiveList({
                 {isLowConfidence(directive) && <AlertTriangle size={12} aria-label="Low confidence" />}
                 {pct(directive.confidence)}
               </span>
-              <span className="mn-subtle">{directive.breachCount} inc</span>
             </div>
           </div>
         ))}
@@ -193,12 +184,6 @@ export function DirectiveList({
           </div>
         )}
       </div>
-
-      <footer className="mn-hints">
-        <span><kbd>J</kbd><kbd>K</kbd> Navigate</span>
-        <span><kbd>/</kbd> Search</span>
-        <span><kbd>⌘K</kbd> Commands</span>
-      </footer>
     </section>
   );
 }

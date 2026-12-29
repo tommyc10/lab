@@ -9,7 +9,7 @@
 
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Menu } from '@base-ui/react/menu';
-import { Check, ChevronDown, History, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Check, ChevronDown, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { SYSTEMS } from '../../data/mockData';
 import { EXTRACTS, type Extract } from '../../data/replayData';
 import { LOOKBACKS, dayMonth } from '../../model/labels';
@@ -120,7 +120,8 @@ export function ReplayBar({
   onView,
   hideSide,
   onToggleSide,
-  asOf,
+  dispatches,
+  onToggleDispatches,
 }: {
   mode: Mode;
   onMode: (m: Mode) => void;
@@ -134,7 +135,9 @@ export function ReplayBar({
   onView: (v: ExtractView) => void;
   hideSide: boolean;
   onToggleSide: () => void;
-  asOf: number;
+  /** The dispatches are open beside the report. */
+  dispatches: boolean;
+  onToggleDispatches: () => void;
 }) {
   return (
     <header className="ol-bar ol-rbar">
@@ -143,7 +146,6 @@ export function ReplayBar({
       </button>
 
       <h1 className="ol-title">
-        <History size={15} />
         Debrief
       </h1>
 
@@ -156,12 +158,9 @@ export function ReplayBar({
         render={(m) => (
           <>
             {m === 'replay' ? 'Current replay' : 'Historical extract'}
-            <kbd>{m === 'replay' ? 'R' : 'E'}</kbd>
           </>
         )}
       />
-
-      <span className="ol-bar-rule" aria-hidden />
 
       {mode === 'replay' ? (
         <div className="ol-rbar-scope" key="replay">
@@ -179,15 +178,16 @@ export function ReplayBar({
             onChange={onView}
             render={(v) => (
               <>
-                {v === 'aggregate' ? 'Aggregate' : 'Diagnostics'}
-                <kbd>{v === 'aggregate' ? 'A' : 'D'}</kbd>
+                {v === 'aggregate' ? 'Figures' : 'Data quality'}
               </>
             )}
           />
         </div>
       )}
 
-      <span className="ol-bar-meta">{mode === 'replay' ? `Directives and refits as of today, ${dayMonth(asOf)}` : 'Frozen: kept as it ran'}</span>
+      <button className="mn-btn ol-bar-dispatches" aria-pressed={dispatches} onClick={onToggleDispatches}>
+        Dispatches
+      </button>
     </header>
   );
 }

@@ -15,8 +15,7 @@ import './CrewList.css';
  *  about as many crews as usually have some. */
 const SHAPES = 10;
 
-/** A category to come, in a real row's layout. The first is "Every refit", which has no second line
- *  and no meter. The meter's shape is its whole track: how full it is, only the refits know. */
+/** A category to come, in a real row's layout. The first is "Every refit", which has no second line. */
 function RowShape({ i }: { i: number }) {
   const every = i === 0;
   return (
@@ -34,11 +33,6 @@ function RowShape({ i }: { i: number }) {
       <span className="cw-crew-count">
         <Word w={8} />
       </span>
-      {!every && (
-        <span className="cw-crew-meter">
-          <span className="mn-skel" />
-        </span>
-      )}
     </div>
   );
 }
@@ -67,7 +61,6 @@ export function CrewList({
   onQuery: (query: string) => void;
   searchRef: RefObject<HTMLInputElement | null>;
 }) {
-  const busiest = Math.max(1, ...crews.filter((g) => g.category !== EVERY).map((g) => g.inPlace));
   return (
     <aside className="mn-list" inert={hidden} data-tour="cw-list">
       <header className="cw-list-head">
@@ -77,7 +70,6 @@ export function CrewList({
         <label className="mn-search">
           <Search size={14} />
           <input ref={searchRef} value={query} onChange={(e) => onQuery(e.target.value)} placeholder="Search refits, dispatches, crews" />
-          <kbd>/</kbd>
         </label>
         <div className="cw-crews-cols">
           <span>By {loading ? <Word w={27} /> : noun}</span>
@@ -101,33 +93,10 @@ export function CrewList({
             </span>
             {g.late > 0 && <em>{g.late} late</em>}
             <span className="cw-crew-count">{g.inPlace}</span>
-            {/* How busy it is beside the busiest, and how much of that is late. */}
-            {g.category !== EVERY && (
-              <span className="cw-crew-meter" aria-hidden>
-                <i
-                  style={{
-                    width: `${((g.inPlace - g.late) / busiest) * 100}%`,
-                  }}
-                />
-                {g.late > 0 && <i data-late style={{ width: `${(g.late / busiest) * 100}%` }} />}
-              </span>
-            )}
           </button>
         ))}
         {!loading && !crews.length && <div className="mn-empty">No refits match</div>}
       </nav>
-
-      <footer className="cw-list-foot">
-        <span>
-          <kbd>J</kbd> <kbd>K</kbd> Navigate
-        </span>
-        <span>
-          <kbd>M</kbd> Plan
-        </span>
-        <span>
-          <kbd>⌘K</kbd> Commands
-        </span>
-      </footer>
     </aside>
   );
 }

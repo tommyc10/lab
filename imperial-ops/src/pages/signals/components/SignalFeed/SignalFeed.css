@@ -5,24 +5,25 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 18px 16px 10px;
+  padding: 16px 16px 12px;
 }
 
 .al-list-title {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 12px;
 }
 
 .al-list-title h1 {
   margin: 0;
   font-size: 20px;
+  line-height: 28px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .al-list-title .mn-subtle {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .al-list-head .mn-tab:focus-visible {
@@ -34,14 +35,14 @@
 .al-list-scope {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 32px;
-  padding: 0 2px 0 10px;
-  border-radius: 9px;
-  background: var(--l3);
+  padding: 0 2px 0 12px;
+  border-radius: 10px;
+  background: var(--page);
   box-shadow: inset 0 0 0 1px var(--line);
-  font-size: 12.5px;
-  color: var(--fg-2);
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .al-list-scope > span {
@@ -52,18 +53,18 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 2px 8px 12px;
+  padding: 8px 8px 12px;
   scroll-padding: 8px;
   /* Scroll edge: rows fade under the header rather than hitting a hard line. */
-  mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 8px, #000 calc(100% - 16px), transparent 100%);
 }
 
 .al-row {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 8px 10px 8px 12px;
-  border-radius: 9px;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
   cursor: default;
   transition:
     background-color 120ms ease,
@@ -92,8 +93,7 @@
 }
 
 .al-row[data-selected] {
-  background: var(--l4);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--raised);
 }
 
 .al-row-main {
@@ -102,27 +102,27 @@
 }
 
 .al-row-title {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  color: var(--row-name);
+  color: var(--text);
 }
 
 /* Hidden signals sit back: nobody saw them, and most of the feed is them. */
 .al-row[data-outcome='hidden'] .al-row-title {
   font-weight: 400;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .al-row[data-outcome='hailed'] .al-row-title,
 .al-row[data-selected] .al-row-title {
-  color: var(--fg);
+  color: var(--text);
 }
 
 .al-row-sub {
   display: flex;
   gap: 8px;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .al-row-sub .mn-mono {
@@ -142,13 +142,13 @@
   gap: 8px;
   width: 100%;
   height: 34px;
-  margin-top: 6px;
+  margin-top: 8px;
   padding: 0 12px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 10px;
   background: transparent;
-  color: var(--fg-2);
-  font-size: 12.5px;
+  color: var(--muted);
+  font-size: 12px;
   text-align: left;
   transition:
     background-color 120ms ease,
@@ -167,24 +167,8 @@
 @media (hover: hover) and (pointer: fine) {
   .al-row:hover:not([data-selected]),
   .al-more:hover {
-    background: var(--l3);
+    background: var(--tint);
   }
-}
-
-.al-list-foot {
-  display: flex;
-  gap: 16px;
-  padding: 10px 16px 12px;
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-  white-space: nowrap;
-  color: var(--fg-3);
-}
-
-.al-list-foot span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {

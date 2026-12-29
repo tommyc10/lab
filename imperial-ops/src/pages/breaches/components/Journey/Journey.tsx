@@ -8,7 +8,7 @@
  * took, which is the story in miniature: the checks are machines and take fractions of a
  * second, enrichment is people and takes minutes.
  *
- * It's a row of buttons, not a picture: pressing a checkpoint jumps to its section below.
+ * It's a row of buttons, not a picture: pressing a checkpoint shows its evidence below.
  * On a narrow pane the row turns on its side and becomes a column.
  *
  * The journey can play. A bright dot rides the line from "Raised", the line fills in behind
@@ -24,7 +24,7 @@
  * One more thing can happen on the way. A breach that fits a directive which isn't active is
  * not stopped at Directives, but it nearly was, and that's worth seeing: the gate there is drawn
  * open, in two halves the line runs between. When the journey plays the gate starts shut
- * and parts just as the dot reaches it. It is amber for a petitioned directive, red when the
+ * and parts just as the dot reaches it. It is orange for a petitioned directive, red when the
  * breach was a real one (sanctioning the directive would have hidden it), and grey for a directive
  * that's been switched off.
  *
@@ -44,13 +44,16 @@ import './Journey.css';
 export function Journey({
   life,
   play,
-  onJump,
+  picked,
+  onPick,
   onReplay,
 }: {
   life: Lifecycle;
   /** Play the journey as it appears (opened with the pointer), or show it at once (the keyboard). */
   play: boolean;
-  onJump: (station: StationId) => void;
+  /** The checkpoint whose evidence is showing. */
+  picked: StationId;
+  onPick: (station: StationId) => void;
   onReplay: () => void;
 }) {
   const { stations } = life;
@@ -89,7 +92,7 @@ export function Journey({
                   {reached && before?.at !== undefined && station.at !== undefined && <span>{took(station.at - before.at)}</span>}
                 </span>
               )}
-              <button className="ic-station" disabled={!reached} onClick={() => onJump(station.id)}>
+              <button className="ic-station" disabled={!reached} aria-pressed={station.id === picked} aria-controls="ic-stage" onClick={() => onPick(station.id)}>
                 <i aria-hidden>
                   {/* What the arrival is made of: rays for a delivery, a circling dot while the crew has it. */}
                   {i === stop && arrival === 'burst' && <span className="ic-rays" />}

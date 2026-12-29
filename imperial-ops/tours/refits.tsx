@@ -32,7 +32,7 @@ export const REFITS_TOUR: TourStep[] = [
     body: (
       <>
         A bar for each refit, ten to a page, with a line at now. Solid is done, the lighter part is still planned, an
-        outline hasn't started, and rose means it has run past its planned end. Move with <kbd>J</kbd> <kbd>K</kbd>.
+        outline hasn't started, and orange means it has run past its planned end. Move with <kbd>J</kbd> <kbd>K</kbd>.
       </>
     ),
   },

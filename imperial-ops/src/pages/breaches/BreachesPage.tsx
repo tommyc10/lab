@@ -56,9 +56,9 @@ import { useDirectivesStore } from '../directives/hooks/useDirectivesStore';
 import { BreachSearch } from './components/BreachSearch/BreachSearch';
 import { Journey, JourneySkeleton } from './components/Journey/Journey';
 import { BreachesPalette } from './components/Palette/BreachesPalette';
-import { Stages, StagesSkeleton } from './components/Stages/Stages';
+import { Stage, StageSkeleton } from './components/Stages/Stages';
 import { lifecycles } from './data/mockData';
-import { END_LABEL, dayAndTime } from './model/lifecycle';
+import { dayAndTime } from './model/lifecycle';
 import type { Lifecycle, StationId } from './model/types';
 import './BreachesPage.css';
 
@@ -74,6 +74,8 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
   const directives = useDirectivesStore((s) => s.directives);
   const lives = useMemo(() => lifecycles(directives), [directives]);
   const [selectedId, setSelectedId] = useState<string | null>(initialId ?? null);
+  /** A checkpoint pressed on a journey. Another breach's journey starts from its own end. */
+  const [pressed, setPressed] = useState<{ breachId: string; station: StationId } | null>(null);
   const [query, setQuery] = useState('');
   // The latest few. Opened by a link, the linked journey is asked for with them, so the list and
   // the pane land together.
@@ -99,7 +101,7 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
   const scrollRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   useSheen(rootRef);
-  const tour = useTour(BREACHES_TOUR.length, { auto: false, seenKey: 'mn-breaches-tour-seen' });
+  const tour = useTour(BREACHES_TOUR.length);
 
   // The list: the latest few until something is asked for, then whatever the search found.
   // (Here the search runs over the mock data. In the real app it's a request, and `found`
@@ -115,11 +117,18 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
   }, [lives, asked, listReady]);
 
   // The picked breach's journey. One fetched once shows at once when it's picked again.
+  // Without a link, the page opens on the newest breach the crew still has open. Done while rendering,
+  // so the first thing drawn with the list already has it.
+  if (listReady && selectedId === null) {
+    const first = lives.find((l) => l.end === 'enriching') ?? lives[0];
+    if (first) setSelectedId(first.breach.id);
+  }
+
   const storyReady = useFetched(selectedId ? `breach/${selectedId}` : null);
-  const waiting = selectedId !== null && !storyReady;
+  const waiting = selectedId === null ? !listReady : !storyReady;
 
   // The breach on the page is fetched by its number, so it doesn't have to be in the list.
-  // With none picked, or a number that doesn't exist, the pane is empty.
+  // A number that doesn't exist says so.
   const life = waiting ? null : (lives.find((l) => l.breach.id === selectedId) ?? null);
   // What's known before it arrives: its row, if it's in the list (not when it came from a link).
   const known: Pick<Lifecycle, 'breach' | 'end' | 'real' | 'crewId' | 'directive'> | undefined = life ?? found.find((l) => l.breach.id === selectedId);
@@ -150,8 +159,9 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
     setSelectedId(next.breach.id);
   };
 
-  /** Jump to a checkpoint's section. Instant: it's a jump, not a journey. */
-  const jump = (station: StationId) => document.getElementById(`ic-${station}`)?.scrollIntoView({ block: 'start' });
+  /** The checkpoint whose evidence shows: the one pressed, or where the journey ended. */
+  const ended = life?.stations.find((s) => s.state === 'stopped' || s.state === 'current');
+  const station = (life && pressed?.breachId === life.breach.id ? pressed.station : ended?.id) ?? 'raised';
 
   const startTour = () => {
     if (!listReady || waiting) return; // nothing to point at yet
@@ -172,11 +182,9 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
       k: () => move(-1),
       ArrowUp: () => move(-1),
       '/': () => searchRef.current?.focus(),
-      // Back to the empty pane.
-      Escape: () => setSelectedId(null),
+      Escape: () => setQuery(''),
       '[': () => setHideSide((hidden) => !hidden),
       ']': () => setHideList((hidden) => !hidden),
-      '?': startTour,
     },
   });
 
@@ -189,7 +197,6 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
         hidden={hideSide}
         page="breaches"
         onOpenPalette={() => setPaletteOpen(true)}
-        onStartTour={startTour}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
@@ -211,7 +218,7 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
       />
 
       <section className="mn-detail ic-detail">
-        {halloween && !selectedId && <NightScene variant="ground" />}
+        {halloween && !shownId && !waiting && <NightScene variant="ground" />}
         <div className="ic-scroll" ref={scrollRef}>
           <div className="ic-top">
             <PaneToggles
@@ -222,18 +229,11 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
               listLabel="Breach list"
             />
             {shownId && <span className="mn-mono mn-subtle">{shownId}</span>}
-            {known ? (
-              <span className="ic-badge" data-tone={tone}>
-                {END_LABEL[known.end]}
-              </span>
-            ) : (
-              waiting && <span className="mn-skel ic-badge-shape" data-shape="pill" aria-hidden />
-            )}
           </div>
 
-          {shownId ? (
+          {shownId || waiting ? (
             // A journey that arrives after a pointer pick rises in; from the keyboard it's simply there.
-            <article className="ic-page" aria-label={`The journey of ${shownId}`} aria-busy={waiting} data-arrive={via === 'pointer' || undefined}>
+            <article className="ic-page" aria-label={shownId ? `The journey of ${shownId}` : 'The latest breach'} aria-busy={waiting} data-arrive={via === 'pointer' || undefined}>
               <header className="ic-head" data-tour="ic-head">
                 {known ? <h2>{known.breach.title}</h2> : <span className="mn-skel ic-shape-title" aria-hidden />}
                 <div className="ic-meta">
@@ -261,7 +261,7 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
                   </p>
                 ) : (
                   <p className="ic-verdict ic-shape-lines" data-waiting role="status">
-                    <span className="mn-sr">Fetching the journey of {shownId}…</span>
+                    <span className="mn-sr">Fetching {shownId ? `the journey of ${shownId}` : 'the latest breach'}…</span>
                     <span className="mn-skel" style={{ width: '92%' }} aria-hidden />
                     <span className="mn-skel ic-shape-more" style={{ width: '56%' }} aria-hidden />
                   </p>
@@ -273,7 +273,7 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
                 // from its ending, when the list row knows it; opened by its number alone, four.
                 <>
                   <JourneySkeleton />
-                  <StagesSkeleton end={known?.end} directive={known ? Boolean(known.directive) : undefined} real={known?.real} />
+                  <StageSkeleton end={known?.end} directive={known ? Boolean(known.directive) : undefined} real={known?.real} />
                 </>
               ) : (
                 <>
@@ -282,15 +282,17 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
                     key={`${life.breach.id}-${replay}`}
                     life={life}
                     play={via === 'pointer'}
-                    onJump={jump}
+                    picked={station}
+                    onPick={(id) => setPressed({ breachId: life.breach.id, station: id })}
                     onReplay={() => {
                       setVia('pointer');
                       setReplay((n) => n + 1);
                     }}
                   />
 
-                  <Stages
+                  <Stage
                     life={life}
+                    station={station}
                     activeDirectives={directives.filter((r) => r.status === 'active').length}
                     onOpenDirective={(id) => navigate(`#/directives/${id}`)}
                     onOpenRefit={(id) => navigate(`#/refits/${id}`)}
@@ -301,19 +303,8 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
             </article>
           ) : (
             <div className="ic-blank">
-              <h2>Find a breach</h2>
-              <p>
-                Search by its number, its title, the device it was raised on, the directive it fits or the crew it belongs to. Pick one to see its
-                whole journey: where it was stopped, or how it reached an officer.
-              </p>
-              <p className="ic-blank-keys">
-                <span>
-                  <kbd>/</kbd> Search
-                </span>
-                <span>
-                  <kbd>J</kbd> <kbd>K</kbd> Step through the list
-                </span>
-              </p>
+              <h2>No breach has that number</h2>
+              <p>Check the number, or search for its title or device.</p>
             </div>
           )}
         </div>

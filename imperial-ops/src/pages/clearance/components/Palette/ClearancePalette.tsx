@@ -5,6 +5,7 @@
 import { Command } from 'cmdk';
 import { Bell, CalendarClock, Filter, History, House, Moon, Search, Siren, Sun, Telescope, UserPlus } from 'lucide-react';
 import { HalloweenCommand } from '../../../../components/Halloween/HalloweenCommand';
+import { ShortcutsCommand } from '../../../../components/Shortcuts/ShortcutsCommand';
 import type { Theme } from '../../../../hooks/useTheme';
 import type { Person } from '../../model/types';
 
@@ -106,6 +107,7 @@ export function ClearancePalette({
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             Switch to {theme === 'dark' ? 'light' : 'dark'} theme
           </Command.Item>
+          <ShortcutsCommand run={run} />
           <HalloweenCommand run={run} />
         </Command.Group>
       </Command.List>

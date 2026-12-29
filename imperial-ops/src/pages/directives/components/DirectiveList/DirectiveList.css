@@ -1,22 +1,23 @@
-/* The directive list: title, search, status tabs, rows and keyboard hints.
+/* The directive list: title, search, status tabs, and rows.
  * (The column itself, .mn-list, is part of the shell: see styles/shell.css.) */
 
 .mn-list-head {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 18px 16px 12px;
+  padding: 16px 16px 12px;
 }
 
 .mn-list-title {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .mn-list-title h1 {
   margin: 0;
   font-size: 20px;
+  line-height: 28px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -39,25 +40,25 @@
 }
 
 .mn-list-tools .mn-tab {
-  padding: 0 7px;
+  padding: 0 8px;
 }
 
 .mn-rows {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 2px 8px 12px;
+  padding: 8px 8px 12px;
   scroll-padding: 8px;
   /* Scroll edge: content fades under the header rather than hitting a hard line. */
-  mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 8px, #000 calc(100% - 16px), transparent 100%);
 }
 
 .mn-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 10px 10px 12px;
-  border-radius: 9px;
+  padding: 8px 12px;
+  border-radius: 10px;
   cursor: default;
   transition: background-color 120ms ease;
 }
@@ -71,13 +72,12 @@
 }
 
 .mn-row[data-selected] {
-  background: var(--l4);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--raised);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .mn-row:hover:not([data-selected]) {
-    background: var(--l3);
+    background: var(--tint);
   }
 }
 
@@ -91,25 +91,21 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .mn-row:not([data-selected]) .mn-row-name {
-  color: var(--row-name);
+  color: var(--text);
 }
 
 .mn-row-meta {
   display: flex;
   gap: 8px;
-  margin-top: 1px;
+  margin-top: 4px;
   overflow: hidden;
   white-space: nowrap;
   font-size: 12px;
-  color: var(--fg-3);
-}
-
-.mn-row-meta .mn-mono {
-  font-size: 12px;
+  color: var(--muted);
 }
 
 /* A window's countdown and the not-chatter flag: kept whole, so the crew name truncates first. */
@@ -128,32 +124,6 @@
   flex: none;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-}
-
-:root[data-mn-theme='light'] .mn-row[data-selected] {
-  background: var(--chip);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    var(--shadow-chip);
-}
-
-.mn-hints {
-  display: flex;
-  gap: 16px;
-  padding: 10px 16px 12px;
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--fg-3);
-}
-
-.mn-hints span {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.mn-hints kbd {
-  margin-right: 3px;
 }
 
 /* A directive that has just been petitioned from an overnight suggestion travels down into the list

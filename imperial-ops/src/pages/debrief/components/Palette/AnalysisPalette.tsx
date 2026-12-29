@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import { Command } from 'cmdk';
 import { Bell, CalendarClock, Filter, History, Moon, Search, Siren, Sun, Telescope, Users } from 'lucide-react';
 import { HalloweenCommand } from '../../../../components/Halloween/HalloweenCommand';
+import { ShortcutsCommand } from '../../../../components/Shortcuts/ShortcutsCommand';
 import type { Theme } from '../../../../hooks/useTheme';
 import { SYSTEMS } from '../../data/mockData';
 import { CAUSES, CAUSE_LABEL, HORIZONS, LOOKBACKS } from '../../model/labels';
@@ -138,6 +139,7 @@ export function AnalysisPalette({
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             Switch to {theme === 'dark' ? 'light' : 'dark'} theme
           </Command.Item>
+          <ShortcutsCommand run={run} />
           <HalloweenCommand run={run} />
         </Command.Group>
       </Command.List>

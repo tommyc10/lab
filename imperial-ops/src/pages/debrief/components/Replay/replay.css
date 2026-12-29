@@ -1,10 +1,10 @@
-/* The debrief's replay: its header and run, the extract's grid, the bars, the week chart, the
+/* The debrief's replay: the extract's grid, the bars, the week chart, the
  * lists, the trace drawer and the extract's diagnostics. The chapters and the dispatch dock keep
  * their own files (Chapters/chapters.css, Replay/dock.css). Shares the ol-
  * family with the projection (Panel, charts.css, layout.css) and adds what only a replay needs.
  *
  * Colour is status only. Green is what a directive or refit would explain (caught). Red is a real
- * breach. Amber is a petitioned directive. Orange is a field recorded too rarely to trust. Unknowns
+ * breach. Orange is a petitioned directive, or a field recorded too rarely to trust. Unknowns
  * are hatched, a shape rather than a colour, so they never read as zero. */
 
 /* ---------- the pane and the page ---------- */
@@ -16,12 +16,12 @@
 .ol-rpage {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   box-sizing: border-box;
   min-height: 100%;
   max-width: 2400px;
   margin: 0 auto;
-  padding: 18px 20px 28px;
+  padding: 12px 40px 40px;
 }
 
 /* A view picked with the pointer rises in; one picked with a key is just there. */
@@ -32,8 +32,7 @@
 /* The first open of the app: panels rise on a stagger, holding their skeletons. When the run lands
  * the marks draw themselves, and what had a shape brightens from where stale content sits, so
  * nothing on the page goes blank on the way. */
-.ol-rpage[data-enter] .ol-panel,
-.ol-rpage[data-enter] .ol-head {
+.ol-rpage[data-enter] .ol-panel {
   animation: ol-arrive 220ms var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 40ms);
 }
@@ -74,181 +73,10 @@
   }
 }
 
-/* ---------- the header: what this is, what it found, the run ---------- */
-
-.ol-head {
-  padding: 4px 2px 8px;
-}
-
-.ol-head-top {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  margin-bottom: 8px;
-}
-
-.ol-kind {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 9px;
-  border-radius: 999px;
-  background: var(--tint);
-  box-shadow: inset 0 0 0 1px var(--line);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--fg-2);
-  white-space: nowrap;
-}
-
-.ol-head-note {
-  font-size: 12px;
-  color: var(--fg-3);
-}
-
-.ol-head-lead {
-  max-width: 96ch;
-}
-
-.ol-lead-1 {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--fg-2);
-  text-wrap: pretty;
-}
-
-.ol-lead-2 {
-  margin: 4px 0 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--fg-2);
-  text-wrap: pretty;
-}
-
-.ol-head-lead code {
-  font-family: 'Geist Mono Variable', ui-monospace, monospace;
-  font-size: 12px;
-  color: var(--fg);
-}
-
-.ol-fig {
-  display: inline-block;
-  font-weight: 600;
-  color: var(--fg);
-  font-variant-numeric: tabular-nums;
-  border-radius: 4px;
-}
-
-/* The run: three steps in a well. The beam travels round it while the engine works. */
-.ol-ledger {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  width: fit-content;
-  max-width: 100%;
-  margin: 10px 0 0;
-  padding: 4px;
-  border-radius: 9px;
-  background: var(--well-2);
-  box-shadow: inset 0 0 0 1px var(--line);
-  list-style: none;
-}
-
-.ol-ledger li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  height: 24px;
-  padding: 0 9px;
-  font-size: 12px;
-  color: var(--fg-3);
-  white-space: nowrap;
-  transition: color 150ms ease;
-}
-
-.ol-ledger li + li::before {
-  content: '';
-  width: 10px;
-  height: 1px;
-  margin-right: 4px;
-  margin-left: -6px;
-  background: var(--line-2);
-}
-
-.ol-ledger li[data-state='now'],
-.ol-ledger li[data-state='done'] {
-  color: var(--fg-2);
-}
-
-.ol-ledger-mark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--line-2);
-}
-
-.ol-ledger li[data-state='now'] .ol-ledger-mark {
-  box-shadow: inset 0 0 0 1.5px var(--fg-3);
-}
-
-.ol-ledger-mark {
-  transition:
-    background-color 150ms ease,
-    box-shadow 150ms ease,
-    color 150ms ease;
-}
-
-/* The dot and the tick share one cell. Changing state cross-fades them; mounting doesn't,
- * so a run that's already finished shows its ticks at once when its view comes back. */
-.ol-ledger-mark > * {
-  grid-area: 1 / 1;
-  transition:
-    opacity 300ms cubic-bezier(0.2, 0, 0, 1),
-    transform 300ms cubic-bezier(0.2, 0, 0, 1),
-    filter 300ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.ol-ledger-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--fg-2);
-  opacity: 0;
-}
-
-.ol-ledger li[data-state='now'] .ol-ledger-dot {
-  opacity: 1;
-  animation: ol-breathe 1200ms ease-in-out infinite;
-}
-
-.ol-ledger-tick {
-  opacity: 0;
-  transform: scale(0.25);
-  filter: blur(4px);
-}
-
-.ol-ledger li[data-state='done'] .ol-ledger-tick {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
-.ol-ledger li[data-state='done'] .ol-ledger-mark {
-  background: var(--tint-2);
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  color: var(--fg);
-}
-
-@keyframes ol-breathe {
-  50% {
-    opacity: 0.35;
-  }
+/* What an extract covers, over its chapters. */
+.ol-extract-line {
+  margin: 12px 0;
+  color: var(--muted);
 }
 
 /* ---------- the report's grid ---------- */
@@ -256,7 +84,7 @@
 .ol-rgrid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 10px;
+  gap: 40px;
 }
 
 .ol-rgrid > .ol-panel {
@@ -277,7 +105,7 @@
 
 @container analysis (max-width: 760px) {
   .ol-rpage {
-    padding: 14px 14px 24px;
+    padding: 16px 16px 24px;
   }
   .ol-rgrid > .ol-panel {
     grid-column: 1 / -1 !important;
@@ -340,24 +168,24 @@
 }
 :is(.ol-segment, .ol-swatch)[data-tone='ring'] {
   background: transparent;
-  box-shadow: inset 0 0 0 1px var(--fg-3);
+  box-shadow: inset 0 0 0 1px var(--muted);
 }
 :is(.ol-segment, .ol-swatch, .ol-week-stack i)[data-tone='caught'] {
   background: var(--green);
 }
 :is(.ol-segment, .ol-swatch)[data-tone='caught-2'] {
-  background: color-mix(in srgb, var(--green) 66%, var(--l3));
+  background: color-mix(in srgb, var(--green) 66%, var(--page));
 }
 :is(.ol-segment, .ol-swatch)[data-tone='caught-3'] {
-  background: color-mix(in srgb, var(--green) 40%, var(--l3));
+  background: color-mix(in srgb, var(--green) 40%, var(--page));
 }
 :is(.ol-segment, .ol-swatch, .ol-week-stack i)[data-tone='hatch'] {
   background: repeating-linear-gradient(135deg, var(--tone-3) 0 1.5px, transparent 1.5px 4px), var(--tint);
-  box-shadow: inset 0 0 0 1px var(--line-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 :is(.ol-segment, .ol-swatch)[data-tone='hatch-2'] {
   background: repeating-linear-gradient(45deg, var(--tone-3) 0 1px, transparent 1px 4px), var(--tint);
-  box-shadow: inset 0 0 0 1px var(--line-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .ol-swatch {
@@ -370,15 +198,15 @@
 .ol-key-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   width: 100%;
   min-width: 0;
   height: 28px;
   padding: 0 8px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   background: transparent;
-  color: var(--fg-2);
+  color: var(--muted);
   font-size: 12px;
   text-align: left;
   transition:
@@ -388,7 +216,7 @@
 
 .ol-key-btn b {
   font-weight: 600;
-  color: var(--fg);
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -402,8 +230,7 @@
 }
 
 .ol-key-btn[data-picked] {
-  background: var(--l4);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--raised);
 }
 
 .ol-key-btn[data-hot]:not([data-picked]) {
@@ -419,7 +246,7 @@
 
 .ol-key-share {
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -427,7 +254,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 2px 4px;
-  margin: 10px -8px 0;
+  margin: 12px -8px 0;
   padding: 0;
   list-style: none;
 }
@@ -454,8 +281,8 @@
   position: absolute;
   right: 8px;
   transform: translateY(50%);
-  font-size: 11px;
-  color: var(--fg-3);
+  font-size: 12px;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -476,7 +303,7 @@
 }
 
 .ol-weeks-grid[data-base] {
-  background: var(--line-3);
+  background: var(--line-strong);
 }
 
 .ol-week {
@@ -495,7 +322,7 @@
   content: '';
   position: absolute;
   inset: 0 0 0 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--tint);
   opacity: 0;
   transition: opacity 120ms ease;
@@ -538,14 +365,14 @@
   position: absolute;
   top: -4px;
   bottom: 0;
-  border-radius: 4px;
-  border: 1px solid var(--line-3);
-  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
   pointer-events: none;
 }
 
 .ol-weeks-plot[data-brushing] .ol-brush {
-  border-color: var(--fg-3);
+  border-color: var(--muted);
 }
 
 .ol-weeks-x {
@@ -556,8 +383,8 @@
 .ol-weeks-x span {
   position: absolute;
   top: 5px;
-  font-size: 11px;
-  color: var(--fg-3);
+  font-size: 12px;
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -571,7 +398,7 @@
   flex: none;
   font-family: 'Geist Mono Variable', ui-monospace, monospace;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 /* ---------- lists: gaps, hypothetical, unknowns ---------- */
@@ -589,7 +416,7 @@
   gap: 2px;
   flex: 1;
   min-height: 0;
-  margin: 0 -6px;
+  margin: 0 -8px;
   padding: 0;
   overflow: auto;
   list-style: none;
@@ -599,13 +426,13 @@
 .ol-caveat {
   margin: 0 0 8px;
   font-size: 12px;
-  line-height: 1.5;
-  color: var(--fg-3);
+  line-height: var(--leading);
+  color: var(--muted);
 }
 
 .ol-caveat b {
   font-weight: 600;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .ol-row {
@@ -614,9 +441,9 @@
   gap: 12px;
   width: 100%;
   min-width: 0;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 10px;
   background: transparent;
   color: inherit;
   text-align: left;
@@ -635,19 +462,18 @@
 }
 
 .ol-row[data-picked] {
-  background: var(--l4);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--raised);
 }
 
 .ol-row-icon {
   flex: none;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ol-row-main {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   flex: 1;
   min-width: 0;
 }
@@ -657,28 +483,23 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  color: var(--row-name);
+  color: var(--text);
 }
 
 .ol-row[data-picked] .ol-row-title {
-  color: var(--fg);
-}
-
-.ol-row-title .ol-device {
-  font-size: 12px;
-  color: var(--fg-2);
+  color: var(--text);
 }
 
 .ol-row-meta {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
   overflow: hidden;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -703,17 +524,6 @@
   white-space: normal;
 }
 
-.ol-row-spark {
-  flex: none;
-  width: 56px;
-  height: 22px;
-}
-
-.ol-row-spark .ol-spark {
-  width: 100%;
-  height: 100%;
-}
-
 .ol-row-num {
   display: flex;
   flex-direction: column;
@@ -723,15 +533,15 @@
 }
 
 .ol-row-num b {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--fg);
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .ol-row-num small {
-  font-size: 11px;
-  color: var(--fg-3);
+  font-size: 12px;
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -744,32 +554,23 @@
 .ol-status {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex: none;
-  height: 20px;
-  padding: 0 7px;
-  border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .ol-status[data-status='petitioned'] {
-  background: color-mix(in srgb, var(--amber) 10%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 22%, transparent);
-  color: var(--amber);
+  color: var(--orange);
 }
 
 .ol-status[data-status='active'] {
-  background: color-mix(in srgb, var(--green) 10%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 22%, transparent);
   color: var(--green);
 }
 
 .ol-status[data-status='inactive'] {
-  background: var(--tint);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ol-status[data-status='inactive']::before {
@@ -777,7 +578,7 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1.5px var(--fg-3);
+  box-shadow: inset 0 0 0 1.5px var(--muted);
 }
 
 /* ---------- dispatches ---------- */
@@ -788,37 +589,37 @@
   width: 20px;
   height: 20px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--tint);
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .ol-life {
   display: inline-flex;
   align-items: center;
   height: 20px;
-  padding: 0 7px;
+  padding: 0 8px;
   border-radius: 999px;
   background: var(--tint);
   box-shadow: inset 0 0 0 1px var(--line);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  color: var(--fg-2);
+  color: var(--muted);
   white-space: nowrap;
 }
 
 .ol-life[data-life='closedByHand'] {
-  color: var(--fg);
+  color: var(--text);
 }
 
 .ol-life[data-life='open'] {
   background: transparent;
-  box-shadow: inset 0 0 0 1px var(--line-3);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .ol-more {
   display: flex;
-  margin: 12px auto 6px;
+  margin: 12px auto 8px;
 }
 
 /* ---------- the trace drawer ---------- */
@@ -834,11 +635,11 @@
   width: min(440px, calc(100% - 24px));
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 14px;
-  background: var(--l2);
+  border-radius: 10px;
+  background: var(--page);
   box-shadow:
     inset 0 1px 0 var(--glass-edge),
-    0 0 0 1px var(--line-2),
+    0 0 0 1px var(--line-strong),
     var(--shadow-palette);
   outline: none;
   touch-action: pan-y;
@@ -869,9 +670,9 @@
   left: 5px;
   width: 4px;
   height: 36px;
-  margin-top: -18px;
+  margin-top: -16px;
   border-radius: 999px;
-  background: var(--line-2);
+  background: var(--line-strong);
   transition: background-color 150ms ease;
 }
 
@@ -881,12 +682,12 @@
   gap: 8px;
   flex: none;
   height: 50px;
-  padding: 0 10px 0 20px;
+  padding: 0 12px 0 24px;
   border-bottom: 1px solid var(--line);
 }
 
 .ol-trace-head code {
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .ol-trace-close {
@@ -902,7 +703,7 @@
 .ol-trace-body {
   flex: 1;
   min-height: 0;
-  padding: 16px 20px 24px;
+  padding: 16px 24px 24px;
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -912,8 +713,8 @@
 }
 
 .ol-trace-title {
-  margin: 0 0 6px;
-  font-size: 15px;
+  margin: 0 0 8px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.35;
@@ -923,17 +724,17 @@
 .ol-trace-meta {
   margin: 0;
   font-size: 12px;
-  line-height: 1.65;
-  color: var(--fg-3);
+  line-height: var(--leading);
+  color: var(--muted);
 }
 
 .ol-trace-verdict {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   margin: 16px 0 4px;
-  padding: 12px 14px;
+  padding: 12px 16px;
   border-radius: 10px;
-  background: var(--well-2);
+  background: var(--page);
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
@@ -945,29 +746,29 @@
 
 .ol-trace-verdict p {
   margin: 2px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--fg-2);
+  font-size: 14px;
+  line-height: var(--leading);
+  color: var(--muted);
 }
 
 .ol-trace-verdict p.ol-trace-lead {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .ol-trace-verdict p.ol-trace-aside {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ol-trace-section h3 {
-  margin: 18px 0 4px;
+  margin: 16px 0 4px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ol-checks {
@@ -979,7 +780,7 @@
 .ol-check {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   padding: 8px 0;
   border-top: 1px solid var(--line);
 }
@@ -990,14 +791,14 @@
   flex: none;
   width: 14px;
   height: 20px;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .ol-check-mark i {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1.5px var(--fg-3);
+  box-shadow: inset 0 0 0 1.5px var(--muted);
 }
 
 .ol-check[data-verdict='match'] .ol-check-mark i {
@@ -1007,13 +808,13 @@
 
 .ol-check[data-verdict='match']:not([data-live]) .ol-check-mark i {
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--amber);
+  box-shadow: inset 0 0 0 1.5px var(--orange);
 }
 
 .ol-check-main {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   flex: 1;
   min-width: 0;
 }
@@ -1021,50 +822,50 @@
 .ol-check-title {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
   height: 20px;
-  font-size: 13px;
-  color: var(--row-name);
+  font-size: 14px;
+  color: var(--text);
 }
 
 .ol-check-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   font-size: 12px;
-  line-height: 1.45;
-  color: var(--fg-3);
+  line-height: var(--leading);
+  color: var(--muted);
 }
 
 .ol-check[data-verdict='match'][data-live] .ol-check-meta {
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .ol-check-link {
   flex: none;
   width: 24px;
   height: 24px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ol-trace-refit {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
   padding: 8px 0;
   border-top: 1px solid var(--line);
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--fg-2);
+  font-size: 14px;
+  line-height: var(--leading);
+  color: var(--muted);
 }
 
 .ol-trace-refit > svg {
   flex: none;
-  margin-top: 3px;
-  color: var(--fg-3);
+  margin-top: 4px;
+  color: var(--muted);
 }
 
 .ol-trace-refit[data-state='covered'] > svg {
@@ -1073,19 +874,19 @@
 
 .ol-trace-refit b {
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .ol-trace-none {
   margin: 0;
   padding: 8px 0;
   border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--fg-3);
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .ol-trace-caveat {
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
 /* ---------- segmented controls with a sliding thumb ---------- */
@@ -1111,31 +912,16 @@
   left: 2px;
   z-index: -1;
   height: calc(100% - 4px);
-  border-radius: 7px;
-  background: var(--l4);
+  border-radius: 6px;
+  background: var(--raised);
   box-shadow: inset 0 0 0 1px var(--line);
   transition:
     transform 240ms var(--ease-in-out),
     width 240ms var(--ease-in-out);
 }
 
-:root[data-mn-theme='light'] .ol-thumb {
-  background: var(--chip);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    var(--shadow-chip);
-}
-
 .ol-thumb[data-snap] {
   transition: none;
-}
-
-.ol-thumbed .mn-tab kbd {
-  height: 18px;
-  min-width: 18px;
-  margin-left: 2px;
-  padding: 0 3px;
-  font-size: 11px;
 }
 
 .ol-rbar .ol-seg-track .mn-tab {
@@ -1145,7 +931,7 @@
 .ol-rbar-scope {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -1161,9 +947,9 @@
 }
 
 .ol-menu-text small {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .mn-menu-item:has(> .ol-menu-text) {
@@ -1199,7 +985,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: 'bar bar' 'label num';
-  gap: 6px 12px;
+  gap: 8px 12px;
   align-items: baseline;
 }
 
@@ -1208,7 +994,7 @@
   height: 6px;
   overflow: hidden;
   border-radius: 2px;
-  background: var(--tint-2);
+  background: var(--tint);
 }
 
 .ol-funnel-bar i {
@@ -1219,7 +1005,7 @@
 }
 
 .ol-funnel li[data-kind='kept'] .ol-funnel-bar i {
-  background: var(--fg);
+  background: var(--text);
 }
 
 .ol-funnel li[data-kind='drop'] .ol-funnel-bar i {
@@ -1228,29 +1014,29 @@
 
 .ol-funnel-label {
   grid-area: label;
-  font-size: 13px;
-  color: var(--fg-2);
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .ol-funnel b {
   grid-area: num;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--fg);
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .ol-funnel li[data-kind='drop'] b {
   font-weight: 500;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .ol-cal-strip {
   position: relative;
   height: 18px;
-  margin-top: 6px;
+  margin-top: 8px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--tone-4);
 }
 
@@ -1262,24 +1048,24 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  background: repeating-linear-gradient(135deg, var(--tone-2) 0 1.5px, transparent 1.5px 4px), var(--l3);
-  box-shadow: inset 0 0 0 1px var(--line-3);
+  background: repeating-linear-gradient(135deg, var(--tone-2) 0 1.5px, transparent 1.5px 4px), var(--page);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .ol-cal-strip i[data-scope='one'] {
-  background: repeating-linear-gradient(45deg, var(--tone-3) 0 1px, transparent 1px 4px), var(--l3);
+  background: repeating-linear-gradient(45deg, var(--tone-3) 0 1px, transparent 1px 4px), var(--page);
 }
 
 .ol-cal-ends {
   display: flex;
   justify-content: space-between;
-  margin: 6px 0 4px;
-  font-size: 11px;
-  color: var(--fg-3);
+  margin: 8px 0 4px;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .ol-diag-list {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1288,26 +1074,26 @@
   display: grid;
   grid-template-columns: 128px minmax(0, 1fr);
   gap: 12px;
-  padding: 9px 0;
+  padding: 8px 0;
   border-top: 1px solid var(--line);
 }
 
 .ol-diag-list b {
   font-size: 12px;
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .ol-diag-list li > span {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--fg-2);
+  font-size: 14px;
+  line-height: var(--leading);
+  color: var(--muted);
 }
 
 .ol-diag-ok {
   margin: 8px 0 0;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ol-since {
@@ -1320,8 +1106,8 @@
 .ol-since-move {
   display: flex;
   align-items: center;
-  gap: 6px;
-  color: var(--fg-3);
+  gap: 8px;
+  color: var(--muted);
 }
 
 .ol-fields {
@@ -1338,17 +1124,17 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .ol-field-head code {
-  color: var(--fg) !important;
+  color: var(--text) !important;
 }
 
 .ol-field-head b {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--fg);
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1360,22 +1146,22 @@
   display: block;
   height: 4px;
   overflow: hidden;
-  border-radius: 4px;
-  background: var(--tint-2);
+  border-radius: 6px;
+  background: var(--tint);
 }
 
 .ol-meter i {
   display: block;
   height: 100%;
-  background: var(--fg);
+  background: var(--text);
   transform-origin: left;
 }
 
 .ol-fields p {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 12px;
-  line-height: 1.5;
-  color: var(--fg-3);
+  line-height: var(--leading);
+  color: var(--muted);
 }
 
 /* These draw their own pressed, picked or brushing state; the browser's grey tap flash would double it. */
@@ -1393,12 +1179,12 @@
   .ol-row:hover:not([data-picked]) {
     background: var(--tint);
   }
-  
+
   .ol-trace:hover .ol-trace-grip {
-    background: var(--line-3);
+    background: var(--line-strong);
   }
   .ol-check-link:hover {
-    color: var(--fg);
+    color: var(--text);
   }
 }
 
@@ -1407,7 +1193,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ol-rpage[data-arrive],
   .ol-rpage[data-enter] .ol-panel,
-  .ol-rpage[data-enter] .ol-head,
   [data-land] .ol-wipe,
   [data-land] .ol-grow {
     animation: ol-fade 150ms ease both;
@@ -1426,11 +1211,6 @@
     .ol-trace[data-animate] {
       transform: none;
     }
-    
-  }
-  .ol-ledger-tick {
-    transform: none;
-    filter: none;
   }
   .ol-key-btn:active,
   .ol-row:active {
@@ -1438,7 +1218,7 @@
   }
 }
 
-/* Glass and translucency turn solid when asked. The drawer is already solid; the ledger's well stays. */
+/* Glass and translucency turn solid when asked. The drawer is already solid. */
 @media (prefers-contrast: more) {
   .ol-week[data-out] {
     opacity: 0.45;

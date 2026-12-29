@@ -7,7 +7,7 @@
 }
 
 .cw-wl h3 {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .cw-wl-plot {
@@ -31,7 +31,7 @@
   background: transparent;
   font-size: 12px;
   text-align: left;
-  color: var(--fg-3);
+  color: var(--muted);
   transition:
     background-color 120ms ease,
     color 120ms ease;
@@ -39,9 +39,9 @@
 
 .cw-wl-lane[data-own] {
   height: 34px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .cw-wl-lane:focus-visible {
@@ -69,7 +69,7 @@
 .cw-wl-lane[data-own] .cw-wl-bar {
   top: calc(50% - 8px);
   height: 16px;
-  border-radius: 4px;
+  border-radius: 6px;
   opacity: 1;
 }
 
@@ -93,8 +93,8 @@
 .cw-wl-bar b {
   flex: none;
   height: 100%;
-  background: var(--cw-late);
-  box-shadow: -2px 0 0 var(--l2);
+  background: var(--orange);
+  box-shadow: -2px 0 0 var(--page);
 }
 
 /* Drawing in: each bar is uncovered from its left, the neighbours 40ms after one another. */
@@ -146,20 +146,20 @@
   top: 0;
   bottom: 0;
   width: 0;
-  border-left: 1px dashed var(--line-3);
+  border-left: 1px dashed var(--line-strong);
 }
 
 .cw-wl-rules i[data-directive='now'] {
-  border-left: 1px solid var(--fg-2);
+  border-left: 1px solid var(--muted);
 }
 
 .cw-wl-axis {
   height: 18px;
   margin-top: 8px;
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   line-height: 1.35;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-wl-axis span {
@@ -169,12 +169,12 @@
 }
 
 .cw-wl-axis[data-side='top'] {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .cw-wl-axis b {
   font-weight: 500;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .cw-wl-axis span[data-edge='mid'] {
@@ -188,59 +188,9 @@
 }
 
 .cw-wl-note {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 12px;
-  color: var(--fg-3);
-}
-
-.cw-wl-code {
-  font-family: 'Geist Mono Variable', ui-monospace, monospace;
-  font-size: 12px;
-}
-
-.cw-wl-note b {
-  font-weight: 600;
-  color: var(--fg-2);
-}
-
-/* ---------- while the refit is on its way (RefitLanesSkeleton) ----------
- * The picture is the refit's run with 7% of it either side, so the run is 7/114 to 107/114 across. */
-
-.cw-wl-track .mn-skel {
-  position: absolute;
-  top: calc(50% - 3px);
-  left: calc(100% * 7 / 114);
-  width: calc(100% * 100 / 114);
-  height: 6px;
-  border-radius: 2px;
-}
-
-.cw-wl-lane[data-own] .mn-skel {
-  top: calc(50% - 8px);
-  height: 16px;
-  border-radius: 4px;
-}
-
-.cw-wl-axis .mn-skel {
-  position: absolute;
-  top: 3px;
-  width: 70px;
-  height: 8px;
-}
-
-.cw-wl-axis .mn-skel[data-edge='start'] {
-  left: calc(100% * 7 / 114);
-}
-
-.cw-wl-axis .mn-skel[data-edge='mid'] {
-  left: 55%;
-  width: 56px;
-  transform: translateX(-50%);
-}
-
-.cw-wl-axis .mn-skel[data-edge='end'] {
-  right: calc(100% * 7 / 114);
-  width: 96px;
+  color: var(--muted);
 }
 
 /* With room to spare (the rail has dropped under the timeline), the names get more of it. */
@@ -252,8 +202,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   button.cw-wl-lane:hover {
-    background: var(--l3);
-    color: var(--fg);
+    background: var(--tint);
+    color: var(--text);
   }
   button.cw-wl-lane:hover .cw-wl-bar {
     opacity: 0.8;

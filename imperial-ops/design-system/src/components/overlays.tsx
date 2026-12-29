@@ -40,16 +40,16 @@ export function MenuContent({ align = "start", className, ...props }: Plain<Base
 }
 
 // 30px tall, 6px corners. data-highlighted is the hovered or arrowed-to item.
-const ITEM = "flex h-[30px] cursor-default items-center gap-2 rounded-sm px-2.5 text-sm font-medium text-fg-2 outline-none select-none data-highlighted:bg-tint-2 data-highlighted:text-fg data-disabled:opacity-40"
+const ITEM = "flex h-[30px] cursor-default items-center gap-2 rounded-sm px-2 text-base font-medium text-muted outline-none select-none data-highlighted:bg-tint data-highlighted:text-text data-disabled:opacity-40"
 
 export function MenuItem({ danger, className, ...props }: Plain<BaseMenu.Item.Props> & { danger?: boolean }) {
-  return <BaseMenu.Item className={cn(ITEM, danger && "text-danger-fg data-highlighted:bg-red-wash data-highlighted:text-danger-fg", className)} {...props} />
+  return <BaseMenu.Item className={cn(ITEM, danger && "text-red data-highlighted:bg-red-wash data-highlighted:text-red", className)} {...props} />
 }
 
 /** One of a set; the chosen one shows a tick. */
 export function MenuRadioItem({ className, children, ...props }: Plain<BaseMenu.RadioItem.Props>) {
   return (
-    <BaseMenu.RadioItem className={cn(ITEM, "pl-1.5 data-checked:text-fg", className)} {...props}>
+    <BaseMenu.RadioItem className={cn(ITEM, "pl-1.5 data-checked:text-text", className)} {...props}>
       <span className="flex w-[18px]">
         <BaseMenu.RadioItemIndicator>
           <CheckIcon className="size-3.5" strokeWidth={2.5} />
@@ -61,7 +61,7 @@ export function MenuRadioItem({ className, children, ...props }: Plain<BaseMenu.
 }
 
 export function MenuLabel({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("px-2.5 pt-1.5 pb-1 text-xs font-medium text-fg-3", className)} {...props} />
+  return <div className={cn("px-2 pt-2 pb-1 text-xs font-medium text-muted", className)} {...props} />
 }
 
 export function MenuSeparator() {
@@ -77,7 +77,7 @@ export function PopoverContent({ align = "start", className, ...props }: Plain<B
   return (
     <BasePopover.Portal>
       <BasePopover.Positioner align={align} sideOffset={6} className="z-50">
-        <BasePopover.Popup className={cn("glass-menu w-72 p-3 text-sm", POP, className)} {...props} />
+        <BasePopover.Popup className={cn("glass-menu w-72 p-4 text-base", POP, className)} {...props} />
       </BasePopover.Positioner>
     </BasePopover.Portal>
   )
@@ -94,7 +94,7 @@ export function Tooltip({ label, children }: { label: React.ReactNode; children:
       <BaseTooltip.Trigger render={children} />
       <BaseTooltip.Portal>
         <BaseTooltip.Positioner sideOffset={6} className="z-50">
-          <BaseTooltip.Popup className={cn("surface-tip flex items-center gap-1.5 px-[11px] py-2 text-xs text-fg-2", POP)}>
+          <BaseTooltip.Popup className={cn("surface-tip flex items-center gap-1.5 px-3 py-2 text-xs text-muted", POP)}>
             {label}
           </BaseTooltip.Popup>
         </BaseTooltip.Positioner>
@@ -109,7 +109,7 @@ export const Dialog = BaseDialog.Root
 export const DialogTrigger = BaseDialog.Trigger
 export const DialogClose = BaseDialog.Close
 
-/** Solid, 14px corners, the biggest shadow. The page behind is dimmed, never blurred. */
+/** Solid, 10px corners, the biggest shadow. The page behind is dimmed, never blurred. */
 export function DialogContent({
   title,
   description,
@@ -122,7 +122,7 @@ export function DialogContent({
       <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-overlay transition-opacity duration-[180ms] ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" />
       <BaseDialog.Popup
         className={cn(
-          "surface-dialog fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-96px)] w-[min(520px,calc(100vw-48px))] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 p-5 outline-none",
+          "surface-dialog fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-96px)] w-[min(520px,calc(100vw-48px))] -translate-x-1/2 -translate-y-1/2 flex-col gap-6 p-6 outline-none",
           "transition-[opacity,scale] duration-[180ms] ease-out data-starting-style:scale-[0.98] data-starting-style:opacity-0 data-ending-style:scale-[0.98] data-ending-style:opacity-0",
           className
         )}
@@ -130,8 +130,8 @@ export function DialogContent({
       >
         <div>
           {/* Every dialog has a title, so a screen reader can announce what just opened. */}
-          <BaseDialog.Title className="type-card-title">{title}</BaseDialog.Title>
-          {description && <BaseDialog.Description className="mt-1 text-sm leading-normal text-fg-2">{description}</BaseDialog.Description>}
+          <BaseDialog.Title className="type-section">{title}</BaseDialog.Title>
+          {description && <BaseDialog.Description className="mt-1 text-base leading-normal text-muted">{description}</BaseDialog.Description>}
         </div>
         {children}
       </BaseDialog.Popup>

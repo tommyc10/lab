@@ -23,8 +23,6 @@ const KINDS: Record<VerdictGroup, Verdict[]> = {
   unknown: ['unevaluable', 'unavailable'],
 };
 
-const DRAG = 'Drag across weeks to narrow the dispatches';
-
 type Pick = Extract<Focus, { kind: 'group' } | { kind: 'verdict' }>;
 const same = (a: Focus | null, b: Pick) => !!a && a.kind === b.kind && (a.kind === 'group' ? a.group === (b as { group: VerdictGroup }).group : (a as { verdict: Verdict }).verdict === (b as { verdict: Verdict }).verdict);
 /** "3 in 4 dispatches closed by hand have…", worded so every share reads as a sentence. */
@@ -51,7 +49,7 @@ export function VerdictChapter({ r, focus, onFocus, range, onRange }: { r: Repla
   return (
     <div className="ol-ch" data-fill>
       <p className="ol-vline ol-fade">
-        <b>{words.lead}</b> {words.rest} <span>{num(r.groups.explained)} would be explained and {num(r.groups.unknown)} couldn’t be checked, of {num(hand)}.</span>
+        {words.lead} {words.rest}
       </p>
 
       <div className="ol-seg-bar ol-vbar ol-wipe" role="group" aria-label="Dispatches closed by hand, by verdict" data-picking={picking || undefined}>
@@ -106,7 +104,7 @@ export function VerdictChapter({ r, focus, onFocus, range, onRange }: { r: Repla
         })}
       </div>
 
-      <Panel area="weeks" title="Week by week" meta={range ? 'Drag again to change, Esc to let go' : DRAG} table={<WeekTable weeks={r.weeks} />}>
+      <Panel area="weeks" title="Week by week" table={<WeekTable weeks={r.weeks} />}>
         <div className="ol-vweeks">
           <WeekChart weeks={r.weeks} range={range} onRange={onRange} />
         </div>
@@ -121,7 +119,7 @@ export function VerdictSkeleton({ expect }: { expect: Expect }) {
   return (
     <div className="ol-ch" data-fill inert>
       <p className="ol-vline">
-        <Lines chars={134} />
+        <Lines chars={76} />
       </p>
       <div className="ol-seg-bar ol-vbar">
         <span className="mn-skel ol-segment-skel" />
@@ -160,7 +158,6 @@ export function VerdictSkeleton({ expect }: { expect: Expect }) {
         <Panel
           area="weeks"
           title="Week by week"
-          meta={DRAG}
           actions={
             <span className="mn-icon-btn ol-panel-toggle">
               <Table2 size={14} className="ol-toggle-table" />

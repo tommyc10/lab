@@ -1,8 +1,7 @@
 /* Why the directive was petitioned: the summary, a warning if it matched a real breach,
- * the conditions it matches on (written like code), and a few key facts. */
+ * and the conditions it matches on, written like code. */
 
 import { AlertTriangle } from 'lucide-react';
-import { shortDate } from '../../../../lib/format';
 import { crewById } from '../../data/mockData';
 import type { RelatedBreach, Directive } from '../../model/types';
 import './Evidence.css';
@@ -36,23 +35,9 @@ export function Evidence({ directive, onOpenBreach }: { directive: Directive; on
         {/* Every directive is locked to one crew. */}
         <div>
           <span className="mn-code-kw">  and</span> crew <span className="mn-code-op">=</span>{' '}
-          <span className="mn-code-val">{crew.name}</span> <span className="mn-code-cm">// scope, locked</span>
+          <span className="mn-code-val">{crew.name}</span>
         </div>
       </div>
-      <dl className="mn-kv">
-        <div>
-          <dt>Median clear</dt>
-          <dd>{directive.evidence.medianClear}</dd>
-        </div>
-        <div>
-          <dt>Recurrence</dt>
-          <dd>{directive.evidence.recurrence}</dd>
-        </div>
-        <div>
-          <dt>Created</dt>
-          <dd>{shortDate(directive.createdAt)}</dd>
-        </div>
-      </dl>
     </section>
   );
 }

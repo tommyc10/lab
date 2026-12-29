@@ -14,16 +14,6 @@ export const STATION_LABEL: Record<StationId, string> = {
   delivered: 'Delivered',
 };
 
-/** What each checkpoint asks. */
-export const STATION_ASKS: Record<StationId, string> = {
-  raised: 'A sensor saw something and opened a breach.',
-  refits: 'Was it raised during planned work on the same thing?',
-  directives: 'Does an active directive say this is chatter?',
-  duplicates: 'Is the same fault already open?',
-  enrichment: 'Not chatter: the Imperial Ops crew adds what the owner will need.',
-  delivered: 'Handed to the crew that owns it.',
-};
-
 /** How many checkpoints a breach reaches, by how it ended: held at the refit is two
  *  (raised, refits), delivered is all six. The list row knows the ending before the journey
  *  arrives, so the waiting page can draw as many sections as will land. */

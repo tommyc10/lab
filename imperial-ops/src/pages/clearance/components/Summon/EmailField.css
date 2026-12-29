@@ -1,4 +1,4 @@
-/* The comm address field: a well holding a chip per address, then the text being typed. */
+/* The comm address field: a box holding a chip per address, then the text being typed. */
 
 .ac-email {
   display: flex;
@@ -10,19 +10,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
-  padding: 7px 8px;
+  padding: 8px;
   border-radius: 10px;
-  background: var(--well);
-  box-shadow: inset 0 0 0 1px var(--line-2);
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
   cursor: text;
   transition: box-shadow 150ms ease;
 }
 
 .ac-email-box:focus-within {
   box-shadow:
-    inset 0 0 0 1px var(--line-3),
+    inset 0 0 0 1px var(--line-strong),
     0 0 0 3px var(--focus-glow);
 }
 
@@ -38,12 +38,12 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: var(--fg);
+  color: var(--text);
   font-size: 14px;
 }
 
 .ac-email-box input::placeholder {
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ac-email-chip {
@@ -52,13 +52,13 @@
   gap: 4px;
   max-width: 100%;
   height: 28px;
-  padding: 0 4px 0 10px;
+  padding: 0 4px 0 12px;
   border-radius: 999px;
-  background: var(--l4);
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  font-size: 13px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-size: 14px;
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
   transition:
     opacity 150ms var(--ease-out),
     transform 150ms var(--ease-out);
@@ -71,13 +71,13 @@
 .ac-email-chip:is([data-check='malformed'], [data-check='outside']) {
   background: var(--red-wash);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 35%, transparent);
-  color: var(--danger-fg);
+  color: var(--red);
 }
 
 /* Already let in: it stays, quietly, and is left out when the summonses go. */
 .ac-email-chip[data-check='officer'] {
   background: transparent;
-  color: var(--fg-3);
+  color: var(--muted);
   text-decoration: line-through;
 }
 
@@ -91,7 +91,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--fg-3);
+  color: var(--muted);
   transition:
     background-color 150ms ease,
     color 150ms ease,
@@ -114,39 +114,36 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 13px;
-  color: var(--fg-2);
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .ac-email-problems li[data-blocks] {
-  color: var(--red-text);
+  color: var(--text);
 }
 
 .ac-email-problems b {
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .ac-email-problems li[data-blocks] b {
-  color: var(--red-strong);
+  color: var(--text);
 }
 
 .ac-email-problems .mn-link {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ac-email-x:hover {
     background: var(--tint);
-    color: var(--fg);
+    color: var(--text);
   }
 }
 
 :root[data-mn-theme='light'] .ac-email-chip:not([data-check='malformed'], [data-check='outside'], [data-check='officer']) {
-  background: var(--l2);
-  box-shadow:
-    inset 0 0 0 1px var(--line-2),
-    var(--shadow-chip);
+  background: var(--page);
 }
 
 @media (prefers-reduced-motion: reduce) {

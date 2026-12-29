@@ -1,10 +1,10 @@
-/* The picker: a search over the tree, a card per stream, its sub-streams inside it, and
+/* The picker: a search over the tree, a row per stream, its sub-streams inside it, and
  * each sub-stream's crews as chips. */
 
 .ac-pick {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .ac-pick-bar {
@@ -23,7 +23,7 @@
   flex: 0 1 auto;
   max-width: 50%;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ac-pick-hint kbd {
@@ -32,14 +32,14 @@
 
 .ac-pick-hint b {
   font-weight: 500;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .ac-pick-clear {
   flex: none;
   width: 24px;
   height: 24px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ac-pick-all {
@@ -48,39 +48,34 @@
 }
 
 .ac-pick-empty {
-  padding: 32px 16px;
-  font-size: 13px;
+  padding: 40px 16px;
+  font-size: 14px;
   text-align: center;
 }
 
 .ac-pick-foot {
   margin: 2px 0 0;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ac-streams {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 /* ---------- a stream ---------- */
 
 .ac-stream {
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow:
-    inset 0 1px 0 var(--card-edge),
-    inset 0 0 0 1px var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .ac-stream-head {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 48px;
-  padding: 0 14px 0 6px;
+  padding: 0;
 }
 
 .ac-chev svg {
@@ -108,7 +103,7 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--fg);
+  background: var(--text);
 }
 
 .ac-stream-meta {
@@ -121,37 +116,19 @@
   min-width: 0;
   font-size: 12px;
   white-space: nowrap;
-  color: var(--fg-3);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
   cursor: default;
 }
 
 .ac-stream[data-tick='on'] .ac-stream-meta,
 .ac-stream[data-tick='mixed'] .ac-stream-meta {
-  color: var(--fg-2);
-}
-
-/* How much of the stream they see, at a glance, with the card closed. */
-.ac-meter {
-  flex: none;
-  width: 48px;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--tint-2);
-  overflow: hidden;
-}
-
-.ac-meter i {
-  display: block;
-  height: 100%;
-  background: var(--fg);
-  transform-origin: left;
-  transition: transform 240ms var(--ease-out);
+  color: var(--muted);
 }
 
 /* The parts inside, indented so each box sits under its parent's name. */
 .ac-stream-body {
-  padding: 0 14px 4px 66px;
+  padding: 0 0 4px 58px;
 }
 
 .ac-stream-body[data-animate] {
@@ -170,7 +147,7 @@
 /* ---------- a sub-stream ---------- */
 
 .ac-sub {
-  padding: 10px 0 12px;
+  padding: 12px 0 12px;
   border-top: 1px solid var(--line);
 }
 
@@ -182,7 +159,7 @@
 }
 
 .ac-sub-head .ac-tick {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -190,7 +167,7 @@
   flex: none;
   margin-left: auto;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -199,14 +176,14 @@
 .ac-tick {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
   min-height: 28px;
-  padding: 0 6px 0 0;
+  padding: 0 8px 0 0;
   border: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   background: transparent;
-  color: var(--fg);
+  color: var(--text);
   text-align: left;
 }
 
@@ -228,10 +205,10 @@
   flex: none;
   width: 16px;
   height: 16px;
-  border-radius: 4px;
-  background: var(--well);
-  box-shadow: inset 0 0 0 1px var(--line-3);
-  color: var(--l2);
+  border-radius: 6px;
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--page);
   transition:
     background-color 150ms ease,
     box-shadow 150ms ease,
@@ -245,7 +222,7 @@
 /* Ticked or half ticked: a mid grey, not white, so a page of ticks stays quieter than the one
  * white button. */
 .ac-tick:is([data-tick='on'], [data-tick='mixed']) .ac-box {
-  background: var(--fg-2);
+  background: var(--muted);
   box-shadow: none;
 }
 
@@ -273,24 +250,24 @@
 .ac-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
-  padding-left: 26px;
+  gap: 8px;
+  margin-top: 8px;
+  padding-left: 24px;
 }
 
 .ac-chip {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   max-width: 100%;
   height: 24px;
-  padding: 0 10px 0 7px;
+  padding: 0 12px 0 8px;
   border: 0;
   border-radius: 999px;
   background: transparent;
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  color: var(--fg-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
@@ -306,9 +283,9 @@
 }
 
 .ac-chip[data-on] {
-  background: var(--l4);
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  color: var(--fg);
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--text);
 }
 
 /* A plus while it's off, a check once it's on: one turns into the other. */
@@ -330,7 +307,7 @@
 }
 
 .ac-chip-icon svg:first-child {
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ac-chip-icon svg:last-child {
@@ -366,23 +343,23 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--fg);
-  box-shadow: 0 0 0 2px var(--l3);
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--page);
 }
 
 .ac-chip[data-change='removed'] {
-  color: var(--fg-3);
+  color: var(--muted);
   text-decoration: line-through;
-  text-decoration-color: var(--fg-3);
+  text-decoration-color: var(--muted);
 }
 
 /* Search matches: heavier, underlined, never coloured. */
 .ac-pick mark {
   background: none;
-  color: var(--fg);
+  color: var(--text);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--line-3);
+  text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
 }
 
@@ -394,14 +371,14 @@
 }
 
 .ac-same[data-popup-open] {
-  background: var(--l4);
-  color: var(--fg);
+  background: var(--raised);
+  color: var(--text);
 }
 
 .ac-same-popup {
   width: 320px;
   max-width: calc(100vw - 24px);
-  padding: 6px;
+  padding: 8px;
 }
 
 .ac-same-search {
@@ -411,7 +388,7 @@
   height: 36px;
   padding: 0 8px;
   border-bottom: 1px solid var(--line);
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ac-same-search input {
@@ -420,12 +397,12 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: var(--fg);
-  font-size: 13px;
+  color: var(--text);
+  font-size: 14px;
 }
 
 .ac-same-search input::placeholder {
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ac-same-list {
@@ -440,24 +417,24 @@
   align-items: center;
   gap: 8px;
   height: 34px;
-  padding: 0 8px 0 6px;
+  padding: 0 8px 0 8px;
   border-radius: 6px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  color: var(--fg-2);
+  color: var(--muted);
   cursor: default;
 }
 
 .ac-same-popup [cmdk-item][data-selected='true'] {
-  background: var(--tint-2);
-  color: var(--fg);
+  background: var(--tint);
+  color: var(--text);
 }
 
 .ac-same-avatar {
   flex: none;
   width: 22px;
   height: 22px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .ac-same-name {
@@ -468,15 +445,15 @@
   flex: none;
   font-size: 12px;
   font-weight: 400;
-  color: var(--fg-3);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .ac-same-empty {
-  padding: 20px 8px;
+  padding: 24px 8px;
   text-align: center;
-  font-size: 13px;
-  color: var(--fg-3);
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .ac-same-foot {
@@ -484,27 +461,20 @@
   padding: 8px 8px 4px;
   border-top: 1px solid var(--line);
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ac-chip:hover:not(:disabled):not([data-on]) {
     background: var(--tint);
-    color: var(--fg);
+    color: var(--text);
   }
   .ac-chip[data-on]:hover:not(:disabled) {
-    background: var(--l5);
+    background: var(--raised-hover);
   }
   .ac-tick:hover:not(:disabled):not([data-tick='on']):not([data-tick='mixed']) .ac-box {
-    box-shadow: inset 0 0 0 1px var(--fg-3);
+    box-shadow: inset 0 0 0 1px var(--muted);
   }
-}
-
-:root[data-mn-theme='light'] .ac-chip[data-on] {
-  background: var(--l2);
-  box-shadow:
-    inset 0 0 0 1px var(--line-2),
-    var(--shadow-chip);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -528,7 +498,7 @@
 
 @container clearance (max-width: 640px) {
   .ac-stream-body {
-    padding-left: 14px;
+    padding-left: 16px;
   }
   .ac-chips {
     padding-left: 0;

@@ -22,24 +22,24 @@
 
 .mn-palette {
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--glass-palette);
   -webkit-backdrop-filter: blur(40px) saturate(1.8);
   backdrop-filter: blur(40px) saturate(1.8);
   box-shadow:
     inset 0 1px 0 var(--glass-edge),
-    0 0 0 1px var(--line-2),
+    0 0 0 1px var(--line-strong),
     var(--shadow-palette);
 }
 
 .mn-palette-search {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   height: 52px;
-  padding: 0 18px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--line);
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .mn-palette-search input {
@@ -47,43 +47,43 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: var(--fg);
-  font-size: 15px;
+  color: var(--text);
+  font-size: 14px;
 }
 
 .mn-palette-search input::placeholder {
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .mn-palette-list {
   max-height: 400px;
   overflow-y: auto;
-  padding: 6px;
+  padding: 8px;
 }
 
 .mn-palette [cmdk-group-heading] {
-  padding: 10px 12px 6px;
+  padding: 12px 12px 8px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .mn-palette [cmdk-item] {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   height: 38px;
   padding: 0 12px;
-  border-radius: 9px;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 500;
-  color: var(--fg-2);
+  color: var(--muted);
   cursor: default;
 }
 
 .mn-palette [cmdk-item][data-selected='true'] {
-  background: var(--tint-2);
-  color: var(--fg);
+  background: var(--tint);
+  color: var(--text);
 }
 
 .mn-palette [cmdk-item] kbd {
@@ -95,11 +95,11 @@
   flex: none;
   font-size: 12px;
   font-weight: 400;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .mn-palette-empty {
-  padding: 28px;
+  padding: 24px;
   text-align: center;
-  color: var(--fg-3);
+  color: var(--muted);
 }

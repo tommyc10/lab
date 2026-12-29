@@ -7,8 +7,8 @@ classes and hand-written React components. No component library.
 | --- | --- | --- |
 | The contract | Every token and rule, in one file an agent can read | [`DESIGN.md`](DESIGN.md) (a copy of [`../DESIGN.md`](../DESIGN.md)) |
 | The theme | Tokens, scales and recipes, in the order a system is built | [`src/index.css`](src/index.css) |
-| The components | Seventeen short files, each a base class string plus a lookup table of variants | [`src/components`](src/components) |
-| The lessons | A 19-section page: every idea live, with a note on how to do it yourself | [`src/showcase`](src/showcase) |
+| The components | Sixteen short files, each a base class string plus a lookup table of variants | [`src/components`](src/components) |
+| The page | Every piece live, with one line on why it is that way | [`src/App.tsx`](src/App.tsx) |
 
 ## Look at it
 
@@ -43,7 +43,7 @@ You can take only the components you use. `index.css` is the part that carries t
 | `sonner` | `toast.tsx` | When a toast appears and leaves |
 | `lucide-react` | Icons | |
 
-Everything else (button, badge, tabs, fields, cards, table, list row, stat card, status dot,
+Everything else (button, tabs, fields, sections, notes, table, list row, numbers, status dot,
 hold-to-confirm, charts, skeleton, sidebar pieces) is plain React and Tailwind classes.
 
 ## One rule about `className`
@@ -60,11 +60,7 @@ The app is the source of truth. When a change there touches `DESIGN.md` or
 - `npm run sync:design` copies `../DESIGN.md` over this folder's copy.
 - A new or changed token goes into `src/index.css` twice (light and dark), plus a
   `--color-NAME` line in `@theme inline` if it should become a class.
-- A new pattern gets a component or recipe here, and an entry in the showcase.
+- A new pattern gets a component or recipe here, and a block in `src/App.tsx`.
 
-Known gap: the "In plain CSS" sections (`src/showcase/product-css`) quote the app's CSS as it
-was in October 2026, including the old Debrief's `hc-` classes. The lessons hold, but the
-class names and some values no longer match `src/`.
-
-The shared system this grew into, Bastion, is in `../../../bastion`: plain CSS, a Tailwind
-mapping, and a one-file showcase (`bastion.html`).
+Until December 2026 this folder also held long lessons on an older look (`src/showcase`). They're in
+Git history.

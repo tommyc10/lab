@@ -9,17 +9,17 @@ import { cn } from "@/lib/utils"
 
 const LIST = "max-h-[400px] overflow-y-auto p-1.5"
 // cmdk renders the group heading itself, so it is styled through an attribute selector.
-const GROUP = "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2.5 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-fg-3"
+const GROUP = "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2.5 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted"
 
 function Body({ placeholder, children }: { placeholder: string; children: React.ReactNode }) {
   return (
     <>
-      <div className="flex h-13 items-center gap-2.5 border-b px-4.5 text-fg-3">
+      <div className="flex h-13 items-center gap-2.5 border-b px-4.5 text-muted">
         <SearchIcon className="size-4" />
-        <Command.Input placeholder={placeholder} className="flex-1 bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-3" />
+        <Command.Input placeholder={placeholder} className="flex-1 bg-transparent text-base text-text outline-none placeholder:text-muted" />
       </div>
       <Command.List className={LIST}>
-        <Command.Empty className="p-7 text-center text-sm text-fg-3">No results</Command.Empty>
+        <Command.Empty className="p-7 text-center text-base text-muted">No results</Command.Empty>
         {children}
       </Command.List>
     </>
@@ -66,13 +66,13 @@ export function PaletteItem({ meta, children, className, ...props }: React.Compo
   return (
     <Command.Item
       className={cn(
-        "flex h-9.5 cursor-default items-center gap-2.5 rounded-lg px-3 text-base font-medium text-fg-2 data-[selected=true]:bg-tint-2 data-[selected=true]:text-fg [&>svg]:size-4 [&>svg]:text-fg-3",
+        "flex h-9.5 cursor-default items-center gap-2.5 rounded-lg px-3 text-base font-medium text-muted data-[selected=true]:bg-tint data-[selected=true]:text-text [&>svg]:size-4 [&>svg]:text-muted",
         className
       )}
       {...props}
     >
       {children}
-      {meta && <span className="ml-auto flex shrink-0 items-center gap-1 text-xs font-normal text-fg-3">{meta}</span>}
+      {meta && <span className="ml-auto flex shrink-0 items-center gap-1 text-xs font-normal text-muted">{meta}</span>}
     </Command.Item>
   )
 }

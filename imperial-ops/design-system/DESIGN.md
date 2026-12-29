@@ -1,67 +1,39 @@
 ---
 name: Imperial Ops
 aesthetic: Midnight
-version: 1.0
+version: 2.0
 description: >
-  A dense, keyboard-first command console for an Imperial battle station. Near-black greys, hairline edges,
-  one white accent, colour only for status. Calm until something needs an officer.
+  A calm, keyboard-first command console for an Imperial battle station. One near-black page, hairline
+  rules, one white accent, colour only for status. Every element changes what the officer does next, or it goes.
 source_of_truth:
   product: src/styles/theme.css, src/styles/ui.css, src/styles/shell.css (plain CSS, classes prefixed mn-)
   tailwind_port: design-system/ (Tailwind v4, hand-written components, no component library)
-  shared_system: ../../bastion (Bastion: the base contract, tokens and pieces every product shares)
 
 colors:
   dark: # the home theme
-    surface:
-      l0: "#050505" # sidebar: heaviest material
-      l1: "#0b0b0b" # list pane, code blocks
-      l2: "#101010" # detail pane: the page itself
-      l3: "#161616" # cards
-      l4: "#1c1c1c" # raised controls, selected rows
-      l5: "#242424" # hover on a raised control
-    line:
-      line: "rgba(255,255,255,0.07)" # dividers, card rings
-      line-2: "rgba(255,255,255,0.11)" # buttons, fields, floating things
-      line-3: "rgba(255,255,255,0.18)" # focused field, chart baseline
-    text:
-      fg: "#ededed" # what you read
-      fg-2: "#a3a3a3" # supporting sentences
-      fg-3: "#737373" # labels, meta, placeholders
-      row-name: "#d6d6d6" # an unselected row's name
+    page: "#101010" # everything sits on it: sidebar, list and pane alike
+    raised: "#1c1c1c" # the one thing that's picked, and anything you press
+    line: "rgba(255,255,255,0.08)" # where one part ends and the next begins
+    text: "#ededed" # what you read
+    muted: "#999999" # everything that supports it
     status:
-      green: "#45c47a" # active, validated, caught
-      amber: "#e0a93e" # petitioned, waiting
-      orange: "#f08a4b" # warning, low confidence, needs a look
-      red: "#f0565c" # danger, a real breach, deny
-      orange-wash: "rgba(240,138,75,0.08)"
-      red-wash: "rgba(240,86,92,0.08)"
-      danger-fg: "#f68a8e" # red text on a red wash
-      red-text: "#f3b4b6" # sentences on a red wash
-      red-strong: "#fbd5d6" # bold text on a red wash
-      orange-strong: "#f7c3a2" # bold text on an orange wash
-    accent:
-      primary: "#fafafa"
-      primary-fg: "#0a0a0a"
-      primary-hover: "#e2e2e2"
-    material:
+      green: "#45c47a" # running
+      orange: "#f08a4b" # needs you
+      red: "#f0565c" # real harm
+    accent: { primary: "#fafafa", primary-fg: "#0a0a0a", primary-hover: "#e2e2e2" }
+    mixed: # worked out from the five, never picked by eye
+      line-strong: "text 16%" # fields, buttons, anything floating
+      tint: "text 6%" # hover, key caps, empty tracks
+      raised-hover: "text 5% over raised"
+      orange-wash: "orange 8%"
+      red-wash: "red 8%"
+    glass: # only what floats
       glass: "rgba(24,24,24,0.78)" # action bar, decision form: blur 20px saturate 1.2
       glass-menu: "rgba(28,28,28,0.86)" # menus, popovers: blur 16px saturate 1.2
       glass-palette: "rgba(22,22,22,0.6)" # command palette: blur 40px saturate 1.8
       glass-toast: "rgba(28,28,28,0.88)" # toast: blur 20px
-      glass-edge: "rgba(255,255,255,0.07)" # lit top edge on glass
-      card-edge: "rgba(255,255,255,0.03)" # lit top edge on cards
-      card: "linear-gradient(to bottom right, l3/l4 mixed evenly 30%, l2 70%)" # a card's fill: lit from the top left, fading into the page
-      tint: "rgba(255,255,255,0.06)" # hover wash, key caps, empty tracks
-      tint-2: "rgba(255,255,255,0.07)" # menu highlight, meter track
-      sheen: "rgba(255,255,255,0.13)" # the band of light that crosses a waiting page
-      well: "rgba(0,0,0,0.35)" # sunken: text fields
-      well-2: "rgba(0,0,0,0.3)" # sunken: metric wells, segmented tracks
-      scrim: "rgba(0,0,0,0.3)" # behind the command palette
-      overlay: "rgba(0,0,0,0.45)" # behind a dialog
-    focus:
-      focus-ring: "rgba(255,255,255,0.45)" # 2px outline on anything pressable
-      focus-glow: "rgba(255,255,255,0.05)" # 3px glow around a focused field
-      selection: "rgba(255,255,255,0.22)"
+      glass-edge: "rgba(255,255,255,0.07)" # lit top edge
+    focus: { focus-ring: "2px outline on anything pressable", focus-glow: "3px glow round a focused field" }
     chart: # one grey ramp; brightest = most important
       tone-1: "#ededed"
       tone-2: "#9a9a9a"
@@ -70,13 +42,13 @@ colors:
     glow: # both themes; Home's search button only, in order round its edge
       search-glow: "#f033b3 #ff7829 #ff3363 #2980ff #24c26b #1fb3b8 #3375ff #7345ff"
   light: # same names, new values. Components never change.
-    surface: { l0: "#efefef", l1: "#f7f7f7", l2: "#ffffff", l3: "#fafafa", l4: "#ececec", l5: "#e2e2e2" }
-    line: { line: "rgba(0,0,0,0.07)", line-2: "rgba(0,0,0,0.1)", line-3: "rgba(0,0,0,0.2)" }
-    text: { fg: "#171717", fg-2: "#525252", fg-3: "#737373", row-name: "#262626" }
-    status: { green: "#1f9d55", amber: "#d4940f", orange: "#c2570c", red: "#d42a31", orange-wash: "rgba(194,87,12,0.07)", red-wash: "rgba(212,42,49,0.06)", danger-fg: "#c8232a", red-text: "#9f1d22", red-strong: "#7f1116", orange-strong: "#9a3f07" }
+    page: "#ffffff"
+    raised: "#f4f4f4"
+    line: "rgba(0,0,0,0.08)"
+    text: "#171717"
+    muted: "#666666"
+    status: { green: "#15803d", orange: "#b45309", red: "#c8232a" }
     accent: { primary: "#171717", primary-fg: "#ffffff", primary-hover: "#333333" }
-    material: { chip: "#ffffff", shadow-chip: "0 1px 2px rgba(0,0,0,0.05)", glass: "rgba(255,255,255,0.8)", glass-menu: "rgba(255,255,255,0.88)", glass-palette: "rgba(255,255,255,0.6)", glass-toast: "rgba(255,255,255,0.9)", glass-edge: "rgba(255,255,255,0.9)", card-edge: "rgba(255,255,255,0.8)", card: "l3, flat", tint: "rgba(0,0,0,0.04)", tint-2: "rgba(0,0,0,0.05)", sheen: "rgba(255,255,255,0.85)", well: "rgba(255,255,255,0.9)", well-2: "rgba(0,0,0,0.025)", scrim: "rgba(0,0,0,0.08)", overlay: "rgba(0,0,0,0.2)" }
-    focus: { focus-ring: "rgba(0,0,0,0.4)", focus-glow: "rgba(0,0,0,0.05)", selection: "rgba(0,0,0,0.12)" }
     chart: { tone-1: "#171717", tone-2: "#737373", tone-3: "#b0b0b0", tone-4: "#dedede" }
 
 typography:
@@ -84,70 +56,30 @@ typography:
     sans: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
     mono: "'Geist Mono Variable', ui-monospace, monospace"
   weights: [400, 500, 600] # never 700
-  base: { size: 14px, line-height: 1.5, letter-spacing: 0 }
-  scale: # token: size / weight / line-height / tracking
-    hero: { size: 88px, weight: 600, line-height: 0.86, tracking: -0.055em, use: "one headline figure per report" }
-    title: { size: 26px, weight: 600, line-height: 1.2, tracking: -0.025em, use: "page title; text-wrap: balance; max-width 760px" }
-    chapter: { size: 20px, weight: 600, line-height: 1.25, tracking: -0.02em, use: "list title, chapter heading" }
-    lead: { size: 17px, weight: 400, line-height: 1.62, tracking: -0.005em, color: fg-2, use: "the opening paragraph of a report" }
-    card-title: { size: 15px, weight: 600, tracking: -0.01em, use: "a card's or form's title" }
-    section: { size: 14px, weight: 600, tracking: -0.005em, use: "section heading inside a page" }
-    body: { size: 14px, weight: 400, line-height: 1.6, color: fg-2, use: "sentences; max-width 68ch" }
-    control: { size: 13px, weight: 500, use: "buttons, tabs, rows, menu items" }
-    meta: { size: 12px, weight: 400, color: fg-3, use: "labels, meta lines, timestamps" }
-    micro: { size: 11px, weight: 500, color: fg-2, use: "chips, key caps, axis labels" }
-    id: { family: mono, size: 12px, color: fg-3, use: "DIR-0435, BRC-40355" }
-    stat: { size: 26px, weight: 600, line-height: 1.1, tracking: -0.03em, use: "the number in a stat card" }
-    stat-sm: { size: 20px, weight: 600, line-height: 1.25, tracking: -0.02em, use: "a number in a tile or well under a lead sentence, so the sentence stays the headline" }
+  scale: # five sizes; nothing between them
+    detail: { size: 12px, line-height: 16px, weight: 400, use: "labels, meta, times, IDs, axis text; muted" }
+    body: { size: 14px, line-height: 20px, weight: "400 sentences, 500 names and controls, 600 section headings", use: "everything else" }
+    answer: { size: 16px, line-height: 24px, weight: 500, use: "the page's one sentence" }
+    heading: { size: 20px, line-height: 28px, weight: 600, tracking: -0.02em, use: "list titles, key numbers" }
+    title: { size: 28px, line-height: 32px, weight: 600, tracking: -0.025em, use: "one per page" }
 
-rounded:
-  xs: 4px # key caps, meters, checkboxes
-  sm: 6px # menu items, the brand mark
-  md: 7px # tabs, nav items, icon buttons
-  lg: 9px # buttons, inputs, list rows, wells
-  xl: 10px # text areas, callouts, code blocks, menus
-  2xl: 12px # cards, tables, toasts
-  3xl: 14px # glass bars, command palette, dialogs, lead cards
-  pill: 999px # badges, dots, avatars
-  data: 2px # chart bars only
-
-spacing:
-  unit: 2px # everything is a multiple of 2; most are 4, 8, 10, 12, 16
-  gap: { hairline: 1px, tight: 2px, icon-label: 6px, control: 8px, cards: 10px, row: 12px, group: 16px, section: 32px }
-  padding:
-    card: "14px 16px"
-    lead-card: "16px to 20px"
-    list-row: "10px 10px 10px 12px"
-    list-head: "18px 16px 12px"
-    detail-pane: "28px 40px 48px"
-    glass-bar: "10px 10px 10px 18px"
-  shell: { sidebar: 240px, list: 380px, detail: 1fr, max-content: 960px, wide-rail: 380px }
+spacing: # six steps
+  steps: [4px, 8px, 12px, 16px, 24px, 40px]
+  vertical: { name-to-detail: 4px, rows: 12px, groups: 24px, sections: 40px }
+  shell: { sidebar: 240px, list: "320 to 440px", detail: 1fr, pane-gutter: 40px }
   reading-width: 68ch
 
-heights: # control heights
-  kbd: 18px
-  chip: 20px
-  status-pill: 22px
-  badge: 24px
-  tab: 28px
-  icon-button: 28px
-  menu-item: 30px
-  nav-item: 32px
-  button: 34px
-  input: 34px
-  palette-item: 38px
-  sticky-bar: 52px
+rounded:
+  sm: 6px # tabs, chips, menu items, key caps
+  lg: 10px # buttons, fields, rows, menus, anything floating
+  pill: 999px # dots, avatars
+  data: 2px # chart bars only
+
+heights: { kbd: 18px, tab: 28px, icon-button: 28px, nav-item: 32px, button: 34px, field: 34px, sticky-bar: 52px }
 
 elevation:
-  flat: "no shadow. Sidebar, panes."
-  card: "inset 0 1px 0 card-edge, inset 0 0 0 1px line"
-  lead-card: "inset 0 1px 0 card-edge, inset 0 0 0 1px line-2"
-  well: "inset 0 0 0 1px line, on a well fill"
-  raised: "inset 0 0 0 1px line, on l4 (light: white + 0 1px 2px rgba(0,0,0,0.05))"
-  glass: "inset 0 1px 0 glass-edge, 0 0 0 1px line-2, plus one drop shadow"
-  shadow-pop: "0 16px 40px rgba(0,0,0,0.5)" # menus, toasts, tooltips
-  shadow-float: "0 20px 48px rgba(0,0,0,0.55)" # the action bar
-  shadow-palette: "0 24px 64px rgba(0,0,0,0.6)" # command palette, dialogs
+  flat: "no shadow, no ring. Everything on the page."
+  floating: "inset 0 1px 0 glass-edge, 0 0 0 1px line-strong, plus one drop shadow"
   z-index: { sticky: 10, panel: 2, chart-tip: 5, scrim: 50, palette: 51, tour: 100 }
 
 motion:
@@ -155,102 +87,71 @@ motion:
     out: "cubic-bezier(0.23, 1, 0.32, 1)" # almost everything
     in-out: "cubic-bezier(0.77, 0, 0.175, 1)" # something moving from A to B on screen
     drawer: "cubic-bezier(0.32, 0.72, 0, 1)" # sheets and drawers
-  duration:
-    row-hover: 120ms
-    colour: 150ms
-    press: 160ms
-    panel: 200ms
-    arrive: 220ms
-    columns: 240ms
-    hold-to-confirm: 2000ms linear
+  duration: { row-hover: 120ms, colour: 150ms, press: 160ms, panel: 200ms, arrive: 220ms, columns: 240ms, hold-to-confirm: "2000ms linear" }
   press-scale: 0.97 # 0.95 for icon buttons, 0.98 for wide controls
 
 components:
-  button: { height: 34px, radius: lg, padding: "0 14px", gap: 8px, type: control }
-  button-primary: { fill: primary, text: primary-fg, hover: primary-hover, edge: none }
-  button-secondary: { fill: l4, text: fg, hover: l5, edge: "inset ring line-2" }
-  button-ghost: { fill: transparent, text: fg-2, hover: "l3 fill, fg text" }
-  button-danger: { fill: red-wash, text: danger-fg, edge: "inset ring red 35%", hover: "red 14%" }
-  icon-button: { size: 28px, radius: md, text: fg-2, hover: l3, press-scale: 0.95 }
-  kbd: { height: 18px, min-width: 18px, radius: xs, fill: tint, edge: "inset ring line", type: micro }
-  badge: { height: 24px, radius: pill, fill: l3, edge: "inset ring line", type: "12px/500", dot: 6px }
-  status-pill: { height: 22px, radius: pill, fill: "status 10%", edge: "inset ring status 22%", text: status }
-  chip: { height: 20px, radius: pill, type: micro }
-  dot: { size: 8px, halo: "0 0 0 3px status 14%", inactive: "hollow, inset 1.5px fg-3" }
-  tab: { height: 28px, radius: md, padding: "0 9px", text: fg-3, active: "l4 fill, inset ring line, fg text" }
-  segmented: { track: "well-2 fill, inset ring line, radius lg, padding 2px", item: tab }
-  search: { height: 34px, radius: lg, fill: l3, edge: "inset ring line", focus: "inset ring line-3 + 3px focus-glow" }
-  input: { height: 34px, radius: lg, fill: well, edge: "inset ring line-2", focus: "inset ring line-3 + 3px focus-glow" }
-  textarea: { radius: xl, padding: "10px 12px", fill: well, edge: "inset ring line-2", invalid: "inset ring red 60%" }
-  list-row: { radius: lg, padding: "10px 10px 10px 12px", gap: 12px, hover: l3, selected: "l4 fill, inset ring line" }
-  nav-item: { height: 32px, radius: md, text: fg-2, hover: "l3, fg", active: "l4, fg, weight 500" }
-  card: { radius: 2xl, padding: "14px 16px", fill: card, elevation: card }
-  stat-card: { label: "12px/500 fg-3", value: stat, meter: "4px track tint-2, fill fg" }
-  metric-well: { radius: lg, min-height: 40px, elevation: well, cell: "4px 14px, divider line" }
-  callout: { radius: xl, padding: "11px 14px", fill: red-wash, edge: "inset ring red 20%", text: red-text }
-  code-block: { radius: xl, padding: "14px 16px", fill: l1, edge: "inset ring line", type: "mono 12.5px / 1.85" }
-  menu: { radius: xl, padding: 4px, min-width: 180px, material: glass-menu, item: "30px, radius sm, 13px/500 fg-2, highlight tint-2" }
-  toast: { width: 340px, radius: 2xl, padding: "12px 14px", material: glass-toast }
-  tooltip: { radius: lg, padding: "9px 11px", fill: l4, edge: "glass edge + ring line-2", shadow: shadow-pop, type: "12px fg-2" }
-  table: { wrap: "radius 2xl, l3, inset ring line", head: "12px/400 fg-3", cell: "8px 12px, 13px fg-2, tabular-nums", row: "border-top line" }
-  dialog: { radius: 3xl, fill: l2, edge: "ring line-2", shadow: shadow-palette, overlay: overlay }
-  command-palette: { width: 620px, top: 16vh, radius: 3xl, material: glass-palette, search: 52px, item: "38px, radius 8px, 14px/500" }
-  action-bar: { radius: 3xl, padding: "10px 10px 10px 18px", material: glass, shadow: shadow-float, position: "absolute, 24px from the pane's sides, 80px from its bottom" }
-  hold-button: { height: 32px, radius: 8px, fill: "orange 10%", edge: "inset ring orange 45%", fill-on-hold: "orange, revealed left to right over 2s linear" }
-  skeleton: { class: mn-skel, line: "tint, radius xs, cut to the words it stands for", word: "a line 0.72em tall, inside the real text element, so the line keeps its height", card: "fg 2.5% + inset ring line, radius 2xl", stale: "data-sheen-stale: 55% opacity, takes the band", band: "sheen, 2.4s linear, crosses the window then rests", clock: "useSheen on the page root" }
+  button: { height: 34px, radius: lg, padding: "0 12px", gap: 8px, type: "14px/500" }
+  button-primary: { fill: primary, text: primary-fg, hover: primary-hover }
+  button-secondary: { fill: raised, text: text, hover: raised-hover, edge: "inset ring line-strong" }
+  button-ghost: { fill: transparent, text: muted, hover: "tint, text" }
+  button-danger: { fill: red-wash, text: red, edge: "inset ring red 35%", hover: "red 14%" }
+  icon-button: { size: 28px, radius: sm, text: muted, hover: tint, press-scale: 0.95 }
+  tab: { height: 28px, radius: sm, padding: "0 8px", text: muted, active: "raised, inset ring line, text" }
+  segmented: { track: "inset ring line, radius lg, padding 2px", item: tab }
+  field: { height: 34px, radius: lg, fill: page, edge: "inset ring line-strong", focus: "line-strong + 3px focus-glow", invalid: "inset ring red 60%" }
+  list-row: { radius: lg, padding: "8px 12px", gap: 12px, hover: tint, selected: "raised, no ring" }
+  nav-item: { height: 32px, radius: sm, text: muted, hover: "tint, text", active: "raised, text, 500" }
+  numbers: { layout: "a row, 40px apart, no boxes", value: heading, label: detail }
+  section: { heading: "14px/600", rule: "1px line above, 24px each side", box: none }
+  table: { box: none, head: "12px muted", row: "12px 0, border-top line, tabular-nums" }
+  note: { box: none, icon: "14px, in the status colour", text: "first words 500 in the status colour, the rest muted" }
+  dot: { size: 6 to 8px, inactive: "hollow, inset 1.5px muted" }
+  menu: { radius: lg, padding: 4px, material: glass-menu, item: "30px, radius sm" }
+  toast: { width: 340px, radius: lg, material: glass-toast }
+  tooltip: { radius: lg, padding: "8px 12px", fill: raised, edge: "glass edge + ring line-strong", shadow: shadow-pop }
+  dialog: { radius: lg, fill: page, edge: "ring line-strong", shadow: shadow-palette, overlay: overlay }
+  command-palette: { width: 620px, top: 16vh, radius: lg, material: glass-palette, search: 52px, item: 38px }
+  action-bar: { radius: lg, material: glass, shadow: shadow-float, position: "absolute, 40px from the pane's bottom, as wide as what's in it" }
+  hold-button: { edge: "inset ring orange 45%", fill-on-hold: "orange, revealed left to right over 2s linear" }
+  skeleton: { class: mn-skel, fill: tint, word: "a line 0.72em tall, inside the real text element", stale: "data-sheen-stale: 55% opacity", band: "sheen, 2.4s linear", clock: "useSheen on the page root" }
 ---
 
 # Imperial Ops design system
 
-Imperial Ops is built on **Bastion**, the shared design system in `../../bastion` (open
-`../../bastion/bastion.html` to see it). Bastion grew out of this product, so its tokens have
-the same names and values as `src/styles/theme.css`. Its `DESIGN.md` holds the rules every
-product shares; this file is the full contract for Imperial Ops, including its own pages,
-keys, motion and costume. Where the two disagree, this file wins here.
-
 This file is the contract. If you are an agent asked to build or change something for
 Imperial Ops, read it once from the top, then keep to it. If you are a person learning how
-the system works, the lessons live in `design-system/` (`npm run dev` there: it teaches
-each idea beside a live demo).
+the system works, the lessons live in `design-system/` (`npm run dev` there).
 
-The values above are extracted from the shipped app (`src/`, ten thousand lines of CSS
-across six pages), not invented. Where the app disagrees with itself, "Known gaps" at the
-end says so and says which value wins.
+Imperial Ops started on **Bastion**, the shared system in `../bastion`. In December 2026 it
+moved to the smaller set of tokens and sizes here. Bastion still holds the older ones; where
+they disagree, this file wins for Imperial Ops.
 
 ## Overview
 
-Imperial Ops is the command console of an Imperial battle station: signal directives,
-breaches, refits, and a debrief and projection: what past dispatches were caused by, and what the
-next weeks should hold. The officer using it is on watch, making decisions that hide or surface
-real hails. The look follows from that:
+Imperial Ops is the command console of an Imperial battle station: signals, breaches, refits,
+the directives that silence chatter, and a debrief and projection of what those did. The
+officer using it is on watch, deciding what to hide and what to surface. So:
 
+- **The test for every element:** does it change what the officer does next? If not, it goes.
+- **Answer first.** A page opens with one sentence that says how things stand. The evidence
+  is under it.
 - **Calm.** Everything is grey until something needs an officer. Then it is one colour, once.
-- **Dense, not cramped.** 13px controls, 12px meta, 34px buttons, 32px nav rows.
-- **Keyboard first.** Every primary action has a single key, shown on the control.
-- **Evidence before action.** The decision is always in reach, but never the loudest thing
-  until the person has read why.
+- **Say it once.** A number, a name or a status appears in one place on a screen.
+- **Keyboard first.** Every action has a key. The keys live in `⌘K` and `?`, not on the page.
 
 ### The recipe, in eight rules
 
-If you remember nothing else, these eight produce something that belongs.
-
-1. **Greys only.** Colour appears only when it means a status: green active, amber
-   petitioned, orange warning, red danger. The one exception is the light on Home's search
-   button (see Motion).
-2. **Depth is a ladder of six greys.** `l0` is the heaviest (sidebar), `l5` the lightest
-   (hover). To lift something, step up one rung.
-3. **Edges are white at 7 to 18% opacity,** drawn as a 1px *inset* `box-shadow`, so they
-   work on every rung and take no space.
-4. **Cards catch light from the top left.** The fill (`card`) starts half a rung above `l3` and
-   fades into the page by the far corner; a second inset shadow, 1px tall at 3% white, lights
-   the top edge. In light, the fill is flat.
-5. **Anything floating is glass.** A see-through tint, a blur of what is behind, a brighter
-   top edge, a ring and one big soft shadow.
-6. **Text has three tones.** `fg`, `fg-2`, `fg-3`. Emphasis is weight (500 or 600), never a
-   brighter colour. Bigger text gets tighter letter spacing.
-7. **One white thing per screen.** The primary button is the only high-contrast element.
-8. **Motion is short.** 120 to 240ms, easing out. Pressing shrinks a control to 97%. Hover
-   moves one rung up the ladder.
+1. **Five colours do the work:** `page`, `raised`, `line`, `text`, `muted`.
+2. **One surface.** Sidebar, list and pane are all `page`, parted by a hairline. `raised`
+   marks the thing that's picked and the things you press, and nothing else.
+3. **No boxes.** Sections, numbers, tables and notes sit straight on the page. Space groups
+   them; a hairline parts them.
+4. **Colour is status.** Green is running, orange needs you, red is real harm.
+5. **Five type sizes:** 12, 14, 16, 20, 28. Emphasis is weight, or `text` against `muted`.
+6. **Six spaces:** 4, 8, 12, 16, 24, 40.
+7. **One white thing per screen:** the primary button.
+8. **Only what floats is glass,** and only it has a shadow.
 
 ## How the code is organised
 
@@ -258,7 +159,7 @@ The product is plain CSS. No Tailwind, no CSS-in-JS.
 
 - A component gets its look from a **class** (`mn-btn`), its variant or state from a **data
   attribute** (`data-variant="primary"`, `data-active`, `data-selected`, `data-status`),
-  and its colours from **tokens** (`var(--l3)`). Never a raw hex in a component.
+  and its colours from **tokens** (`var(--raised)`). Never a raw hex in a component.
 - Shared pieces are prefixed `mn-`. Each page has its own prefix for its own pieces:
   `ol-` Debrief and Projection (one shared family), `al-` Signals, `cw-` Refits, `ic-` Breaches, `hm-` Home, `lg-` Sign in,
   `hw-` Halloween mode.
@@ -268,7 +169,7 @@ The product is plain CSS. No Tailwind, no CSS-in-JS.
 - Each page is self-contained under `src/pages/<page>/` with `model/types.ts` (the
   contract), `data/mockData.ts` (what the backend replaces), `hooks/` and `components/`. A new
   page asks `useFetched` whether its data is here, and draws its skeleton until it is.
-- Tokens are declared on `.mn` and again on `.mn-menu, .mn-palette, .mn-toast, .mn-tour`,
+- Tokens are declared on `.mn` and again on `.mn-menu, .mn-palette, .mn-toast, .mn-tour, .mn-keys`,
   because those render at the end of `<body>` and would not inherit them otherwise.
 - The theme is `data-mn-theme="light"` on `<html>`; dark is the absence of it.
 - Libraries: React 19, Base UI (`@base-ui/react`) for menus and popovers, `cmdk` for the
@@ -278,138 +179,126 @@ The product is plain CSS. No Tailwind, no CSS-in-JS.
   No chart library and no router: charts are divs and SVG, routes are the URL hash.
 
 Building in Tailwind instead? Use the port in `design-system/`: its `src/index.css` carries
-these same tokens under the same names (see "Using this with Tailwind"). For shadcn, the
-table in "Using this with shadcn" maps every role.
+these same tokens under the same names (see "Using this with Tailwind"). 
 
 ## Colors
 
-**The ladder.** Six surfaces, about six hex points apart, so layers are felt more than
-seen. Material weight encodes hierarchy: the sidebar is darkest and heaviest, the detail
-pane is lightest. Cards sit one rung above whatever they are on. Hover is one rung up:
-`l3` on the page, `l5` on a raised control, `tint` on a card or on glass.
+**Five tokens.** `page` is behind everything. `raised` is a selected row, an active tab, the
+page you're on in the sidebar, an everyday button. `line` parts things. `text` is what you
+read. `muted` is what supports it: labels, meta, placeholders and the quiet half of a sentence.
 
-**Lines.** White at low opacity is always a little lighter than whatever it sits on, so
-one token works on every rung. `line` for dividers and card rings, `line-2` when the edge
-has to carry the shape alone (buttons, fields, anything floating), `line-3` for a focused
-field.
+**The rest are mixed from those five** in `theme.css` (`line-strong`, `tint`, `raised-hover`,
+the washes), so a theme is eight values: the five and three status colours. Don't add a token
+where a mix will do.
 
-**Text.** `fg` is what you read. `fg-2` is supporting sentences. `fg-3` is labels, meta
-and placeholders. In a sentence, the important words are `fg` at weight 500 inside `fg-2`
-text; nothing is ever brighter than `fg`.
+**Hover** is `tint` on the page and `raised-hover` on something raised.
 
-**Status is the only colour.** See "Status" below for what each means and the pill formula.
-Home's search button is the one thing lit in colour for its own sake (see Motion).
+**The accent is white.** `primary` on `primary-fg`, for the single most important action on
+screen, the brand mark and the toast's check.
 
-**The accent is white.** `primary` on `primary-fg`. Reserve it for the single most
-important action on screen, the brand mark and the toast's check.
-
-**Light theme.** Same token names, inverted hierarchy: the sidebar is the darkest grey,
-the page is paper white, near-black becomes the accent. Selected rows, active tabs and the
-active nav item become white chips with `0 1px 2px rgba(0,0,0,0.05)`. Nothing in component
-CSS changes except those few chip overrides.
+**Light** has the same names with new values: a white page, `#f4f4f4` raised, near-black
+accent. No component has a rule of its own for light, bar the few that draw on canvas.
 
 ## Typography
 
-One family, Geist, at a 14px base; Geist Mono for identifiers and code. Three weights:
-400 for sentences, 500 for controls and emphasis, 600 for headings and numbers.
+One family, Geist; Geist Mono for identifiers and code. Five sizes, three weights.
 
-- **Tracking tightens as size grows:** 0 at 14px and below, -0.005em at 14 to 17px
-  headings, -0.01em at 15px, -0.02em at 20px, -0.025em at 26px, -0.03em on stat numbers,
-  -0.055em on the 88px hero figure.
+| Size | For |
+| --- | --- |
+| 12 / 16 | Labels, meta, times, IDs, axis text. Muted |
+| 14 / 20 | Everything else. 400 for sentences, 500 for names and controls, 600 for section headings |
+| 16 / 24, 500 | The page's one sentence |
+| 20 / 28, 600 | List titles and key numbers |
+| 28 / 32, 600 | The title. One per page |
+
+- The size between two of these doesn't exist. Change the weight or the tone instead.
+- Home's greeting and the sign-in screens are the only places with a size of their own.
 - **Numbers in a column use `font-variant-numeric: tabular-nums`** and are right-aligned.
-- **Body copy stops at 68ch.** Headings use `text-wrap: balance`, lead paragraphs `pretty`.
+- **Body copy stops at 68ch.** Titles use `text-wrap: balance`, sentences `pretty`.
 - **One line with an ellipsis** needs `min-width: 0` on its flex or grid parent.
-- **Icons** are lucide, stroke 2, sized 15px in controls (14px in dense rows, 16px in nav,
-  12 to 13px beside meta text), coloured `fg-3` at rest and `fg` when active.
+- **Icons** are lucide, stroke 2, 14 to 16px, `muted` at rest and `text` when active.
 
 ## Layout
 
-**The shell** is a three-column grid filling the viewport: sidebar 240px, list 380px,
-detail `1fr`.
+**The shell** is a three-column grid filling the viewport: sidebar 240px, list 320 to 440px,
+detail `1fr`. Hairlines part them; the surface is the same.
 
-**The sidebar** groups pages by the question someone comes with: Home first
-with no heading (where to start), then *Live* (Breaches, Signals, Refits), *Tuning*
-(Directives, Debrief, Projection), *Pinned* (your groups, on every page), and *Admin* (Access,
-Ship’s log) pushed to the bottom above the user. Section labels are 12px/500 `fg-3`,
-sentence case, 16px above each. A count sits beside a page only when it asks something of a
-person ("4 waiting", "1 late"), and only its number takes a status colour. No collapsible
-groups. Only the panes scroll, never the page. `[` and `]` tuck the sidebar and the
-list away; from the button the grid columns animate over 240ms, from the key they move at once, and the detail pane takes the room.
+**The sidebar** groups pages by the question someone comes with: Home first with no heading,
+then *Live* (Breaches, Signals, Refits), *Tuning* (Directives, Debrief, Projections) and
+*Pinned* (your crews, only once you've pinned one), with Clearance at the bottom above the
+user, the shortcuts button and the theme. A count sits beside a page only when it asks
+something of a person ("4 waiting", "1 late"), and only its number takes a colour. `[` and `]`
+tuck the sidebar and the list away; from the button the columns animate over 240ms, from the
+key they move at once.
 
-**Home** (the Bridge) sits in the middle of an otherwise empty pane: a 32px greeting, the date, a 52px
-search button that opens ⌘K, lit round its edge (see Motion), then every page as a 56px icon tile with its name. Under a name goes the
-sidebar's own count ("8 waiting"), and only when there is one. Nothing on it asks for a decision, and it
-has no charts, cards or art. When the app opens on Home, or a sign-in lands there, the sidebar starts
-collapsed, because the search and the tiles already go everywhere; reached from another page, it starts open.
+**Home** (the Bridge) sits in the middle of an otherwise empty pane: a greeting, the date, a
+52px search button that opens ⌘K, lit round its edge (see Motion), then every page as an icon
+tile with its name and, when there is one, the sidebar's count. It has no charts, cards or
+art. When the app opens on Home the sidebar starts collapsed.
 
-**A pane** is a flex column with `min-width: 0; min-height: 0`; its scrolling child is
-`flex: 1; min-height: 0; overflow-y: auto`. A scrolling list fades at its edges with a
-`mask-image` gradient (12px top, 16px bottom) instead of meeting a hard line.
+**A detail page** goes: title, one line of facts, the answer sentence, the evidence. It never
+opens empty: with nothing picked it shows the item that most needs a look (the newest open
+breach, every refit, the first officer).
 
-**The detail pane** pads `28px 40px 48px` and caps content at 960px. It is a container
-(`container: report / inline-size`), and layouts answer to *its* width, not the window's:
-below 760px things stack, above 980px a second column appears, and the Directives page moves
-the decision into a sticky 380px rail on the right.
+| Page | Opens with | Then |
+| --- | --- | --- |
+| Directives | The directive waiting longest | Four numbers in a row, the conditions, the breaches it would hide |
+| Signals | "56 of 700 signals in the last hour reached an officer." | The dot chart, the picked signal, the directives at work |
+| Breaches | The newest open breach | Its journey; press a checkpoint for that checkpoint's evidence, one at a time |
+| Refits | Every refit | The timeline; pick a bar for its rail |
+| Debrief | What today's directives would have caught | Tabs; the dispatches panel opens when you pick a group |
+| Projections | What to expect, and how accurate it has been | The chart and systems, then tabs for predictions, days and causes |
+| Clearance | The first officer | Their role and what they can see |
 
-**Spacing** is multiples of 2px: 8px inside a control, 10px between cards, 12px inside a
-row, 16px between groups, 32px between sections.
+**A list column** is title, search, tabs, rows. No footer. A tab with nothing under it isn't
+shown on Refits. Rows are a name over one line of detail, with one number or time on the
+right. The list fades at its edges (8px top, 16px bottom) and starts 8px down, clear of the fade.
 
-**Floating things anchor to their pane**, not the window: the pane is `position:
-relative`, the glass action bar is `absolute`, 24px from the sides and 80px from the
-bottom, and the scroll area gets enough bottom padding that content can clear it.
+**The detail pane** has 40px at the sides, 24px when narrow. It is a container, and layouts
+answer to *its* width, not the window's: below 760px things stack, above 980px a second
+column may appear, and Directives moves the decision into a rail on the right.
 
-## Elevation and materials
+**Spacing** is 4, 8, 12, 16, 24 or 40. Down the page: 4 between a name and its detail, 12
+between rows, 24 between groups, 40 between sections.
 
-There are five materials. Pick by what the thing *is*, not how you want it to look.
+**Floating things anchor to their pane**, not the window, and the scroll area gets enough
+bottom padding that content can clear them.
+
+## Materials
 
 | Material | Recipe | Used for |
 | --- | --- | --- |
-| Flat | A ladder rung, a 1px `line` border between panes | Sidebar, list pane, detail pane |
-| Card | `card` + lit top edge + inset ring `line` | Stat cards, panels, tables |
-| Well | `well-2` (fields: `well`) + inset ring `line` | Metric strips, segmented tracks, text fields |
-| Raised | `l4` + inset ring `line` | Selected rows, active tabs, the everyday button |
-| Glass | tint + `backdrop-filter` + lit top edge + ring `line-2` + drop shadow | Action bar, menus, palette, toasts |
+| Page | `page` | Everything that isn't one of the next two |
+| Raised | `raised`; a ring only on things you press | Picked rows, active tabs, buttons, tooltips |
+| Glass | tint + `backdrop-filter` + lit top edge + ring `line-strong` + drop shadow | Action bar, decision form, menus, palette, toasts |
 
-- **The fade is for cards you read.** Things you press (Home's tiles, fields, badges) stay flat
-  `l3`, so their hover can fade up a rung: a gradient can't transition to a colour.
-  So does a chart panel while it shows its table, whose sticky header needs a solid fill.
-- **Only floating things get a drop shadow.** Nothing that sits on the page has one.
-- **Glass gets thinner as blur gets heavier:** the palette is the thinnest tint (60%) with
-  the heaviest blur (40px, saturate 1.8); menus are 86% with 16px.
-- **Tooltips are solid** (`l4`) with the glass edge and shadow, because bright chart marks
-  would wash through real glass.
-- **Dialogs are solid** `l2` with a ring and `shadow-palette`, over a plain dim. The page
-  behind a dialog is dimmed, never blurred; blur belongs to the thing floating.
-- Text on translucent material goes one weight heavier (500), so it holds up.
+- **There is no card,** with two exceptions on Directives: the decision (the one place you act) and
+  the overnight block. If anything else seems to need one, it needs more space above it, or a
+  hairline. A chart is not in a box; neither is a table, a form, a warning or a row of numbers.
+- Glass is for small things that float, never a page or a panel.
+- Fields keep a ring, because it says where to type.
+- Dialogs are solid `page` over a plain dim. The page behind is dimmed, never blurred.
 
 ## Shapes
 
-Seven radii and a pill, in the frontmatter under `rounded`. Radius follows size: the
-smaller the thing, the smaller the corner. A child's radius is never larger than its
-parent's. Chart bars use 2px. Nothing else is outside the scale.
+Two corners and a pill: 6px for small things inside others, 10px for the rest. Chart bars use 2px.
 
 ## Components
 
-Every recipe is in the frontmatter under `components`, and the live versions are in the
-design system app. The rules that the values do not carry:
+The values are in the frontmatter under `components`. The rules they don't carry:
 
-**Buttons.** Four kinds. *Primary* (white) is the one action the screen exists for; at
-most one per view. *Secondary* (raised grey) is every other button. *Ghost* is cancel and
-toolbar icons. *Danger* is a red wash with a red ring, never a solid red block. A button's
-shortcut sits inside it as a key cap, on the right. Disabled is 40% opacity. There is no
-loading spinner inside buttons, with two exceptions that wait on real work: Sign in
-("Signing in…", "Loading Home…") and a directive decision ("Enforcing…"), each ending in a wave
-(see Motion).
-Everything else resolves into a toast.
+**Buttons.** *Primary* (white) is the one action the screen exists for; at most one per view.
+*Secondary* (raised) is every other button. *Ghost* is cancel and toolbar icons. *Danger* is a
+red wash with a red ring, never solid red. A button shows words, never its key: the key is in
+its `title`, its `aria-keyshortcuts`, `⌘K` and the `?` sheet. Disabled is 40% opacity. There is
+no spinner inside buttons, with two exceptions that wait on real work: Sign in and a directive
+decision, each ending in a wave (see Motion). Everything else resolves into a toast.
 
-**Status dot, badge, pill, chip.** The dot (8px, with a 3px halo at 14%) carries status in
-a list row; inactive is a hollow ring, and a directive waiting for its window a hollow green one. The badge (24px, card-coloured) carries a small dot
-and a word in a header. The status pill (22px) is the colour at 10% fill, 22% ring, 100%
-text. The chip (20px, 11px text) is the quietest. Always a word or icon with the colour.
+**Status.** A dot or a word in the status colour, never a pill. Inactive is a hollow ring; a
+directive waiting for its window is a hollow green one. Always a word or a shape with the colour.
 
-**Tabs and segmented control.** Tabs are bare, 28px, `fg-3`; the chosen one is a raised
-chip. A count sits beside the label, lighter, in tabular figures. When tabs choose a
-*mode* (a time range, a version), put them in a sunken well track.
+**Tabs and segmented control.** Tabs are bare; the chosen one is raised. A count sits beside
+the label, lighter. When tabs choose a *mode* (a time range, a role), put them in a ringed track.
 
 **The glass drop.** Choosing a tab or a sidebar page with the pointer carries the chip across as a
 drop of clear glass (`components/GlassDrop/`). A press lifts it, 2px past the chip on every side. The
@@ -420,27 +309,18 @@ it, and sinks back into the ordinary chip; until then the new choice stays unlit
 it moves. Nothing at rest is this glass: no page, card or panel. From the keyboard, and with reduced
 motion, the choice is simply there. A new set of `.mn-tabs` gets it for free.
 
-**Fields.** Search boxes are card-coloured with a `line` ring and a `/` key cap on the
-right. Text fields are wells with a `line-2` ring. Focus is a `line-3` ring plus a 3px
-glow at 5%; invalid is a red ring at 60%. Placeholders are `fg-3`.
+**Fields.** `page` with a `line-strong` ring. Focus adds a 3px glow; invalid is a red ring at 60%.
 
-**List row.** Status dot, then name over a mono ID and meta line, then a right-aligned
-number. Hover is `l3`, selected is `l4` with a ring. Unselected names are `row-name`, a
-shade under `fg`, so the selected row reads brightest without colour.
+**Numbers.** A row, 40px apart, no boxes and no meters: the number at 20px, its label under it
+at 12px. Four at most, and leave out the ones that are zero. When a number is a problem, only
+the number changes colour. Never repeat a number the answer sentence already gave.
 
-**Stat card and metric well.** Label small and quiet (12px/500 `fg-3`), number big and
-tight (26px/600, tracking -0.03em). Under a lead sentence that already gives the answer (a
-report's chapter, a scoreboard tile that also lists its breakdown), a number is `stat-sm`,
-20px/600, so the sentence stays the headline and a row of tiles doesn't shout. A meter is
-a 4px track filled with `fg`, scaled with
-`transform: scaleX()`. When a number is a problem, only the number changes colour.
+**Notes and warnings.** An icon and a sentence on the page: the first words in the status
+colour, the rest `muted`, and the button that deals with it at the end.
 
-**Callout.** A wash with a ring at 20%: red for "this would have hidden a real breach",
-orange for an override. Bold words inside use the `-strong` token.
-
-**Menu, toast, tooltip, dialog, palette.** Materials as above. Menus scale in from their
-trigger (0.96 to 1, 150ms in, 100ms out). The toast is 340px, bottom right, with a white check disc.
-The palette opens with no animation at all: it is used a hundred times a day.
+**Menu, toast, tooltip, dialog, palette.** Menus scale in from their trigger (0.96 to 1, 150ms
+in, 100ms out). The toast is 340px, bottom right. The palette opens with no animation at all:
+it is used a hundred times a day.
 
 **Hold to confirm.** Overriding a safety check needs a two-second hold. The fill is a
 solid copy of the button clipped away from the right; holding reveals it linearly (it is a
@@ -450,14 +330,13 @@ timer), letting go snaps it back in 200ms, completing turns it green.
 
 | Colour | Means | Never means |
 | --- | --- | --- |
-| Green | Active, validated, caught by a directive | "Good" in general, or decoration |
-| Amber | Petitioned, waiting for a decision | A warning |
-| Orange | Warning: low confidence, past its planned end, an override | An error |
-| Red | Danger: a real breach, a hail that would be hidden, deny | "Important" |
+| Green | Running: active, caught by a directive, signed in | "Good" in general, or decoration |
+| Orange | Needs you: waiting for a decision, late, low confidence, an override | An error |
+| Red | Real harm: a real breach, a hail that would be hidden, deny | "Important" |
 
-Status colour goes on the smallest thing that carries the meaning: a dot, a number, a
-pill. Never a card's background, never a heading. In charts, one series may take a status
-colour (what the directive caught, in green); every other series is a grey from the tone ramp.
+Status colour goes on the smallest thing that carries the meaning: a dot, a number, a few
+words. Never a background, never a title. In charts, one series may take a status colour; every
+other series is a grey from the tone ramp.
 
 ## Motion
 
@@ -483,9 +362,6 @@ colour (what the directive caught, in green); every other series is a grey from 
   `data-mn-key` on `<html>` for two frames (`useKeyboardShortcuts`): anything a key changes that
   would slide or fade has a `:root[data-mn-key]` rule turning its transition off.
 - **Reduced motion:** movement is removed, a short opacity fade may stay.
-- **The beam** (`mn-beam`) is a 1px grey light that travels round an element's edge. It has one
-  use: the backtest well while the fleet computer is working. It always marks a state that ends,
-  and it travels slowly (5 to 9 seconds a lap). Never on a button, never as decoration.
 - **The overnight block breathes** with the Border beam package (`border-beam`,
   libraries.dev/beam): `size="pulse-inner"`, `colorVariant="mono"`, `theme` from the app's
   theme, `duration={4.5}` (the default 2.3s pulse fidgets on a page open all watch), `active`
@@ -592,19 +468,20 @@ that owns its keys, a focused field (`Esc`, `↵`, `↓` leave it), then the pag
 | `1` to `5` `B` `T` | Jump to a chapter; group the dispatches by the next field; widen the dispatch dock (Debrief) |
 | `[` `]` | Tuck away the sidebar / the list |
 | `G` then a letter | Go to a page: `H` Bridge (helm), `B` Breaches, `S` Signals, `F` Refits, `D` Directives, `E` Debrief, `P` Projections, `C` Clearance. Shown in each sidebar item's tooltip |
-| `?` | Start the guided tour |
+| `?` | Every shortcut, in one sheet |
 | `Esc` | Step back one layer |
 | `⌘↵` | Submit the open decision |
 
-The list footer always shows the page's keys as key caps. A shortcut that exists but is
-not shown does not exist.
+Every key is in the `?` sheet (`components/Shortcuts/keys.ts`, also the keyboard button in the
+sidebar and "Shortcuts" in `⌘K`) and in its control's `title`. A new key goes in that file. Key caps
+appear only there, in `⌘K`, in the tours and on the search button.
 
 **List and detail.** The list drives the detail pane. Selection is in the URL
 (`#/directives/DIR-0428`), so every state is linkable and Back works.
 
 **Making a decision.** Pressing Sanction opens a glass form over the detail pane (in wide
 layouts, in the rail's decision card); it never navigates away from the evidence. Every change needs a written reason of at least 12
-characters; a counter shows `7/12` then a green check. If the directive fails a safety check,
+characters, which the form asks for and the page doesn't mention; a counter shows `7/12` then a green check. If the directive fails a safety check,
 an orange override row appears and the person must hold for two seconds. Submitted, the
 button says "Sanctioning…" while the fleet computer applies it; then, in wide layouts, a wave
 carries the form into the card, which says what was done (see Motion). Otherwise a toast.
@@ -614,11 +491,8 @@ beside the field that caused them, in a sentence that says what to do.
 
 **The overnight block.** Holds what the last three *successful* refreshes found, newest night
 first, each under its UTC date. A failed run ages nothing, and running a night twice counts
-once. The refresh's health is kept apart from what it found: the heading says when it ran
-("Refreshed 06:41", orange "Refresh failed 07:30" when the latest run failed), and one quiet
-line under it says how many breaches it read and whether a run was retried. Each night carries
-three grey pips, one per refresh it has used; the oldest is full and says "Moves to Unseen at
-next refresh". A pattern's three refreshes count from the one that first found it: seeing it again
+once. The heading says how many are waiting, and only mentions the
+refresh when the latest run failed (orange "Refresh failed 07:30"). A pattern's three refreshes count from the one that first found it: seeing it again
 adds evidence ("Seen again last night") but never resets its age. With no decision it moves to
 the **Unseen** tab, still a suggestion, never a directive: only an officer sends something to
 Petitioned, so that queue means "waiting on a sanctioner". Its row says which night found it, and P,
@@ -644,7 +518,7 @@ Rescinding a directive whose window hasn't started is "Cancel window" (its form'
 **Not chatter.** Anyone can mark a directive not chatter with a note (`F`, or "Mark not chatter" in the
 header): what it matches that matters. It changes nothing, and the directive carries on silencing or
 not. It's there to be read, and can be ignored. The note sits under the decision in the rail (under the header in
-one column), a "Not chatter" badge beside the status, and a flag on the row. Turning the directive on
+one column), "Not chatter" beside the status, and a flag on the row. Turning the directive on
 quotes it in the form. One note per directive: `F` again edits it, Remove takes it off with Undo
 (which puts back only the note, and not over a newer one), and the ship’s log keeps every version.
 Saved, cancelled or removed, focus stays on the note or the button that writes one. Search "not chatter", or ⌘K › "Show directives marked not
@@ -667,14 +541,14 @@ is (`pages/login/`, `lib/session.ts`).
   password form.
 
 **Empty and waiting.** An empty list says what would appear here and how to get it, in
-`fg-3`, centred, with no illustration. Waiting states say what is being computed.
+`muted`, centred, with no illustration. A pane is never empty while its list has something in it. Waiting states say what is being computed.
 
 **Failed to load.** Said where the content would have been, in its own box at its own size: an
 orange icon ("not your doing"), what didn't load ("Couldn’t load page 3."), what to do ("Check
-your connection and try again.") in `fg-2`, and a secondary "Try again". The rest of the page,
+your connection and try again.") in `muted`, and a secondary "Try again". The rest of the page,
 the pager included, keeps working. Never a toast: it would go while the gap stayed.
 
-**Tours.** `?` starts a guided tour: the page dims and blurs, a spotlight glides between
+**Tours.** Offered in `⌘K` ("Take the tour") and never started for you: the page dims and blurs, a spotlight glides between
 real elements (320ms, in-out), and a glass card explains each one.
 
 ## Charts
@@ -684,8 +558,8 @@ No chart library. Bars are divs, lines are SVG, everything is drawn with the sam
 - One grey ramp (`tone-1` to `tone-4`), brightest for what matters most. At most one
   series takes a status colour.
 - Label directly on or beside the marks. Legends are a row of 8px squares with 12px text.
-- Axis text is 11 to 12px `fg-3`; gridlines are `line`; the baseline is `line-3`.
-- Bars have 2px top corners. The current period is `fg`, the past is `tone-4`.
+- Axis text is 12px `muted`; gridlines are `line`; the baseline is `line-strong`.
+- Bars have 2px top corners. The current period is `text`, the past is `tone-4`.
 - Tooltips are the solid tooltip recipe, and list every series with tabular figures.
 - A chart offers a table view of the same numbers.
 - **When the figures change, the chart morphs, it doesn't redraw.** Changing a scope (a
@@ -708,9 +582,11 @@ No chart library. Bars are divs, lines are SVG, everything is drawn with the sam
 
 ## Voice
 
-- Plain sentences that say what happened and what it means: "56 signals reached an officer
-  in the last hour, out of 699."
-- The numbers that matter are `fg` and weight 600 inside an `fg-2` sentence.
+- Plain sentences that say what happened and what it means: "56 of 700 signals
+  in the last hour reached an officer."
+- No taglines, no helper text under a heading, no sentence that explains the page. If a label
+  needs explaining, change the label.
+- Don't count what isn't there: leave out "0 not started".
 - Sentence case everywhere. No exclamation marks. British spelling.
 - Labels are nouns ("Confidence", "Referred"); buttons are verbs ("Sanction", "Deny").
 - IDs are mono (`DIR-0435`). Dates are `28 Sept`. Durations are `14 min`, `1h 21m`.
@@ -720,12 +596,11 @@ No chart library. Bars are divs, lines are SVG, everything is drawn with the sam
 
 - Anything pressable shows `outline: 2px solid focus-ring; outline-offset: 2px` on
   `:focus-visible` (`-2px` for rows inside a list). Fields show the ring and glow instead.
-- `prefers-reduced-transparency` and `prefers-contrast: more` turn glass into solid `l4`;
-  more contrast also lifts `fg-2`, `fg-3` and the line tokens.
+- `prefers-reduced-transparency` and `prefers-contrast: more` turn glass into solid `raised`;
+  more contrast also lifts `muted` and the line tokens.
 - `prefers-reduced-motion` removes movement.
 - Status is never colour alone: there is always a word, an icon or a shape change.
-- Measured contrast in dark: `fg` on `l2` 16.3:1, `fg-2` on `l2` 7.5:1, `fg-3` on `l2`
-  4.0:1 and on a card 3.7:1 at its lightest. See Known gaps.
+- Measured contrast is in Known gaps.
 
 ## Halloween mode
 
@@ -734,8 +609,7 @@ its look (the glowing sheet ghost, lit jack-o'-lanterns, a graveyard under a ful
 none of this file's calm. It's a toy, so it moves, everywhere. The rules below are the only
 things it keeps.
 
-- **The night.** The grey ladder leans towards moonlit blue. Same rungs and steps; `fg-3`
-  on `l2` is 4.6:1, up from 4.0.
+- **The night.** The greys lean towards moonlit blue.
 - **The costume.** The brand mark is a ghost that bobs and blinks. The primary button glows
   like the sheet and breathes. Focus and selection turn purple, after Tesla's purple path.
 - **The haunting** flies over every page (`Haunting.tsx`, z-index 45, under ⌘K, dialogs and
@@ -744,7 +618,7 @@ things it keeps.
   a cobweb whose spider drops and climbs.
 - **The scene** (`NightScene.tsx`) fills the places nobody is working yet, as Tesla's shows in
   Park: the whole night behind the sign-in card; a graveyard band along Home's foot and the
-  empty Breaches pane. Witch across the moon, orbiting bats, lightning, twinkling stars,
+  Breaches pane when a number finds nothing. Witch across the moon, orbiting bats, lightning, twinkling stars,
   falling leaves, a blinking owl, a zombie hand, ghosts rising from graves, wisps, rolling fog,
   pumpkins that bounce and laugh.
 
@@ -769,20 +643,22 @@ Rules it keeps:
 **Do**
 
 - Use a token for every colour, including inside `rgba()` washes where one exists.
-- Step up exactly one rung to lift, and use `tint` when you are already on a card.
-- Draw edges as inset `box-shadow`, and dividers as a 1px `line` border.
-- Give every primary action a single key and show it on the button.
+- Part things with space first, a 1px `line` second.
+- Draw a control's edge as an inset `box-shadow`.
+- Give every primary action a single key, and list it in the `?` sheet.
 - Keep one primary button per view.
-- Put the important number in `fg` at 600; let everything around it go quiet.
+- Open a page with its answer, in one sentence.
 - Animate only transform, opacity, filter and colour.
 
 **Don't**
 
+- Don't put a box round something that sits on the page.
+- Don't add a tagline, a helper line, a key cap or a second copy of a number.
 - Don't use colour for anything that is not a status. No blue links, no brand tint. Home's search
   glow is the only exception.
 - Don't put a drop shadow on anything that sits on the page.
 - Don't use pure black or pure white as a surface in dark.
-- Don't make text brighter than `fg` for emphasis. Change the weight.
+- Don't make text brighter than `text` for emphasis. Change the weight.
 - Don't use weight 700, uppercase labels or letter-spaced caps.
 - Don't blur the page behind a dialog.
 - Don't animate the command palette, or anything opened from the keyboard.
@@ -794,106 +670,40 @@ Rules it keeps:
 
 `design-system/` is the same system as Tailwind v4 classes with no
 component library. Its `src/index.css` carries these tokens under the same names, each
-registered as a class (`bg-l3`, `text-fg-2`, `inset-ring-line`, `rounded-lg`, `shadow-pop`,
-`ease-out`), plus the materials and type styles as one-word utilities (`surface-card`,
-`surface-well`, `glass-bar`, `glass-menu`, `type-title`, `type-meta`). Its `src/components`
+registered as a class (`bg-raised`, `text-muted`, `inset-ring-line`, `rounded-lg`, `shadow-pop`,
+`ease-out`), plus the materials and type styles as one-word utilities (`surface-raised`,
+`surface-field`, `glass-bar`, `glass-menu`, `type-title`, `type-detail`). Its `src/components`
 are short hand-written files: a base class string, a lookup table of variants, and
 `className` for placement only. `<Button>` with no variant is the everyday grey button;
 `variant="primary"` is the single main action. `<Skeleton>` and `useSheen` are the sheen.
 Behaviour for menus, popovers, tooltips and
 dialogs comes from Base UI, the palette from `cmdk`, toasts from `sonner`, as in the product.
 
-## Using this with shadcn
-
-A shadcn port (shadcn's `base-nova` style on Base UI, every component restyled) lived outside
-this repo until 28 November 2026, when it was retired in favour of Bastion (`../../bastion`). The
-mapping below still holds if you theme shadcn again.
-
-| Imperial Ops token | shadcn variable | Tailwind class |
-| --- | --- | --- |
-| `l2` | `--background` | `bg-background` |
-| `fg` | `--foreground`, `--card-foreground`, `--popover-foreground` | `text-foreground` |
-| `l3` | `--card`, `--muted` | `bg-card`, `bg-muted` |
-| `glass-menu` | `--popover` | `bg-popover` |
-| `primary` / `primary-fg` | `--primary` / `--primary-foreground` | `bg-primary`, `text-primary-foreground` |
-| `l4` | `--secondary` | `bg-secondary` |
-| `fg-2` | `--muted-foreground` | `text-muted-foreground` |
-| `tint-2` | `--accent` | `bg-accent` |
-| `red` | `--destructive` | `text-destructive` |
-| `line` | `--border` | `border-border` |
-| `line-2` | `--input` | `border-input` |
-| `focus-ring` | `--ring` | `outline-ring` |
-| `l0` | `--sidebar` | `bg-sidebar` |
-| tone ramp + green | `--chart-1` to `--chart-5` | `fill-chart-1` |
-
-Every primitive is also a class under its own name (`bg-l4`, `text-fg-3`,
-`inset-ring-line-2`, `shadow-pop`, `inset-shadow-edge`, `ease-out`), and the materials are
-one-word utilities: `surface-card`, `surface-lead`, `surface-well`, `surface-raised`,
-`glass-bar`, `glass-menu`, `glass-palette`, `glass-toast`, `surface-tip`,
-`surface-dialog`. Type styles are `type-title`, `type-body`, `type-meta` and so on.
-
-| Imperial Ops piece | shadcn component |
-| --- | --- |
-| Primary / everyday / ghost / danger button | `Button` `default` / `secondary` / `ghost` / `destructive` |
-| Icon button | `Button variant="ghost" size="icon-sm"` |
-| Key cap | `Kbd` |
-| Badge with dot / neutral chip | `Badge variant="secondary"` / `variant="outline"` |
-| Status pills | `Badge variant="success" \| "pending" \| "warning" \| "destructive"` |
-| Bare tabs / segmented control | `Tabs` with `TabsList variant="line"` / default |
-| Search box / text field | `InputGroup` / `Input`, `Textarea` |
-| Card, stat card | `Card` |
-| Callout | `Signal variant="destructive" \| "warning"` |
-| Menu | `DropdownMenu` |
-| Command palette | `CommandDialog` |
-| Toast | `toast` from the `toast` component |
-| Tooltip | `Tooltip` |
-| Breach popup | `Dialog` |
-| Sidebar | `Sidebar` |
-
 ## Checklist before you say it is done
 
 - [ ] No raw hex or `rgb()` in component code; every colour is a token.
 - [ ] No colour that is not a status (Home's search glow aside). One primary button at most.
-- [ ] Every radius, control height and font size is in the scale.
+- [ ] Every space, corner, control height and font size is in the scale.
 - [ ] No drop shadow on anything that is not floating.
 - [ ] Hover, pressed, focus-visible, disabled and selected all exist and match the recipes.
 - [ ] Hover rules sit inside `(hover: hover) and (pointer: fine)`.
 - [ ] Numbers in columns are tabular and right-aligned.
 - [ ] Works in dark and light, and with reduced motion and reduced transparency.
-- [ ] The primary action has a key, and the key is visible.
+- [ ] The primary action has a key, and the key is in the `?` sheet.
+- [ ] No box, tagline, helper line or repeated number was added.
 - [ ] Nothing overflows the pane at 760px wide; long names truncate with an ellipsis.
 - [ ] Copy is sentence case, plain, and says what the number means.
 
 ## Known gaps
 
-Honest notes from auditing the shipped CSS. The scale above is the rule; these are where
-the app has drifted from it. Match the scale, not the drift.
-
-- **Closed in November 2026:** font-size half steps (11.5, 13.5 and em sizes now sit on the
-  scale; the code block's 12.5px stays, on purpose), radius 8px, 5px and 3px (now `lg`, `xs`,
-  `sm` or the 2px data radius), and hand-written status alphas (every wash and ring is
-  `color-mix(in srgb, var(--red) 35%, transparent)` and friends, so light gets its own
-  status colour; in Tailwind, `ring-red/35`). Keep them closed: the checklist covers each.
-- **The chart tones are not a categorical palette.** Checked for colour-vision
-  deficiency, green against `tone-2` scores 7.5 (acceptable only with a second cue) and
-  `tone-3` is 2.9:1 against the surface. That is why direct labels, a legend, 2px gaps and
-  a table view are requirements, not polish.
-- **Per-page chart tokens duplicate each other.** `--al-hailed` and friends name the same
-  greys as `tone-1` to `tone-4`, which are now tokens in `theme.css`. New charts use those.
-- **Light-theme chips** (a selected row, an active tab or nav item, a sliding thumb, the
-  search box) use `--chip` and `--shadow-chip`, defined for light only in `theme.css` and
-  matching the port's `chip`. Dark has no chip: the same things are `l4` with a `line` ring.
-  The dialog's dim is `--overlay`, in both themes.
-- **`fg-3` on dark surfaces is 4.0:1** (3.7:1 on a card's lit corner), under the 4.5:1 that WCAG AA asks
-  of small text. It is used for labels and meta, never for sentences; `prefers-contrast:
-  more` lifts it to `#9a9a9a` (about 6.8:1). Do not use `fg-3` for anything an officer must read to do their duty.
-- **`primary-hover` is the only hover with its own token.** Every other hover is a rung.
+- **The chart tones are not a categorical palette.** Green against `tone-2` is hard to tell apart
+  for some colour vision, and `tone-3` is near 3:1 against the page. That is why direct labels, a
+  legend, 2px gaps and a table view are requirements, not polish.
+- **Per-page chart tokens duplicate each other.** `--al-hailed` and friends (Signals) and `--cw-*`
+  (Refits) name greys close to `tone-1` to `tone-4`. New charts use those.
 - **z-index is ad hoc** (1, 2, 5, 10, 50, 51, 100). The values in `elevation.z-index` are
-  the ones in use; do not add new ones between them. A sticky strip is 10. Negative values
-  (-1, -2) are allowed only for layers behind content inside an element that makes its own
-  stacking context (`isolation: isolate`, or positioned with a z-index), where they can't
-  reach anything else on the page.
+  the ones in use; do not add new ones between them. Negative values are allowed only behind
+  content inside an element that makes its own stacking context.
+- **Contrast, measured on the page:** dark: `text` 16.3 (14.6 on `raised`), `muted` 6.7 (6.0 on `raised`), green 8.5 (7.7 on `raised`), orange 7.6 (6.9 on `raised`), red 5.6 (5.0 on `raised`). Light: `text` 17.9 (16.3 on `raised`), `muted` 5.7 (5.2 on `raised`), green 5.0 (4.6 on `raised`), orange 5.0 (4.6 on `raised`), red 5.6 (5.1 on `raised`).
 - **No form library, and one loading state.** Sheen (`mn-skel`, see Motion) is the loading
-  state, on every page that waits. The Tailwind port's `Skeleton` and `useSheen` are the
-  same shapes, band and clock. The shadcn port's `Field` and `Skeleton` are styled to fit,
-  but nothing has checked its `Skeleton` against the sheen.
+  state, on every page that waits.

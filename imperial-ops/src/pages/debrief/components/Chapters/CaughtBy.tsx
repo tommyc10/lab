@@ -2,10 +2,10 @@
  * side by side when there's room. Each source is one bar on one shared scale:
  * solid for the dispatches only it explains, lighter for the ones it shares with another source,
  * hatched for the ones a directive couldn't read. Bars overlap by design, so they never add up to
- * the explained total, and the strip above says so in one line. */
+ * the explained total. */
 
 import { useRef, type CSSProperties } from 'react';
-import { ArrowUpRight, CalendarClock, Filter } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Word, spread } from '../../../../components/Skeleton';
 import { num } from '../../../../lib/format';
 import { useFlip } from '../../hooks/useFlip';
@@ -32,7 +32,6 @@ export function CaughtBy({ r, focus, onFocus }: { r: Replay; focus: Focus | null
   const frames = useTweenedRows(rows, (s) => s.id, (s) => ({ matches: s.matches, only: s.only, unevaluable: s.unevaluable, breaches: s.breaches }));
   // One scale for both lists, so a directive's bar and a window's bar compare.
   const top = Math.max(1, ...rows.map((s) => s.matches + s.unevaluable));
-  const sum = rows.reduce((n, s) => n + s.matches, 0);
   const picked = focus?.kind === 'source' ? focus.id : null;
 
   if (rows.length === 0) return <NoSources />;
@@ -54,9 +53,6 @@ export function CaughtBy({ r, focus, onFocus }: { r: Replay; focus: Focus | null
           </li>
           <li>
             <i data-part="unread" /> Couldn’t read a field
-          </li>
-          <li className="ol-legend-note" title="A dispatch a directive and a refit both explain counts on both rows, and once in the verdict.">
-            Rows overlap: {num(sum)} matches, {num(r.groups.explained)} dispatches
           </li>
         </ul>
       </header>
@@ -85,8 +81,6 @@ function SourceList({ title, frames, top, picked, onFocus }: { title: string; fr
             <li key={key} data-flip={key} className="ol-fade" style={{ opacity: presence, '--i': i } as CSSProperties}>
               <button className="ol-caught-row" data-picked={on || undefined} aria-pressed={on} onClick={() => onFocus(on ? null : { kind: 'source', id: row.id })}>
                 <span className="ol-caught-name">
-                  {row.kind === 'directive' ? <Filter size={13} aria-label="Directive" /> : <CalendarClock size={13} aria-label="Refit" />}
-                  <code>{row.id}</code>
                   <span className="mn-truncate">{row.name}</span>
                 </span>
                 <span className="ol-caught-bar" aria-label={`${num(row.matches)} matches, ${num(row.only)} only this one`}>
@@ -132,11 +126,6 @@ export function CaughtBySkeleton({ expect: { directives, refits, digits } }: { e
               <i className="mn-skel" /> {part}
             </li>
           ))}
-          <li className="ol-legend-note">
-            <span>
-              Rows overlap: <Like>{explained}</Like> matches, <Like>{explained}</Like> dispatches
-            </span>
-          </li>
         </ul>
       </header>
       <div className="ol-caught-lists">
@@ -157,10 +146,6 @@ function SourceListSkeleton({ title, rows, open }: { title: string; rows: number
           <li key={i}>
             <div className="ol-caught-row">
               <span className="ol-caught-name">
-                <Mark size={13} />
-                <code>
-                  <Like>DIR-0000</Like>
-                </code>
                 <span className="mn-truncate">
                   <Word w={`${open ? spread(i, 17, 25) : spread(i, 9, 16)}em`} />
                 </span>

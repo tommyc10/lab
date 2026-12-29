@@ -21,10 +21,8 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
-import { UserPlus } from 'lucide-react';
 import { PaneToggles } from '../../components/PaneToggles';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
-import { Word } from '../../components/Skeleton';
 import { useFetched } from '../../hooks/useFetched';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { useSheen } from '../../hooks/useSheen';
@@ -77,7 +75,9 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
   const counts = { everyone: found.length, summoned: found.filter((m) => inShow(m.person, 'summoned')).length, commanders: found.filter((m) => inShow(m.person, 'commanders')).length };
   const matches = found.filter((m) => inShow(m.person, show));
 
-  const selected = summoning ? null : (people.find((p) => p.id === selectedId) ?? null);
+  // With nobody picked, the first in the list is open.
+  const currentId = selectedId ?? sortPeople(people)[0]?.id ?? null;
+  const selected = summoning ? null : (people.find((p) => p.id === currentId) ?? null);
   const draft = selected ? clearance.draftOf(selected) : null;
   const dirty = !!selected && isDirty(selected, drafts[selected.id]);
   const edited = new Set(people.filter((p) => isDirty(p, drafts[p.id])).map((p) => p.id));
@@ -229,12 +229,11 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
       n: () => startSummon('key'),
       '[': () => setHideSide((hidden) => !hidden),
       ']': () => setHideList((hidden) => !hidden),
-      // Esc steps back: out of the summons (its draft stays), or puts the person away.
-      ...(summoning ? { Escape: () => setSummoning(false) } : selected ? { Escape: () => setSelectedId(null) } : {}),
+      // Esc steps back: out of the summons (its draft stays).
+      ...(summoning ? { Escape: () => setSummoning(false) } : {}),
     },
   });
 
-  const summonedCount = people.filter((p) => p.status === 'summoned').length;
   const bar = summoning || dirty;
 
   return (
@@ -268,16 +267,6 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
             onToggleList={() => setHideList((hidden) => !hidden)}
             listLabel="Officer list"
           />
-          <span className="ac-top-note mn-truncate">
-            {ready ? (
-              <>
-                {plural(people.length - summonedCount, 'officer')} reporting
-                {summonedCount > 0 && <> · {plural(summonedCount, 'summons', 'summonses')} waiting</>}
-              </>
-            ) : (
-              <Word w={238} />
-            )}
-          </span>
         </div>
 
         {!ready && (
@@ -296,7 +285,7 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
               emailRef={emailRef}
               animate={via === 'pointer'}
             />
-          ) : !ready && selectedId ? (
+          ) : !ready ? (
             <PersonSkeleton isMe={selectedId === ME} />
           ) : selected && draft ? (
             <PersonPane
@@ -312,12 +301,7 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
             />
           ) : (
             <div className="ac-blank">
-              <p>Pick someone to see what they can clearance, and change it.</p>
-              <button className="mn-btn" data-variant="primary" onClick={(e) => startSummon(e.detail > 0 ? 'pointer' : 'key')}>
-                <UserPlus size={15} />
-                Summon officers
-                <kbd>N</kbd>
-              </button>
+              <p>Nobody here has that link. They may have been removed.</p>
             </div>
           )}
         </div>

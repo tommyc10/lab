@@ -1,0 +1,30 @@
+/* A few numbers in a line. No boxes: the space between them does it. */
+
+.mn-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin: 24px 0 0;
+}
+
+.mn-stat dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mn-stat-value {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mn-stat[data-tone='warn'] .mn-stat-value {
+  color: var(--orange);
+}
+
+.mn-stat[data-tone='bad'] .mn-stat-value {
+  color: var(--red);
+}

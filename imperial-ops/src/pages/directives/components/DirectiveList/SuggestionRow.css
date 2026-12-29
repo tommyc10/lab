@@ -2,7 +2,7 @@
  * card's own tints in OvernightBlock.css. */
 
 .mn-suggest-row .mn-row-meta .mn-bad {
-  color: var(--danger-fg);
+  color: var(--red);
 }
 
 .mn-suggest-row .mn-row-meta > span {

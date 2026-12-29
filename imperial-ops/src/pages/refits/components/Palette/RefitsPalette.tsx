@@ -3,8 +3,9 @@
  * is shared with the other pages' menus (styles/palette.css). */
 
 import { Command } from 'cmdk';
-import { Bell, CalendarClock, CircleHelp, Filter, History, Moon, Search, Siren, Sun, Telescope, Users } from 'lucide-react';
+import { Bell, CalendarClock, CircleHelp, Database, Filter, History, Moon, Search, Siren, Sun, Telescope, Users } from 'lucide-react';
 import { HalloweenCommand } from '../../../../components/Halloween/HalloweenCommand';
+import { ShortcutsCommand } from '../../../../components/Shortcuts/ShortcutsCommand';
 import type { Theme } from '../../../../hooks/useTheme';
 import type { Refit } from '../../model/types';
 import { timing } from '../../model/refits';
@@ -19,6 +20,8 @@ export function RefitsPalette({
   theme,
   onToggleTheme,
   onStartTour,
+  busy,
+  onToggleSample,
   planFor,
   onPlan,
 }: {
@@ -33,6 +36,9 @@ export function RefitsPalette({
   theme: Theme;
   onToggleTheme: () => void;
   onStartTour: () => void;
+  /** Prototype only: which of the two made-up estates is showing, and how to show the other. */
+  busy: boolean;
+  onToggleSample: () => void;
   /** The picked refit, when a refit plan can be started or changed for it. */
   planFor?: Refit | null;
   onPlan?: () => void;
@@ -112,11 +118,15 @@ export function RefitsPalette({
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             Switch to {theme === 'dark' ? 'light' : 'dark'} theme
           </Command.Item>
+          <Command.Item value="sample data busy tidy prototype" onSelect={run(onToggleSample)}>
+            <Database size={15} />
+            Show the {busy ? 'tidy' : 'busy'} sample data
+          </Command.Item>
+          <ShortcutsCommand run={run} />
           <HalloweenCommand run={run} />
           <Command.Item value="tour help guide tutorial onboarding" onSelect={run(onStartTour)}>
             <CircleHelp size={15} />
             Take the tour
-            <kbd>?</kbd>
           </Command.Item>
         </Command.Group>
       </Command.List>

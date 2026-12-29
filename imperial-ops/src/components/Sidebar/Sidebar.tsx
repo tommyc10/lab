@@ -1,5 +1,5 @@
 /* The sidebar every page shares: brand, ⌘K button, the pages, your pinned crews, the commander
- * pages, then the signed-in user, the tour and the theme switch.
+ * pages, then the signed-in user, the shortcuts and the theme switch.
  *
  * The pages are grouped by the question you come with:
  *
@@ -7,7 +7,7 @@
  *   Live     Breaches, Signals, Refits     what's happening now
  *   Tuning   Directives, Debrief, Projection            cutting the chatter, and the evidence for it
  *   Pinned   your crews, on every page
- *   Command    Clearance, Ship’s log    rare, so pushed to the bottom
+ *   (none)   Clearance          rare, so pushed to the bottom
  *
  * A count shows only when it asks something of a person ("4 waiting"), and only its number
  * takes a status colour. Until the counts land, a shape stands where each one could be.
@@ -16,9 +16,10 @@
 
 import type { ComponentType, ReactNode } from 'react';
 import { Menu } from '@base-ui/react/menu';
-import { Bell, BookText, CalendarClock, CircleHelp, Filter, History, House, LogOut, Moon, Search, Siren, Sun, Telescope, Users } from 'lucide-react';
+import { Bell, CalendarClock, Filter, History, House, Keyboard, LogOut, Moon, Search, Siren, Sun, Telescope, Users } from 'lucide-react';
 import { goKey, navigate, type PageId } from '../../lib/route';
 import { endSession } from '../../lib/session';
+import { useShortcutsSheet } from '../Shortcuts/Shortcuts';
 import { BrandMark } from '../BrandMark';
 import { Word } from '../Skeleton';
 import type { Theme } from '../../hooks/useTheme';
@@ -28,11 +29,10 @@ import { PinnedCrews } from './PinnedCrews';
 import '../../pages/directives/components/DirectiveList/SortMenu.css';
 import './Sidebar.css';
 
-type Tone = 'red' | 'orange' | 'amber';
+type Tone = 'red' | 'orange';
 
 interface Item {
-  /** The page it opens. The Ship’s log isn't built yet. */
-  page?: PageId;
+  page: PageId;
   label: string;
   Icon: ComponentType<{ size?: number }>;
   /** Only on a page that can ask something of a person. The title follows the number. */
@@ -43,7 +43,6 @@ export function Sidebar({
   hidden,
   page,
   onOpenPalette,
-  onStartTour,
   theme,
   onToggleTheme,
   activePin,
@@ -54,8 +53,6 @@ export function Sidebar({
   /** The page that's showing, to mark it in the navigation. */
   page: PageId;
   onOpenPalette: () => void;
-  /** A page with no tour leaves this out, and the button with it. */
-  onStartTour?: () => void;
   theme: Theme;
   onToggleTheme: () => void;
   /** The Directives page: the crew it's filtered to, and filtering in place when a pin is picked. */
@@ -64,6 +61,7 @@ export function Sidebar({
   children?: ReactNode;
 }) {
   const counts = useNavCounts();
+  const setShortcutsOpen = useShortcutsSheet((s) => s.setOpen);
 
   const START: Item[] = [
     { page: 'bridge', label: 'Bridge', Icon: House },
@@ -74,24 +72,23 @@ export function Sidebar({
     { page: 'refits', label: 'Refits', Icon: CalendarClock, count: { word: 'late', tone: 'orange', title: 'past their planned end' } },
   ];
   const TUNING: Item[] = [
-    { page: 'directives', label: 'Directives', Icon: Filter, count: { word: 'waiting', tone: 'amber', title: 'petitioned directives waiting for a decision' } },
+    { page: 'directives', label: 'Directives', Icon: Filter, count: { word: 'waiting', tone: 'orange', title: 'petitioned directives waiting for a decision' } },
     { page: 'debrief', label: 'Debrief', Icon: History },
     { page: 'projection', label: 'Projections', Icon: Telescope },
   ];
   const COMMAND: Item[] = [
     { page: 'clearance', label: 'Clearance', Icon: Users, count: { word: 'summoned', title: 'summonses not accepted yet' } },
-    { label: 'Ship’s log', Icon: BookText },
   ];
 
   const row = ({ page: to, label, Icon, count }: Item) => {
-    const key = to && goKey(to);
+    const key = goKey(to);
     const n = count && counts?.[count.word];
     return (
       <a
         key={label}
         className="mn-nav-item"
-        href={to ? (to === 'bridge' ? '#/' : `#/${to}`) : undefined}
-        data-active={(to && to === page) || undefined}
+        href={to === 'bridge' ? '#/' : `#/${to}`}
+        data-active={to === page || undefined}
         aria-current={to === page ? 'page' : undefined}
         title={key ? `${label}  G ${key}` : undefined}
       >
@@ -140,12 +137,12 @@ export function Sidebar({
           {section('live', 'Live', LIVE)}
           {section('tuning', 'Tuning', TUNING)}
         </nav>
-        <PinnedCrews activePin={activePin} onPin={onPin} hint={page === 'directives'} />
+        <PinnedCrews activePin={activePin} onPin={onPin} />
         {children}
       </div>
 
       <nav className="mn-nav mn-nav-command" aria-label="Command" aria-busy={!counts}>
-        {section('command', 'Command', COMMAND)}
+        {COMMAND.map(row)}
       </nav>
 
       <div className="mn-user">
@@ -156,7 +153,6 @@ export function Sidebar({
             <div className="mn-avatar">AP</div>
             <div className="mn-user-text">
               <div>Admiral Piett</div>
-              <div className="mn-subtle">Directive governor</div>
             </div>
           </Menu.Trigger>
           <Menu.Portal>
@@ -177,11 +173,9 @@ export function Sidebar({
             </Menu.Positioner>
           </Menu.Portal>
         </Menu.Root>
-        {onStartTour && (
-          <button className="mn-icon-btn" onClick={onStartTour} aria-label="Take the tour" title="Take the tour  ?">
-            <CircleHelp size={15} />
-          </button>
-        )}
+        <button className="mn-icon-btn" onClick={() => setShortcutsOpen(true)} aria-label="Shortcuts" title="Shortcuts  ?">
+          <Keyboard size={16} />
+        </button>
         <button
           className="mn-icon-btn mn-theme-btn"
           onClick={onToggleTheme}

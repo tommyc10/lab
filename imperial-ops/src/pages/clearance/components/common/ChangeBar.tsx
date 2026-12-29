@@ -2,7 +2,6 @@
  * amounts to, in one sentence, then a way out and the one white button. */
 
 import type { ReactNode } from 'react';
-import { CornerDownLeft } from 'lucide-react';
 
 export function ChangeBar({
   children,
@@ -29,11 +28,8 @@ export function ChangeBar({
       <button type="button" className="mn-btn mn-btn-ghost" onClick={onCancel}>
         {cancel}
       </button>
-      <button type="button" className="mn-btn" data-variant="primary" onClick={onSubmit} disabled={!ready}>
+      <button type="button" className="mn-btn" data-variant="primary" onClick={onSubmit} disabled={!ready} title="⌘↵" aria-keyshortcuts="Meta+Enter">
         {submit}
-        <kbd>
-          ⌘<CornerDownLeft size={11} />
-        </kbd>
       </button>
     </div>
   );

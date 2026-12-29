@@ -149,11 +149,11 @@ export function Waterline({
       hidden: colour('--al-hidden'),
       ring: colour('--al-folded'),
       'ring-hailed': colour('--red'),
-      line: colour('--line-2'),
+      line: colour('--line-strong'),
       grid: colour('--line'),
-      text: colour('--fg-3'),
-      strong: colour('--fg'),
-      surface: colour('--l2'),
+      text: colour('--muted'),
+      strong: colour('--text'),
+      surface: colour('--page'),
     };
 
     let width = 0;

@@ -3,14 +3,14 @@
 
 /* Hiding a real breach is a danger, not a warning: red, where a directive's low confidence is orange. */
 .mn-decide .mn-suggest-risk {
-  color: var(--danger-fg);
+  color: var(--red);
 }
 
 .mn-decide .mn-link {
   font-size: inherit;
-  color: var(--fg);
+  color: var(--text);
   text-decoration: underline;
-  text-decoration-color: var(--line-3);
+  text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
 }
 

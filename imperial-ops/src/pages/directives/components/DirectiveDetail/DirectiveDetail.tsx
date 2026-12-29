@@ -5,7 +5,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react';
 import { WaveSwap, type WaveRun } from '../../../../components/Wave/WaveSwap';
-import { Clock, ShieldCheck } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { NOW } from '../../../../lib/clock';
 import { crewById } from '../../data/mockData';
 import type { Decision } from '../../hooks/useDecision';
@@ -18,18 +18,15 @@ import { WeeklyBars } from '../common/WeeklyBars';
 import { Composer } from '../Composer/Composer';
 import { BreachBrowser } from '../Breaches/BreachBrowser';
 import { RelatedBreaches } from '../Breaches/RelatedBreaches';
-import { AlsoInCrew } from './AlsoInCrew';
 import { DecisionCard, type Landed } from './DecisionCard';
 import { Evidence } from './Evidence';
 import { History } from './History';
-import { ImpactCard } from './ImpactCard';
 import { FlagBadge, FlagButton, ChatterNote } from './ChatterNote';
 import { Stats } from './Stats';
 import './DirectiveDetail.css';
 
 export function DirectiveDetail({
   directive,
-  directives,
   mode,
   decision,
   composerVia,
@@ -40,12 +37,10 @@ export function DirectiveDetail({
   onSaveFlag,
   onRemoveFlag,
   onAction,
-  onSelect,
   onViewBreaches,
   onOpenBreach,
 }: {
   directive: Directive;
-  directives: Directive[];
   mode: PaneMode;
   decision: Decision;
   composerVia: 'key' | 'pointer';
@@ -60,7 +55,6 @@ export function DirectiveDetail({
   onSaveFlag: (note: string) => void;
   onRemoveFlag: () => void;
   onAction: (action: DirectiveAction) => void;
-  onSelect: (id: string) => void;
   onViewBreaches: () => void;
   onOpenBreach: (breach: RelatedBreach) => void;
 }) {
@@ -100,20 +94,14 @@ export function DirectiveDetail({
       </div>
       <h2 className="mn-title">{directive.name}</h2>
       <div className="mn-scope">
-        <ShieldCheck size={14} />
-        Scoped to <strong>{crew.name}</strong>
-        <span className="mn-subtle">· {crew.unit}</span>
-        <span className="mn-sep" />
-        {directive.source === 'officer' ? directive.sourceDetail : `${SOURCE_LABEL[directive.source]} · ${directive.sourceDetail.split(' ').pop()}`}
+        {crew.name} · {directive.source === 'officer' ? directive.sourceDetail : `${SOURCE_LABEL[directive.source]} · ${directive.sourceDetail.split(' ').pop()}`}
       </div>
     </>
   );
 
   const volume = (
     <section className="mn-sec">
-      <h3>
-        Matched breaches per week <span className="mn-subtle">{directive.breachCount} total</span>
-      </h3>
+      <h3>Matched breaches per week</h3>
       <WeeklyBars data={directive.evidence.weekly} height={mode === 'ultra' ? 120 : 72} />
     </section>
   );
@@ -167,7 +155,6 @@ export function DirectiveDetail({
         </div>
         {composer || (
           <div className="mn-actionbar" data-tour="decision">
-            <span className="mn-subtle mn-actionbar-note">Every change needs a written reason</span>
             <ActionButtons directive={directive} onAction={onAction} />
           </div>
         )}
@@ -202,9 +189,7 @@ export function DirectiveDetail({
               {composer || <DecisionCard directive={directive} landed={decided} onAction={onAction} />}
             </WaveSwap>
             {note}
-            <ImpactCard directive={directive} />
             <History directive={directive} />
-            <AlsoInCrew directive={directive} directives={directives} onSelect={onSelect} />
           </aside>
         </div>
       </div>

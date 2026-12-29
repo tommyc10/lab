@@ -6,36 +6,33 @@
 
 .cw-crews-main h2 {
   margin: 0;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 32px;
   letter-spacing: -0.025em;
 }
 
 .cw-crews-main h2[data-mono] {
   font-family: 'Geist Mono Variable', ui-monospace, monospace;
   font-size: 20px;
+  line-height: 28px;
   letter-spacing: -0.02em;
 }
 
 .cw-crews-main header p {
   max-width: 68ch;
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
   font-variant-numeric: tabular-nums;
-  color: var(--fg-2);
-}
-
-.cw-crews-main header b {
-  font-weight: 600;
-  color: var(--fg);
+  color: var(--muted);
 }
 
 .cw-crews-main header em {
   font-style: normal;
   font-weight: 500;
-  color: var(--cw-late);
+  color: var(--orange);
 }
 
 /* The tabs on the left, how much time on the right. */
@@ -45,12 +42,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  margin: 20px 0 14px;
+  margin: 24px 0 16px;
 }
 
 .cw-crews-tools .mn-tab[data-late] span {
   font-weight: 500;
-  color: var(--cw-late);
+  color: var(--orange);
 }
 
 .cw-crews-tools .mn-tab:focus-visible {
@@ -63,12 +60,12 @@
   display: grid;
   grid-template-columns: minmax(150px, 1fr) minmax(0, 2.4fr) 108px;
   align-items: center;
-  column-gap: 20px;
+  column-gap: 24px;
   width: 100%;
   height: 48px;
-  padding: 0 10px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 10px;
   background: transparent;
   text-align: left;
   transition: background-color 120ms ease;
@@ -80,45 +77,44 @@
   border-radius: 0;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-gl-name {
   min-width: 0;
 }
 
-.cw-gl-name > .mn-truncate {
+.cw-gl-name > span.mn-truncate {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  color: var(--row-name);
+  color: var(--text);
 }
 
 .cw-gl-name small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-gl-name small .mn-mono {
   margin-right: 8px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* A refit that's over sits back. */
 .cw-gl[data-status='ended'] .cw-gl-name > .mn-truncate {
   font-weight: 400;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .cw-gl[data-selected] {
-  background: var(--l4);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--raised);
 }
 
 .cw-gl[data-selected] .cw-gl-name > .mn-truncate {
-  color: var(--fg);
+  color: var(--text);
 }
 
 .cw-gl-track {
@@ -130,19 +126,19 @@
   position: absolute;
   top: 6px;
   transform: translateX(-50%);
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
 /* A midnight names the day, a shade stronger than the hours. */
 .cw-gl-head .cw-gl-track small[data-day] {
   font-weight: 500;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .cw-gl-head .cw-gl-track small[data-now] {
   font-weight: 600;
-  color: var(--fg);
+  color: var(--text);
 }
 
 /* The lanes sit on a layer of rules: one at each labelled moment, a stronger one at now. */
@@ -167,11 +163,11 @@
 }
 
 .cw-gl-rules i[data-day] {
-  background: var(--line-2);
+  background: var(--line-strong);
 }
 
 .cw-gl-rules i[data-now] {
-  background: var(--fg-3);
+  background: var(--muted);
 }
 
 .cw-gl-rules b {
@@ -186,17 +182,17 @@
 .cw-gl-strip {
   align-items: end;
   height: 44px;
-  padding-bottom: 6px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-gl-strip b {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .cw-gl-strip .cw-gl-track {
@@ -222,16 +218,16 @@
 .cw-gl-key {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
-  padding: 14px 10px 0;
+  gap: 8px 24px;
+  padding: 16px 12px 0;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-gl-key span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .cw-gl-key i {
@@ -246,7 +242,7 @@
 }
 
 .cw-gl-key i[data-part='late'] {
-  background: var(--cw-late);
+  background: var(--orange);
 }
 
 .cw-gl-key i[data-part='upcoming'] {
@@ -259,7 +255,7 @@
   top: calc(50% - 9px);
   display: flex;
   height: 18px;
-  border-radius: 4px;
+  border-radius: 6px;
   overflow: hidden;
   /* Drawn in by uncovering it from its left, each lane 30ms after the one above. */
   animation: cw-gl-draw 360ms var(--ease-out) backwards;
@@ -276,12 +272,12 @@
 }
 
 .cw-gl-bar[data-status='upcoming'] {
-  background: var(--l2);
+  background: var(--page);
   box-shadow: inset 0 0 0 1.5px var(--cw-upcoming);
 }
 
 .cw-gl[data-selected] .cw-gl-bar[data-status='upcoming'] {
-  background: var(--l4);
+  background: var(--raised);
 }
 
 .cw-gl-bar[data-cut-start] {
@@ -295,7 +291,7 @@
 }
 
 /* The bar's parts, left to right: done (solid), still planned (the same ink, thinned), and
- * past the planned end (rose, after a gap). */
+ * past the planned end (orange, after a gap). */
 .cw-gl-bar i {
   flex: none;
   height: 100%;
@@ -308,8 +304,8 @@
 }
 
 .cw-gl-bar i[data-part='late'] {
-  background: var(--cw-late);
-  box-shadow: -2px 0 0 var(--l2);
+  background: var(--orange);
+  box-shadow: -2px 0 0 var(--page);
 }
 
 .cw-gl-bar[data-status='ended'] i {
@@ -319,10 +315,10 @@
 .cw-gl-track > small {
   position: absolute;
   top: calc(50% - 9px);
-  padding: 0 6px;
-  font-size: 11px;
+  padding: 0 8px;
+  font-size: 12px;
   line-height: 18px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-gl-track > small[data-side='after'] {
@@ -334,12 +330,12 @@
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .cw-gl[data-status='overrunning'] .cw-gl-when {
   font-weight: 500;
-  color: var(--cw-late);
+  color: var(--orange);
 }
 
 .cw-gl:focus-visible {
@@ -349,10 +345,10 @@
 
 .cw-gl-none {
   margin: 0;
-  padding: 40px 10px;
-  font-size: 13px;
+  padding: 40px 12px;
+  font-size: 14px;
   text-align: center;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 /* ---------- while the refits are on their way (PlotSkeleton) ---------- */
@@ -363,13 +359,6 @@
   width: 30px;
   height: 8px;
   transform: translateX(-50%);
-}
-
-.cw-gl-track .cw-gl-skel-strip {
-  flex: 1;
-  height: 100%;
-  margin: 0 7%;
-  border-radius: 4px;
 }
 
 .cw-gl-track .cw-gl-skel-bar {
@@ -384,10 +373,10 @@
 .cw-gl-lanes .cw-pager-foot {
   position: relative;
   margin-top: 0;
-  padding: 10px 10px 0;
+  padding: 12px 12px 0;
   height: 38px;
   border-top: 1px solid var(--line);
-  background: var(--l2);
+  background: var(--page);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -406,7 +395,7 @@
   }
   .cw-gl {
     grid-template-columns: minmax(140px, 1fr) minmax(0, 1.6fr) 100px;
-    column-gap: 14px;
+    column-gap: 16px;
   }
 }
 
@@ -419,24 +408,12 @@
 /* ---------- refit plans: a chip by the name, a line under the bar ---------- */
 
 .cw-gl-plan {
-  display: inline-flex;
-  align-items: center;
-  height: 16px;
   margin-right: 8px;
-  padding: 0 6px;
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--fg-3);
-  vertical-align: 1px;
+  color: var(--muted);
 }
 
 .cw-gl-plan[data-live] {
-  background: var(--tint);
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  color: var(--fg-2);
+  color: var(--text);
 }
 
 .cw-gl-planline {
@@ -450,14 +427,14 @@
   top: calc(50% + 12px);
   height: 2px;
   border-radius: 2px;
-  background: var(--fg-2);
+  background: var(--muted);
   animation: cw-gl-draw 360ms var(--ease-out) backwards;
   animation-delay: calc(var(--cw-i, 0) * 30ms + 60ms);
 }
 
 /* Fading out: the line thins away to nothing. */
 .cw-gl-planline i[data-part='fade'] {
-  background: linear-gradient(to right, var(--fg-2), transparent);
+  background: linear-gradient(to right, var(--muted), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

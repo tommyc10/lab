@@ -55,7 +55,7 @@ export function HoldButton({
       onKeyUp={(e) => isHoldKey(e) && stop()}
       onDoubleClick={() => setDone(false)}
       className={cn(
-        "group/hold relative h-8 shrink-0 touch-none overflow-hidden rounded-lg bg-orange/10 px-3.5 text-sm font-medium text-orange outline-none inset-ring inset-ring-orange/45 transition-[scale] duration-150 ease-out select-none active:scale-[0.97]",
+        "group/hold relative h-8 shrink-0 touch-none overflow-hidden rounded-lg bg-orange/10 px-3.5 text-base font-medium text-orange outline-none inset-ring inset-ring-orange/45 transition-[scale] duration-150 ease-out select-none active:scale-[0.97]",
         "focus-visible:outline-orange!",
         "data-done:bg-green/10 data-done:text-green data-done:inset-ring-green/40",
         className

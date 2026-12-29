@@ -5,22 +5,22 @@
   left: 24px;
   right: 24px;
   bottom: 80px;
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--glass);
   -webkit-backdrop-filter: blur(20px) saturate(1.2);
   backdrop-filter: blur(20px) saturate(1.2);
   box-shadow:
     inset 0 1px 0 var(--glass-edge),
-    0 0 0 1px var(--line-2),
+    0 0 0 1px var(--line-strong),
     var(--shadow-float);
 }
 
 .mn-composer {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   max-width: 960px;
-  padding: 18px;
+  padding: 16px;
 }
 
 /* Pointer-opened: materialise in. Keyboard-opened: appear instantly. */
@@ -55,14 +55,14 @@
 }
 
 .mn-composer-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 .mn-composer-head .mn-subtle {
-  font-size: 13px;
-  color: var(--fg-2);
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .mn-composer-id {
@@ -71,22 +71,12 @@
   gap: 12px;
 }
 
-/* The well is a fraction of the overnight block's size, so its light takes a shorter trip. */
-.mn-composer .mn-beam {
-  --mn-beam-lap: 5s;
-}
-
-.mn-composer .mn-beam::before {
-  width: 120px;
-}
-
 .mn-backtest-wait {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 14px 0 10px;
   font-size: 12px !important;
-  color: var(--fg-2) !important;
+  color: var(--muted) !important;
 }
 
 /* The result lands while the reason is being typed, so it arrives rather than swapping in. */
@@ -116,30 +106,30 @@
 .mn-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .mn-field textarea {
   width: 100%;
-  padding: 10px 12px;
+  padding: 12px;
   border: 0;
   border-radius: 10px;
-  background: var(--well);
-  box-shadow: inset 0 0 0 1px var(--line-2);
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
   outline: none;
   resize: none;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: var(--leading);
   transition: box-shadow 150ms ease;
 }
 
 .mn-field textarea::placeholder {
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .mn-field textarea:focus {
   box-shadow:
-    inset 0 0 0 1px var(--line-3),
+    inset 0 0 0 1px var(--line-strong),
     0 0 0 3px var(--focus-glow);
 }
 
@@ -156,7 +146,7 @@
 .mn-counter {
   display: inline-flex;
   align-items: center;
-  color: var(--fg-3);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -168,14 +158,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 12px 12px 14px;
-  border-radius: 10px;
-  background: var(--orange-wash);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--orange) 22%, transparent);
 }
 
-.mn-override[data-invalid] {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 60%, transparent);
+.mn-override[data-invalid] strong {
+  color: var(--red);
 }
 
 .mn-override-icon {
@@ -187,16 +173,16 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .mn-override-text strong {
   font-weight: 600;
-  color: var(--orange-strong);
+  color: var(--text);
 }
 
 .mn-override-text span {
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .mn-composer-foot {
@@ -210,7 +196,7 @@
   position: static;
   max-width: none;
   padding: 16px;
-  border-radius: 14px;
+  border-radius: 10px;
   background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -279,19 +265,19 @@
   align-items: flex-start;
   gap: 8px;
   margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--fg-2);
+  font-size: 14px;
+  line-height: var(--leading);
+  color: var(--muted);
   overflow-wrap: anywhere;
 }
 
 .mn-composer-flag svg {
   flex: none;
-  margin-top: 3px;
-  color: var(--fg-3);
+  margin-top: 4px;
+  color: var(--muted);
 }
 
 .mn-composer-flag b {
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
 }

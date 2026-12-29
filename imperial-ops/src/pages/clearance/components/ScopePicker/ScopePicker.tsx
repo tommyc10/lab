@@ -1,4 +1,4 @@
-/* What someone can see: every stream as a card, its sub-streams inside it, and each
+/* What someone can see: every stream as a row, its sub-streams inside it, and each
  * sub-stream's crews as chips you tick on and off.
  *
  * A stream or sub-stream's box ticks the whole of it; a chip ticks one crew. A box half
@@ -158,9 +158,6 @@ export function ScopePicker({
                 {/* The rest of the row opens it too; the chevron is the way in for the keyboard. */}
                 <div className="ac-stream-meta" onClick={(e) => !search && setStreamOpen(stream.id, !open.has(stream.id), e)}>
                   <span>{tick === 'on' ? `Whole stream · ${plural(all.length, 'crew')}` : tick === 'mixed' ? `${seen} of ${plural(all.length, 'crew')}` : plural(all.length, 'crew')}</span>
-                  <span className="ac-meter">
-                    <i style={{ transform: `scaleX(${seen / all.length})` }} />
-                  </span>
                 </div>
               </div>
 
@@ -275,7 +272,6 @@ export function ScopePickerSkeleton({ open }: { open?: boolean }) {
                 <span>
                   <Word w={open && i === 0 ? 75 : 43} />
                 </span>
-                <span className="mn-skel" style={{ width: 48, height: 4 }} />
               </div>
             </div>
             {open && i === 0 && (

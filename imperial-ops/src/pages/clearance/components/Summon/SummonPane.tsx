@@ -43,7 +43,7 @@ export function SummonPane({
     <div className="ac-doc" data-animate={animate || undefined}>
       <header>
         <h2 className="ac-title">Summon officers</h2>
-        <p className="ac-lead">They get a comm with a link to report for duty, and see only what you tick below. Paste a list to summon several people to the same things.</p>
+        <p className="ac-lead">They get a link by comm, and see only what you tick below.</p>
       </header>
 
       <section className="ac-sec">
@@ -57,10 +57,7 @@ export function SummonPane({
       </section>
 
       <section className="ac-sec">
-        <h3>
-          What they can see
-          <span className="mn-subtle">Tick a stream, a sub-stream or single crews</span>
-        </h3>
+        <h3>What they can see</h3>
         {loading ? <ScopePickerSkeleton /> : <ScopePicker grants={draft.grants} onChange={(grants) => onDraft({ grants })} people={people} />}
       </section>
     </div>

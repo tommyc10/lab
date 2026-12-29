@@ -40,7 +40,7 @@ export function Diagnostics({ d, from, to, unknowns, unknownTotal, onPick }: { d
 
   return (
     <div className="ol-rgrid" data-view="diagnostics">
-      <Panel area="rows" index={0} title="What the dispatch store gave it" meta={`${num(d.rows.kept)} kept of ${num(d.rows.read)}`}>
+      <Panel area="rows" index={0} title="What the dispatch store gave it">
         <ol className="ol-funnel">
           {steps.map((s, i) => (
             <li key={s.key} className="ol-fade" data-kind={s.value < 0 ? 'drop' : s.key} style={{ '--i': i } as CSSProperties}>
@@ -54,7 +54,7 @@ export function Diagnostics({ d, from, to, unknowns, unknownTotal, onPick }: { d
         </ol>
       </Panel>
 
-      <Panel area="calendar" index={1} title="Change calendar" meta={`There for ${pct(d.calendarShare)} of the extract`}>
+      <Panel area="calendar" index={1} title="Change calendar">
         <div className="ol-cal-strip ol-wipe" role="img" aria-label={`Change calendar coverage from ${day(from)} to ${day(to - 1)}`}>
           {d.gaps.map((g) => (
             <i
@@ -84,7 +84,7 @@ export function Diagnostics({ d, from, to, unknowns, unknownTotal, onPick }: { d
         )}
       </Panel>
 
-      <Panel area="fields" index={2} title="Fields the directives read" meta="Recorded on the dispatches each directive checks">
+      <Panel area="fields" index={2} title="Fields the directives read">
         {d.fields.length === 0 ? (
           <NoFields />
         ) : (
@@ -110,7 +110,7 @@ export function Diagnostics({ d, from, to, unknowns, unknownTotal, onPick }: { d
         )}
       </Panel>
 
-      <Panel area="since" index={3} title="Changed since it ran" meta="The extract keeps them as they were">
+      <Panel area="since" index={3} title="Changed since it ran">
         {d.changed.length === 0 && d.newRefits.length === 0 ? (
           <NoChanges />
         ) : (
@@ -146,7 +146,7 @@ export function Diagnostics({ d, from, to, unknowns, unknownTotal, onPick }: { d
         )}
       </Panel>
 
-      <Panel area="unknowns" index={4} title="Unknowns in this extract" meta={`${num(unknownTotal)} couldn’t be checked`}>
+      <Panel area="unknowns" index={4} title="Unknowns in this extract">
         <Unknowns reasons={unknowns} total={unknownTotal} picked={null} onPick={onPick} />
       </Panel>
     </div>
@@ -163,11 +163,6 @@ export function DiagnosticsSkeleton({ expect, gaps, fields, changed, newRefits }
         area="rows"
         index={0}
         title="What the dispatch store gave it"
-        meta={
-          <>
-            <Like>{total}</Like> kept of <Like>{total}</Like>
-          </>
-        }
       >
         <ol className="ol-funnel">
           {FUNNEL.map((label, i) => (
@@ -186,11 +181,6 @@ export function DiagnosticsSkeleton({ expect, gaps, fields, changed, newRefits }
         area="calendar"
         index={1}
         title="Change calendar"
-        meta={
-          <>
-            There for <Like>00%</Like> of the extract
-          </>
-        }
       >
         <span className="mn-skel ol-cal-strip" />
         <Ends from={expect.scope.from} to={expect.scope.to} />
@@ -212,7 +202,7 @@ export function DiagnosticsSkeleton({ expect, gaps, fields, changed, newRefits }
         )}
       </Panel>
 
-      <Panel area="fields" index={2} title="Fields the directives read" meta="Recorded on the dispatches each directive checks">
+      <Panel area="fields" index={2} title="Fields the directives read">
         {fields === 0 ? (
           <NoFields />
         ) : (
@@ -237,7 +227,7 @@ export function DiagnosticsSkeleton({ expect, gaps, fields, changed, newRefits }
         )}
       </Panel>
 
-      <Panel area="since" index={3} title="Changed since it ran" meta="The extract keeps them as they were">
+      <Panel area="since" index={3} title="Changed since it ran">
         {changed + newRefits === 0 ? (
           <NoChanges />
         ) : (
@@ -275,11 +265,6 @@ export function DiagnosticsSkeleton({ expect, gaps, fields, changed, newRefits }
         area="unknowns"
         index={4}
         title="Unknowns in this extract"
-        meta={
-          <>
-            <Like>{expect.digits('unknown')}</Like> couldn’t be checked
-          </>
-        }
       >
         <UnknownsSkeleton {...expect} />
       </Panel>

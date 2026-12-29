@@ -74,9 +74,9 @@
 .mn-inc-failed {
   place-content: center;
   justify-items: center;
-  gap: 14px;
+  gap: 16px;
   padding: 24px;
-  font-size: 13px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -86,16 +86,16 @@
 
 .mn-inc-failed p {
   margin: 0;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .mn-inc-failed strong {
   display: block;
   margin-bottom: 4px;
-  color: var(--fg);
+  color: var(--text);
   font-weight: 500;
 }
 
 .mn-inc-failed .mn-btn {
-  padding: 0 14px;
+  padding: 0 16px;
 }

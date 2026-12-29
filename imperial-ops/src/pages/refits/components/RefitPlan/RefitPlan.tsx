@@ -86,8 +86,8 @@ export function RefitPlan({ refit: w, plan, dispatches, now, form }: { refit: Re
                 </>
               )}
             </p>
-            <button className="mn-btn cw-plan-start" data-variant="primary" onClick={() => form.open(w, undefined, now, 'pointer')}>
-              Plan refit <kbd>M</kbd>
+            <button className="mn-btn cw-plan-start" data-variant="primary" title="M" aria-keyshortcuts="M" onClick={() => form.open(w, undefined, now, 'pointer')}>
+              Plan refit
             </button>
           </>
         ))}
@@ -133,12 +133,12 @@ export function RefitPlan({ refit: w, plan, dispatches, now, form }: { refit: Re
         </>
       )}
 
-      {(plan || !w.closedAt) && <p className="cw-plan-never">Every dispatch is still filed and can be found. Nothing is hidden, and a P1 always pages.</p>}
+      {(plan || !w.closedAt) && <p className="cw-plan-never">Every dispatch is still filed, and a P1 always pages.</p>}
     </section>
   );
 }
 
-/** Where the plan is in its life, as a badge. */
+/** Where the plan is in its life, in a word. */
 function PlanState({ plan, now }: { plan: Plan; now: number }) {
   const label =
     now < planStart(plan) ? `Starts ${when(planStart(plan), now)}` : now >= planEnd(plan) ? 'Ended' : now >= workEnd(plan) ? 'Fading out' : 'In place';
@@ -192,11 +192,11 @@ function Summary({ plan, now, queue }: { plan: Plan; now: number; queue: string 
   );
 }
 
-/** The plan's tally: a metric well, with only the numbers that matter in their colour. */
+/** The plan's tally: what was filed, then only what happened to some of it. */
 function TallyWell({ tally, live }: { tally: Tally; live: boolean }) {
   const cells: { label: string; n: number; tone?: string }[] = [
     { label: 'Filed in the plan', n: tally.filed },
-    { label: live ? 'Held now' : 'Held', n: tally.held, tone: tally.held ? 'amber' : undefined },
+    { label: live ? 'Held now' : 'Held', n: tally.held, tone: tally.held ? 'orange' : undefined },
     { label: 'Cleared on their own', n: tally.cleared },
     { label: 'Sent to the queue', n: tally.sent, tone: tally.sent ? 'orange' : undefined },
     { label: 'P1, hailed anyway', n: tally.hailed, tone: tally.hailed ? 'red' : undefined },
@@ -204,7 +204,7 @@ function TallyWell({ tally, live }: { tally: Tally; live: boolean }) {
   if (tally.marked + tally.lowered) cells.splice(2, 0, { label: 'Marked or lowered', n: tally.marked + tally.lowered });
   return (
     <div className="cw-plan-well" role="group" aria-label="What the plan has done">
-      {cells.map((c) => (
+      {cells.filter((c, i) => i === 0 || c.n > 0).map((c) => (
         <div key={c.label}>
           <b data-tone={c.tone}>{c.n}</b>
           <span>{c.label}</span>
@@ -277,11 +277,8 @@ export function RefitPlanSkeleton() {
       </p>
       <div className="cw-plan-well">
         {[
-          [48, 34],
-          [48],
-          [50, 46],
-          [46, 38],
-          [48, 40],
+          [88],
+          [112],
         ].map((label, i) => (
           <div key={i}>
             <b>

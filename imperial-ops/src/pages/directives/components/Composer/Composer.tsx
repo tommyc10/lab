@@ -3,7 +3,7 @@
  * this is the view.
  * It floats over the page in narrow layouts and sits in the rail (`docked`) in wide ones. */
 
-import { AlertTriangle, Check, CornerDownLeft, Flag, Loader } from 'lucide-react';
+import { AlertTriangle, Check, Flag, Loader } from 'lucide-react';
 import { NOW } from '../../../../lib/clock';
 import { pct } from '../../../../lib/format';
 import { crewById } from '../../data/mockData';
@@ -88,8 +88,6 @@ export function Composer({
             ) : (
               <span className="mn-backtest-wait">Fleet computer is backtesting 90 days…</span>
             )}
-            {/* Circles the well while the fleet computer works, and fades once the numbers land. */}
-            <span className="mn-beam" data-active={!backtest || undefined} aria-hidden />
           </div>
         )}
       </div>
@@ -120,7 +118,7 @@ export function Composer({
           {decision.attempted && errors.reason ? (
             <span className="mn-bad">{errors.reason}</span>
           ) : (
-            <span className="mn-subtle">Required · saved to the ship’s log with your name</span>
+            <span className="mn-subtle">Required</span>
           )}
           <span className="mn-counter" data-ok={length >= MIN_REASON || undefined}>
             {length >= MIN_REASON ? <Check size={12} strokeWidth={2.5} /> : `${length}/${MIN_REASON}`}
@@ -143,7 +141,7 @@ export function Composer({
 
       <div className="mn-composer-foot">
         <button type="button" className="mn-btn mn-btn-ghost" onClick={decision.close} disabled={decision.applying}>
-          {cancelling ? 'Keep window' : 'Cancel'} <kbd>Esc</kbd>
+          {cancelling ? 'Keep window' : 'Cancel'}
         </button>
         {/* Submits from the click, not the form: Enter clicks it too, and e.detail is 0 when a key did. */}
         <button
@@ -161,9 +159,6 @@ export function Composer({
           ) : (
             <>
               {cancelling ? 'Cancel window' : `${label} directive`}
-              <kbd>
-                ⌘<CornerDownLeft size={11} />
-              </kbd>
             </>
           )}
         </button>

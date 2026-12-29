@@ -1,20 +1,20 @@
-/* The detail pane's top bar: pane toggles, the time now, and the prototype's sample switch. */
+/* The detail pane's top bar: pane toggles and the time now. */
 
 .cw-top {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   height: 52px;
   padding: 0 40px;
-  background: var(--l2);
+  background: var(--page);
 }
 
 .cw-clock {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -22,11 +22,10 @@
 .cw-clock .mn-mono {
   margin-left: 4px;
   font-weight: 400;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
-/* A segmented control: a sunken track with the chosen value raised in it. The timeline's
- * "Fit · 24h · 3d · 7d" uses it too. */
+/* The timeline's "Fit · 24h · 3d · 7d": a track with the chosen value raised in it. */
 .cw-range {
   display: flex;
   align-items: center;
@@ -34,14 +33,10 @@
   flex: none;
 }
 
-.cw-range-label {
-  font-size: 12px;
-}
-
 .cw-range .mn-tabs {
   padding: 2px;
-  border-radius: 9px;
-  background: var(--well-2);
+  border-radius: 10px;
+  background: var(--page);
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
@@ -57,11 +52,8 @@
   outline-offset: -2px;
 }
 
-@container refits (max-width: 760px) {
+@container refits (max-width: 1040px) {
   .cw-top {
     padding: 0 24px;
-  }
-  .cw-range-label {
-    display: none;
   }
 }

@@ -85,13 +85,11 @@ export function PeopleList({
           <button className="mn-btn ac-summon" onClick={(e) => onSummon(e.detail > 0 ? 'pointer' : 'key')} data-active={summoning || undefined}>
             <UserPlus size={15} />
             Summon
-            <kbd>N</kbd>
           </button>
         </div>
         <label className="mn-search">
           <Search size={14} />
           <input ref={searchRef} value={query} onChange={(e) => onQuery(e.target.value)} placeholder="Search people, emails or crews" />
-          <kbd>/</kbd>
         </label>
         <div className="mn-tabs" role="tablist" aria-label="Show">
           {(
@@ -157,18 +155,6 @@ export function PeopleList({
           </div>
         )}
       </nav>
-
-      <footer className="ac-list-foot">
-        <span>
-          <kbd>J</kbd> <kbd>K</kbd> Navigate
-        </span>
-        <span>
-          <kbd>N</kbd> Summon
-        </span>
-        <span>
-          <kbd>⌘K</kbd> Commands
-        </span>
-      </footer>
     </aside>
   );
 }

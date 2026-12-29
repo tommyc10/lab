@@ -110,12 +110,11 @@ export function SignalFeed({
       <header className="al-list-head">
         <div className="al-list-title">
           <h1>Signals</h1>
-          <span className="mn-subtle">{live ? 'last hour' : 'up to the playhead'}</span>
+          {!live && <span className="mn-subtle">up to the playhead</span>}
         </div>
         <label className="mn-search">
           <Search size={14} />
           <input ref={searchRef} value={query} onChange={(e) => onQuery(e.target.value)} placeholder="Search signals, devices, directives" />
-          <kbd>/</kbd>
         </label>
         <div className="mn-tabs" role="tablist" aria-label="What became of the signal">
           {FEED_TABS.map((tab) => (
@@ -177,18 +176,6 @@ export function SignalFeed({
         )}
         {!loading && !signals.length && <div className="mn-empty">No signals match</div>}
       </div>
-
-      <footer className="al-list-foot">
-        <span>
-          <kbd>J</kbd> <kbd>K</kbd> Navigate
-        </span>
-        <span>
-          <kbd>←</kbd> <kbd>→</kbd> Rewind
-        </span>
-        <span>
-          <kbd>⌘K</kbd> Commands
-        </span>
-      </footer>
     </aside>
   );
 }

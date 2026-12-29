@@ -1,5 +1,5 @@
 /* One key listener for the whole page. It decides who gets each key press, in order:
- *   0. While the tour is showing, it has the keyboard (see Tour.tsx).
+ *   0. While the tour or the shortcuts sheet is showing, it has the keyboard.
  *   1. ⌘K always toggles the palette.
  *   2. While the palette is open, it handles its own keys.
  *   3. While a decision is open, only Esc (cancel) and ⌘↵ (submit) work.
@@ -9,9 +9,11 @@
  *   6. Keys held with ⌘, Ctrl or Alt are left for the browser.
  *   7. G, then a letter, goes to another page (lib/route.ts GO). The letter after G is
  *      never also the page's own key, so G R can't sanction a directive.
- *   8. Otherwise, the key is looked up in `keys`. */
+ *   8. ? opens the shortcuts sheet, on every page.
+ *   9. Otherwise, the key is looked up in `keys`. */
 
 import { useEffect, useRef } from 'react';
+import { useShortcutsSheet } from '../components/Shortcuts/Shortcuts';
 import { GO, navigate } from '../lib/route';
 
 /** Run what a key does with movement off, so its result is simply there: [ ] and the chapter keys are
@@ -53,7 +55,7 @@ export function useKeyboardShortcuts(shortcuts: Shortcuts) {
     let gAt = -Infinity;
     const onKey = (e: KeyboardEvent) => {
       const s = live.current;
-      if (s.tourOpen) return;
+      if (s.tourOpen || useShortcutsSheet.getState().open) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         s.onTogglePalette();
@@ -96,6 +98,11 @@ export function useKeyboardShortcuts(shortcuts: Shortcuts) {
       }
       if (e.key === 'g' && !s.keys.g) {
         gAt = performance.now();
+        return;
+      }
+      if (e.key === '?') {
+        e.preventDefault();
+        useShortcutsSheet.getState().setOpen(true);
         return;
       }
       const run = s.keys[e.key];

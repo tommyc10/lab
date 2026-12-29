@@ -77,10 +77,7 @@ export function PersonPane({
       </section>
 
       <section className="ac-sec">
-        <h3>
-          What they can see
-          <span className="mn-subtle">Tick a stream, a sub-stream or single crews</span>
-        </h3>
+        <h3>What they can see</h3>
         <ScopePicker key={person.id} grants={draft.grants} saved={person.grants} onChange={(grants) => onEdit({ grants })} people={others} disabled={isMe} />
       </section>
 
@@ -154,10 +151,7 @@ export function PersonSkeleton({ isMe }: { /** Known before they land: whoever i
       </section>
 
       <section className="ac-sec">
-        <h3>
-          What they can see
-          <span className="mn-subtle">Tick a stream, a sub-stream or single crews</span>
-        </h3>
+        <h3>What they can see</h3>
         <ScopePickerSkeleton open={!isMe} />
       </section>
 
@@ -186,7 +180,7 @@ export function PersonSkeleton({ isMe }: { /** Known before they land: whoever i
           <p className="ac-p">
             <Word w={250} /> <Word w={290} />
           </p>
-          <span className="mn-skel" style={{ width: 132, height: 34, borderRadius: 9 }} />
+          <span className="mn-skel" style={{ width: 132, height: 34, borderRadius: 10 }} />
         </section>
       )}
     </div>

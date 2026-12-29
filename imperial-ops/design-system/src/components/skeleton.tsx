@@ -7,7 +7,6 @@
  *   <Skeleton className="h-3.5 w-[60%]" />           // a line of words
  *   <h3><Skeleton shape="word" className="w-24" /></h3>   // a word, in the real text's own line
  *   <Skeleton shape="pill" className="h-6 w-20" />   // a badge
- *   <Skeleton shape="card" className="h-24" />       // a panel
  *   <ul data-sheen-stale={searching || undefined}>   // old rows about to be replaced
  *
  * A shape is never a real component's own parts: a waiting thing must never look like a
@@ -25,8 +24,8 @@ export function Skeleton({
   ...props
 }: React.ComponentProps<"span"> & {
   /** `line` stands for words, `word` for words inside a real text element (it keeps the line's
-   *  height), `pill` for a badge or avatar, `card` for a whole panel. */
-  shape?: "line" | "word" | "pill" | "card"
+   *  height), or `pill` for a badge or avatar. */
+  shape?: "line" | "word" | "pill"
 }) {
   return (
     <span

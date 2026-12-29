@@ -8,7 +8,7 @@
  *               that started yesterday shows its planned part as well as its overrun.
  *               24h, 3d and 7d look a fixed distance around now instead.
  *   the strip   over the lanes: how many of the refits showing are in place at once
- *   a bar       solid for what's done, thinner ink for what's still planned, rose for
+ *   a bar       solid for what's done, thinner ink for what's still planned, orange for
  *               anything past the planned end, an outline for a refit not started
  *
  * When a category, a tab or a stretch of time is picked, the bars draw themselves in, left
@@ -150,7 +150,8 @@ export function CrewTimeline({
   const tools = (
     <div className="cw-crews-tools" data-tour="cw-tools">
       <div className="mn-tabs" role="tablist" aria-label="Which refits">
-        {TABS.map((t) => (
+        {/* A tab with nothing under it isn't offered, unless it's the one showing. */}
+        {TABS.filter((t) => loading || counts[t.key] || t.key === tab || t.key === 'open').map((t) => (
           <button
             key={t.key}
             role="tab"
@@ -266,18 +267,24 @@ export function CrewTimeline({
             {crew.late > 0 ? (
               <>
                 <em>
-                  {crew.late} of the {crew.inPlace} in place {crew.late === 1 ? 'is' : 'are'} past {crew.late === 1 ? 'its' : 'their'} planned end.
+                  {crew.inPlace === 1 ? 'The one' : `${crew.late} of the ${crew.inPlace}`} in place {crew.late === 1 ? 'is' : 'are'} past{' '}
+                  {crew.late === 1 ? 'its' : 'their'} planned end.
                 </em>{' '}
               </>
             ) : crew.inPlace ? (
               <>
-                {crew.inPlace === 1 ? 'The one in place is' : `All ${crew.inPlace} in place are`} inside {crew.inPlace === 1 ? 'its' : 'their'} planned
+                {crew.inPlace === 1 ? 'The one in place is' : `${crew.inPlace === 2 ? 'Both' : `All ${crew.inPlace}`} in place are`} inside {crew.inPlace === 1 ? 'its' : 'their'} planned
                 time.{' '}
               </>
             ) : (
               <>Nothing is in place. </>
             )}
-            <b>{ending}</b> {ending === 1 ? 'ends' : 'end'} in the next two hours, <b>{crew.upcoming}</b> not started.
+            {ending > 0 && (
+              <>
+                {ending} {ending === 1 ? 'ends' : 'end'} in the next two hours.{' '}
+              </>
+            )}
+            {crew.upcoming > 0 && <>{crew.upcoming} not started.</>}
           </p>
         </div>
       </header>
@@ -287,9 +294,7 @@ export function CrewTimeline({
       {/* Keyed by what's showing, so a different category, tab or stretch of time draws its bars in afresh. */}
       <div className="cw-gl-plot" data-tour="cw-timeline" key={`${crew.category.key} ${tab} ${span}`} style={{ '--cw-now': `${at(now)}%` } as CSSProperties}>
         <div className="cw-gl cw-gl-head" aria-hidden>
-          <span>
-            {shown.length} {shown.length === 1 ? 'refit' : 'refits'}, {howLong(to - from)} across
-          </span>
+          <span />
           <span className="cw-gl-track">
             {ticks.map((t) => {
               const midnight = new Date(t).getHours() === 0;
@@ -306,8 +311,8 @@ export function CrewTimeline({
           </span>
           <span />
         </div>
-        {/* The shape of the whole list, over the same stretch of time. */}
-        <div className="cw-gl cw-gl-strip">
+        {/* The shape of the whole list, over the same stretch of time. One at a time has no shape. */}
+        {strip.most > 1 && <div className="cw-gl cw-gl-strip">
           <span>
             In place at once, <b>{strip.most}</b> at the most
           </span>
@@ -321,7 +326,7 @@ export function CrewTimeline({
             ))}
           </span>
           <span />
-        </div>
+        </div>}
         <div className="cw-gl-lanes">
           {/* A faint directive at each labelled moment, behind every lane. */}
           <div className="cw-gl-rules cw-gl" aria-hidden>
@@ -356,7 +361,7 @@ const HeadingSkeleton = () => (
         <Word w={130} />
       </h2>
       <p>
-        <Words widths={[270, 90, 56, 110]} />
+        <Words widths={[270, 90]} />
       </p>
     </div>
   </header>
@@ -368,25 +373,11 @@ const HeadingSkeleton = () => (
 const PlotSkeleton = ({ lanes }: { lanes: number }) => (
   <div className="cw-gl-plot" aria-hidden>
     <div className="cw-gl cw-gl-head">
-      <span>
-        <Word w={134} />
-      </span>
+      <span />
       <span className="cw-gl-track">
         {[8, 38, 73].map((at) => (
           <span key={at} className="mn-skel cw-gl-skel-tick" style={{ left: `${at}%` }} />
         ))}
-      </span>
-      <span />
-    </div>
-    <div className="cw-gl cw-gl-strip">
-      <span>
-        In place at once,{' '}
-        <b>
-          <Word w={7.2} />
-        </b> at the most
-      </span>
-      <span className="cw-gl-track">
-        <span className="mn-skel cw-gl-skel-strip" data-shape="card" />
       </span>
       <span />
     </div>

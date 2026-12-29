@@ -30,9 +30,9 @@
   left: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 18px;
+  gap: 4px 16px;
   font-size: 12px;
-  color: var(--fg-2);
+  color: var(--muted);
   pointer-events: none;
 }
 
@@ -43,22 +43,22 @@
 .al-water-label[data-side='down'] {
   bottom: 34px;
   /* A soft patch of the surface behind the words, so dots passing under stay out of the way. */
-  padding: 3px 10px 3px 0;
+  padding: 4px 12px 4px 0;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--l2) 82%, transparent);
+  background: color-mix(in srgb, var(--page) 82%, transparent);
 }
 
 .al-water-label span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   white-space: nowrap;
 }
 
 .al-water-label b {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .al-water-gutter {
@@ -66,9 +66,9 @@
   top: 0;
   right: 0;
   width: 64px;
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
-  color: var(--fg-3);
+  color: var(--muted);
   pointer-events: none;
 }
 
@@ -105,9 +105,9 @@
   bottom: 6px;
   left: 0;
   height: 14px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 14px;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .al-water-axis span {
@@ -117,7 +117,7 @@
 
 .al-water-axis [data-now] {
   left: 100%;
-  color: var(--fg);
+  color: var(--text);
 }
 
 /* ---------- the key: a dot drawn exactly as the chart draws it ---------- */
@@ -152,18 +152,18 @@
   z-index: 5;
   transform: translate(-50%, calc(-100% - 12px));
   max-width: 280px;
-  padding: 8px 11px;
-  border-radius: 9px;
+  padding: 8px 12px;
+  border-radius: 10px;
   /* Solid, not glass: it sits on top of the dots, and they'd show through. */
-  background: var(--l4);
+  background: var(--raised);
   box-shadow:
     inset 0 1px 0 var(--glass-edge),
-    0 0 0 1px var(--line-2),
+    0 0 0 1px var(--line-strong),
     var(--shadow-pop);
   font-size: 12px;
   line-height: 1.35;
   white-space: nowrap;
-  color: var(--fg-2);
+  color: var(--muted);
   pointer-events: none;
 }
 
@@ -185,7 +185,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .al-tip-meta {
@@ -197,8 +197,8 @@
 .al-tip-row {
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-top: 3px;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .al-tip-row b {
@@ -206,5 +206,5 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-align: right;
-  color: var(--fg);
+  color: var(--text);
 }

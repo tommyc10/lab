@@ -6,7 +6,7 @@
  * Esc cancels and ⌘↵ submits, from the page's key listener; the state lives in usePlanForm. */
 
 import { useState } from 'react';
-import { Check, CornerDownLeft, Plus, X } from 'lucide-react';
+import { Check, Plus, X } from 'lucide-react';
 import { MIN_REASON } from '../../../directives/model/policy';
 import type { PlanForm } from '../../hooks/usePlanForm';
 import { ENDINGS, MINUTE, SOFT, SOFTS, stretchesOf, tallyOf, type Ending } from '../../model/plans';
@@ -152,7 +152,7 @@ export function PlanFormView({ refit: w, form, dispatches, now }: { refit: Refit
           aria-invalid={bad || undefined}
         />
         <span className="mn-field-foot">
-          {bad ? <span className="mn-bad">Say what the work is in at least {MIN_REASON} characters.</span> : <span className="mn-subtle">Required · saved to the ship’s log with your name</span>}
+          {bad ? <span className="mn-bad">Say what the work is in at least {MIN_REASON} characters.</span> : <span className="mn-subtle">Required</span>}
           <span className="mn-counter" data-ok={length >= MIN_REASON || undefined}>
             {length >= MIN_REASON ? <Check size={12} strokeWidth={2.5} /> : `${length}/${MIN_REASON}`}
           </span>
@@ -161,13 +161,10 @@ export function PlanFormView({ refit: w, form, dispatches, now }: { refit: Refit
 
       <div className="cw-plan-form-foot">
         <button type="button" className="mn-btn mn-btn-ghost" onClick={form.close}>
-          Cancel <kbd>Esc</kbd>
+          Cancel
         </button>
-        <button type="submit" className="mn-btn" data-variant="primary">
+        <button type="submit" className="mn-btn" data-variant="primary" title="⌘↵" aria-keyshortcuts="Meta+Enter">
           {form.editing ? 'Save plan' : 'Start plan'}
-          <kbd>
-            ⌘<CornerDownLeft size={11} />
-          </kbd>
         </button>
       </div>
     </form>

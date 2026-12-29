@@ -38,7 +38,7 @@ export const BREACHES_TOUR: TourStep[] = [
     body: (
       <>
         The line is lit as far as the breach travelled, and the checkpoint where it ended is drawn large. The small
-        figures on the line are how long each step took. Press a checkpoint to jump to it.
+        figures on the line are how long each step took. Press a checkpoint to see why it let the breach through, or stopped it.
       </>
     ),
   },

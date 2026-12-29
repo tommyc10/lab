@@ -12,10 +12,11 @@ export function ActionButtons({ directive, onAction }: { directive: Directive; o
       key={action}
       className="mn-btn"
       data-variant={turnsOn(action) ? 'primary' : 'danger'}
+      title={`${ACTION_KEY[action]}`}
+      aria-keyshortcuts={ACTION_KEY[action]}
       onClick={() => onAction(action)}
     >
       {actionLabel(directive, action)}
-      <kbd>{ACTION_KEY[action]}</kbd>
     </button>
   ));
 }

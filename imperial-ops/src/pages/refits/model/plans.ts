@@ -90,13 +90,13 @@ export const covers = (p: RefitPlan, device: string) => p.devices.some((pattern)
  *    sent     held, and still open when the hold ended (or sent on early): in the queue now */
 export type Fate = 'hails' | 'hailed' | 'marked' | 'lowered' | 'held' | 'cleared' | 'sent';
 
-/** Status colour, by what each means: red a real page, amber waiting, green caught, orange needs a look. */
-export const FATE_TONE: Record<Fate, 'red' | 'amber' | 'green' | 'orange' | undefined> = {
+/** Status colour, by what each means: red a real page, green caught, orange waiting or needs a look. */
+export const FATE_TONE: Record<Fate, 'red' | 'green' | 'orange' | undefined> = {
   hails: undefined,
   hailed: 'red',
   marked: undefined,
   lowered: undefined,
-  held: 'amber',
+  held: 'orange',
   cleared: 'green',
   sent: 'orange',
 };

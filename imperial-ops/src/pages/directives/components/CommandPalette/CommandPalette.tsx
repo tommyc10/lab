@@ -6,6 +6,7 @@
 import { Command } from 'cmdk';
 import { Bell, CalendarClock, CircleHelp, Clock, Flag, History, Moon, Search, Siren, Sun, Telescope, Users } from 'lucide-react';
 import { HalloweenCommand } from '../../../../components/Halloween/HalloweenCommand';
+import { ShortcutsCommand } from '../../../../components/Shortcuts/ShortcutsCommand';
 import { CREWS } from '../../data/mockData';
 import type { Theme } from '../../../../hooks/useTheme';
 import { SORT_KEYS, SORT_LABEL, STATUS_TABS, type SortKey, type StatusFilter } from '../../model/browse';
@@ -176,11 +177,11 @@ export function CommandPalette({
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             Switch to {theme === 'dark' ? 'light' : 'dark'} theme
           </Command.Item>
+          <ShortcutsCommand run={run} />
           <HalloweenCommand run={run} />
           <Command.Item value="tour help guide tutorial onboarding" onSelect={run(onStartTour)}>
             <CircleHelp size={15} />
             Take the tour
-            <kbd>?</kbd>
           </Command.Item>
         </Command.Group>
 

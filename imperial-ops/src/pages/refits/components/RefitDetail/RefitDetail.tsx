@@ -7,26 +7,19 @@ import { AlertTriangle } from 'lucide-react';
 import { Word, Words } from '../../../../components/Skeleton';
 import { num } from '../../../../lib/format';
 import type { Refit } from '../../model/types';
-import { HOUR, STATUS_LABEL, UNASSIGNED, crewOf, heldTotal, hourLabel, howLong, overlapping, statusOf, timing, when } from '../../model/refits';
+import { HOUR, STATUS_LABEL, UNASSIGNED, crewOf, heldTotal, hourLabel, howLong, statusOf, timing, when } from '../../model/refits';
 
-/** How many overlapping refits to list before "and N more". */
-const OTHERS_SHOWN = 5;
 import './RefitDetail.css';
 
 export function RefitDetail({
   refit: w,
-  all,
   now,
-  onSelect,
   timeline,
   plan,
 }: {
   refit: Refit | null;
-  /** Every refit, to find the ones that overlap this one. */
-  all: Refit[];
   now: number;
-  onSelect: (key: string) => void;
-  /** A fuller picture of the window's run (see RefitLanes), drawn above the usual one. */
+  /** What else is in place for the same crew meanwhile (see RefitLanes), when anything is. */
   timeline?: ReactNode;
   /** The window's refit plan (see RefitPlan), under its timeline. */
   plan?: ReactNode;
@@ -42,8 +35,6 @@ export function RefitDetail({
   const crew = crewOf(w.crewId);
   const grouped = crew.id !== UNASSIGNED;
   const status = statusOf(w, now);
-  // "Also for this crew" only means something when there is a crew.
-  const others = grouped ? overlapping(w, all, now) : [];
   // Only the facts the source actually has. A missing one is left out, not marked "unavailable".
   const facts = [
     ['Repeats', w.schedule],
@@ -74,9 +65,8 @@ export function RefitDetail({
         </div>
       )}
 
+      <Run refit={w} now={now} />
       {timeline}
-      {/* With the timeline above, the plain run is only worth drawing for its count of held signals. */}
-      {(!timeline || w.held !== undefined) && <Run refit={w} now={now} />}
 
       {plan}
 
@@ -95,25 +85,6 @@ export function RefitDetail({
               </div>
             )}
           </div>
-          {others.length > 0 && (
-            <>
-              <h3 className="cw-also">
-                Also for {crew.name} <span className="mn-subtle">at the same time</span>
-              </h3>
-              <ul className="cw-others">
-                {others.slice(0, OTHERS_SHOWN).map((o) => (
-                  <li key={o.key}>
-                    <button onClick={() => onSelect(o.key)}>
-                      <i data-status={statusOf(o, now)} aria-hidden />
-                      <span className="mn-truncate">{o.name}</span>
-                      <span className="mn-subtle">{timing(o, now)}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              {others.length > OTHERS_SHOWN && <p className="cw-note cw-others-more">and {others.length - OTHERS_SHOWN} more</p>}
-            </>
-          )}
         </div>
 
         <div>
@@ -134,7 +105,7 @@ export function RefitDetail({
 
 /** The window's run, start to end, as one picture: how far through it is, and how many
  *  signals it held back in each half hour so far. The time still to come is drawn empty,
- *  so the columns stop where "now" is. Time past the planned end is rose.
+ *  so the columns stop where "now" is. Time past the planned end is orange.
  *  One series, so no legend: the heading names it. */
 function Run({ refit: w, now }: { refit: Refit; now: number }) {
   const [hover, setHover] = useState<number | null>(null);
@@ -223,7 +194,7 @@ function Run({ refit: w, now }: { refit: Refit; now: number }) {
 /** The rail while a linked refit is on its way. The address already says which one, so its number is
  *  real, and so are the headings every refit has; the rest is shapes in the same layout. What only
  *  some refits have (running late) isn't guessed at. */
-export function RefitDetailSkeleton({ id, timeline, plan }: { id: string; timeline: ReactNode; plan: ReactNode }) {
+export function RefitDetailSkeleton({ id, plan }: { id: string; plan: ReactNode }) {
   return (
     <section className="cw-detail" aria-hidden inert>
       <div className="cw-detail-top">
@@ -236,8 +207,6 @@ export function RefitDetailSkeleton({ id, timeline, plan }: { id: string; timeli
       <p className="cw-reason">
         <Words widths={[130, 150, 110, 90, 160]} />
       </p>
-
-      {timeline}
 
       <div className="cw-run">
         <div className="cw-run-head">
@@ -273,27 +242,6 @@ export function RefitDetailSkeleton({ id, timeline, plan }: { id: string; timeli
               <Word w={172} />
             </div>
           </div>
-          <h3 className="cw-also">
-            <span>
-              <Word w={142} />
-            </span>
-            <span className="mn-subtle">
-              <Word w={91} />
-            </span>
-          </h3>
-          <ul className="cw-others">
-            <li>
-              <button>
-                <span className="mn-skel" style={{ width: 14, height: 6 }} />
-                <span className="mn-truncate">
-                  <Word w={138} />
-                </span>
-                <span className="mn-subtle">
-                  <Word w={45} />
-                </span>
-              </button>
-            </li>
-          </ul>
         </div>
 
         <div>

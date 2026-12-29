@@ -1,28 +1,24 @@
-/* The card at the top of the rail: who petitioned the directive, what it's doing now, and the
+/* The card at the top of the rail, and the only box on the page: what the directive does, and the
  * buttons to change that. When a decision starts, the Composer takes this card's place.
  *
- * A decision just made here (`landed`) heads the card in the petitioner's place: what was done,
- * and the reason given. The wave that carries the form into the card ends on it. */
+ * A decision just made here (`landed`) heads the card: what was done, and the reason given. The
+ * wave that carries the form into the card ends on it. */
 
-import { AlertTriangle, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { NOW } from '../../../../lib/clock';
-import { pct } from '../../../../lib/format';
 import { crewById } from '../../data/mockData';
 import { recordVerb } from '../../model/labels';
-import { LOW_CONFIDENCE, isLowConfidence, lastDecision } from '../../model/policy';
+import { lastDecision } from '../../model/policy';
 import type { Directive, DirectiveAction } from '../../model/types';
 import { phaseOf, when } from '../../model/window';
 import { ActionButtons } from '../common/ActionButtons';
-import { Petitioner } from './Petitioner';
+import { Impact } from './Impact';
 import './DecisionCard.css';
 
-/** One sentence on what the directive is doing right now. */
+/** One sentence on what the directive is doing right now. A petition isn't doing anything yet. */
 function currentEffect(directive: Directive) {
   const crew = crewById(directive.crewId).name;
-  if (directive.status === 'petitioned') {
-    const by = directive.source === 'officer' ? 'Suggested by an officer' : 'Petitioned by the fleet computer';
-    return `${by}. Nothing is silenced until a person sanctions it.`;
-  }
+  if (directive.status === 'petitioned') return null;
   const phase = phaseOf(directive);
   if (phase === 'running') return `Silencing matching breaches for ${crew} until ${when(directive.window!.end, NOW)}, then it turns itself off.`;
   if (phase === 'upcoming')
@@ -38,9 +34,10 @@ export interface Landed {
 }
 
 export function DecisionCard({ directive, landed, onAction }: { directive: Directive; landed?: Landed | null; onAction: (action: DirectiveAction) => void }) {
+  const effect = currentEffect(directive);
   return (
     <div className="mn-decide">
-      {landed ? (
+      {landed && (
         <div className="mn-decide-landed" role="status">
           <span className="mn-decide-check" data-on={directive.status === 'active' || undefined}>
             <Check size={13} strokeWidth={2.5} />
@@ -53,20 +50,12 @@ export function DecisionCard({ directive, landed, onAction }: { directive: Direc
             <q className="mn-decide-reason">{landed.reason.trim()}</q>
           </div>
         </div>
-      ) : (
-        <Petitioner directive={directive} />
       )}
-      <div className="mn-decide-title">Decision</div>
-      <p>{currentEffect(directive)}</p>
+      {effect && <p>{effect}</p>}
+      <Impact directive={directive} />
       <div className="mn-decide-actions">
         <ActionButtons directive={directive} onAction={onAction} />
       </div>
-      {isLowConfidence(directive) && directive.status !== 'active' && (
-        <p className="mn-decide-note">
-          <AlertTriangle size={13} /> Below {pct(LOW_CONFIDENCE)} confidence. Enforcing needs an override.
-        </p>
-      )}
-      <p className="mn-decide-foot">Every change needs a written reason.</p>
     </div>
   );
 }

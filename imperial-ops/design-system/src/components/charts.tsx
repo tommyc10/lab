@@ -17,20 +17,20 @@ export function WeeklyBars({
   const max = Math.max(...values, 1)
   return (
     <figure className={cn("m-0", className)}>
-      <div className="flex h-[72px] items-end gap-[6%] border-b border-line-3 px-[2.5%]">
+      <div className="flex h-[72px] items-end gap-[6%] border-b border-line-strong px-[2.5%]">
         {values.map((value, i) => (
           <div
             key={i}
             title={`${value}`}
             className={cn(
               "flex-1 rounded-t-[2px] transition-colors duration-150",
-              i === values.length - 1 ? "bg-fg" : "bg-tone-4 hover:bg-tone-3"
+              i === values.length - 1 ? "bg-text" : "bg-tone-4 hover:bg-tone-3"
             )}
             style={{ height: `${Math.max((value / max) * 100, 2)}%` }}
           />
         ))}
       </div>
-      <figcaption className="mt-2 flex justify-between text-[11px] text-fg-3">
+      <figcaption className="mt-2 flex justify-between text-xs text-muted">
         <span>{from}</span>
         <span>{to}</span>
       </figcaption>
@@ -51,23 +51,23 @@ const FILL: Record<Part["tone"], string> = {
 export function SplitBar({ parts, className }: { parts: Part[]; className?: string }) {
   const total = parts.reduce((sum, part) => sum + part.value, 0)
   return (
-    <div className={cn("surface-card p-4", className)}>
-      <div className="flex h-4 gap-0.5 overflow-hidden rounded-xs">
+    <div className={className}>
+      <div className="flex h-4 gap-0.5 overflow-hidden rounded-sm">
         {parts.map((part) => (
           <div key={part.label} className={FILL[part.tone]} style={{ flex: part.value }} />
         ))}
       </div>
-      <div className="mt-4 grid grid-cols-3 gap-4">
+      <div className="mt-4 flex gap-10">
         {parts.map((part) => (
           <div key={part.label} className="min-w-0">
-            <div className="flex items-center gap-2 text-xs text-fg-2">
+            <div className="flex items-center gap-2 text-xs text-muted">
               <span className={cn("size-2 shrink-0 rounded-[2px]", FILL[part.tone])} />
               <span className="truncate">{part.label}</span>
             </div>
-            <div className="type-stat-sm mt-1 tabular-nums">
+            <div className="type-heading mt-1">
               {part.value.toLocaleString("en-GB")}
             </div>
-            <div className="mt-1 text-xs text-fg-3">{Math.round((part.value / total) * 100)}% of cancelled</div>
+            <div className="mt-1 text-xs text-muted">{Math.round((part.value / total) * 100)}%</div>
           </div>
         ))}
       </div>

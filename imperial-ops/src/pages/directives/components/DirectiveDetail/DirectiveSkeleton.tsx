@@ -7,21 +7,17 @@
  * directives are. */
 
 import type { ReactNode } from 'react';
-import { ShieldCheck } from 'lucide-react';
 import { Word, Words } from '../../../../components/Skeleton';
 import type { PaneMode } from '../../hooks/usePaneMode';
 import { BreachBrowserSkeleton } from '../Breaches/BreachBrowser';
 import { RelatedBreachesSkeleton } from '../Breaches/RelatedBreaches';
 import { FlagButton } from './ChatterNote';
 // Its boxes are the real sections' own.
-import './AlsoInCrew.css';
 import './DecisionCard.css';
 import './DirectiveDetail.css';
 import './Evidence.css';
 import './History.css';
-import './ImpactCard.css';
-import './Petitioner.css';
-import './Stats.css';
+import '../../../../components/Stats/Stats.css';
 import '../common/WeeklyBars.css';
 
 /** What the pane draws of a directive. Every number is a width in px, but for the breaches. */
@@ -33,17 +29,10 @@ interface Drawn {
   summary: number[];
   /** One line of the evidence each, before the crew every directive ends in. */
   conditions: number[];
-  medianClear: number[];
-  recurrence: number[];
-  created: number[];
-  /** Under the confidence it takes to enforce: a chip in the stats, and a line in the decision card. */
-  low: boolean;
   /** How many breaches the first page of the full list holds. */
   breaches: number;
   /** The reason in its one history entry, the petition. */
   reason: number[];
-  /** The other directives in its crew. */
-  siblings: number[];
 }
 
 /** The newest directive, which the page opens on when nothing else is asked for. */
@@ -52,13 +41,8 @@ export const OPENS_ON: Drawn = {
   crew: 80,
   summary: [240, 258, 99, 144, 95],
   conditions: [278, 158],
-  medianClear: [38],
-  recurrence: [34, 64],
-  created: [16, 28],
-  low: true,
   breaches: 11,
   reason: [211, 140],
-  siblings: [298, 272],
 };
 
 /** A directive like most of them. */
@@ -67,21 +51,13 @@ export const USUAL: Drawn = {
   crew: 86,
   summary: [250, 115, 125, 105, 200],
   conditions: [250, 190, 220],
-  medianClear: [44],
-  recurrence: [36, 61],
-  created: [45],
-  low: false,
   breaches: 15,
   reason: [200, 130, 100],
-  siblings: [260, 235],
 };
-
-/** A round shape: a dot or an avatar. */
-const Disc = ({ size }: { size: number }) => <span className="mn-skel" data-shape="pill" style={{ width: size, height: size }} />;
 
 /** A button to come. Which ones a directive gets depends on its status. */
 const ButtonShape = ({ w }: { /** Left out, it shares its row equally. */ w?: number }) => (
-  <span className="mn-skel" style={{ height: 34, borderRadius: 9, ...(w ? { width: w } : { flex: 1 }) }} />
+  <span className="mn-skel" style={{ height: 34, borderRadius: 10, ...(w ? { width: w } : { flex: 1 }) }} />
 );
 
 export function DirectiveSkeleton({
@@ -110,33 +86,17 @@ export function DirectiveSkeleton({
         <Words widths={drawn.title} />
       </h2>
       <div className="mn-scope" aria-hidden>
-        <ShieldCheck size={14} />
-        Scoped to{' '}
-        <strong>
-          <Word w={drawn.crew} />
-        </strong>
-        <span className="mn-subtle">
-          <Word w={70} />
-        </span>
-        <span className="mn-sep" />
-        <span>
-          <Word w={107} />
-        </span>
+        <Word w={drawn.crew} /> · <Word w={104} />
       </div>
     </>
   );
 
   const evidence = (
     <>
-      <StatsShape drawn={drawn} />
+      <StatsShape />
       <EvidenceShape drawn={drawn} />
       <section className="mn-sec" aria-hidden>
-        <h3>
-          Matched breaches per week{' '}
-          <span className="mn-subtle">
-            <Word w={44} />
-          </span>
-        </h3>
+        <h3>Matched breaches per week</h3>
         <div className="wb">
           {/* One panel, not bars: a drawn bar would read as a count. */}
           <div className="wb-plot" style={{ height: mode === 'ultra' ? 120 : 72 }}>
@@ -193,9 +153,8 @@ export function DirectiveSkeleton({
           <HistoryShape drawn={drawn} />
         </div>
         <div className="mn-actionbar" aria-hidden>
-          <span className="mn-subtle mn-actionbar-note">Every change needs a written reason</span>
-          <ButtonShape w={104} />
-          <ButtonShape w={81} />
+          <ButtonShape w={83} />
+          <ButtonShape w={61} />
         </div>
       </div>
     );
@@ -220,11 +179,9 @@ export function DirectiveSkeleton({
           )}
           <aside className="mn-rail" aria-hidden>
             <div className="mn-rail-card">
-              <DecisionShape drawn={drawn} />
+              <DecisionShape />
             </div>
-            <ImpactShape />
             <HistoryShape drawn={drawn} />
-            <AlsoInShape drawn={drawn} />
           </aside>
         </div>
       </div>
@@ -232,47 +189,28 @@ export function DirectiveSkeleton({
   );
 }
 
-/** Stats: the cards and their labels, with the numbers, the meters and the window to come. */
-const StatsShape = ({ drawn }: { drawn: Drawn }) => (
-  <div className="mn-stats" aria-hidden>
-    {(['Confidence', 'Purity'] as const).map((label) => (
+/** Stats: the labels, with the numbers to come. */
+const StatsShape = () => (
+  <dl className="mn-stats" aria-hidden>
+    {(
+      [
+        ['Confidence', 38],
+        ['Purity', 38],
+        ['Matched', 24],
+        ['Real breaches', 12],
+      ] as const
+    ).map(([label, w]) => (
       <div key={label} className="mn-stat">
-        <div className="mn-stat-label">{label}</div>
-        <div className="mn-stat-value">
-          <Word w={49} />
-        </div>
-        <span className="mn-skel" style={{ height: 4, marginTop: 10 }} />
-        {drawn.low && label === 'Confidence' && (
-          <div className="mn-stat-foot">
-            <span className="mn-skel" data-shape="pill" style={{ width: 72, height: 20 }} />
-          </div>
-        )}
+        <dt>{label}</dt>
+        <dd className="mn-stat-value">
+          <Word w={w} />
+        </dd>
       </div>
     ))}
-    <div className="mn-stat">
-      <div className="mn-stat-label">Breaches</div>
-      <div className="mn-stat-value">
-        <Word w={34} />
-      </div>
-      <div className="mn-stat-foot">
-        <span className="mn-subtle">
-          <Words widths={[34, 14, 26]} />
-        </span>
-      </div>
-    </div>
-    <div className="mn-stat">
-      <div className="mn-stat-label">Referred</div>
-      <div className="mn-stat-value">
-        <Word w={17} />
-      </div>
-      <div className="mn-stat-foot">
-        <span className="mn-subtle">real breaches matched</span>
-      </div>
-    </div>
-  </div>
+  </dl>
 );
 
-/** Evidence: the summary's two lines, the conditions (every directive ends in its crew), the key facts. */
+/** Evidence: the summary's two lines, the conditions (every directive ends in its crew). */
 const EvidenceShape = ({ drawn }: { drawn: Drawn }) => (
   <section className="mn-sec" aria-hidden>
     <h3>Evidence</h3>
@@ -289,81 +227,20 @@ const EvidenceShape = ({ drawn }: { drawn: Drawn }) => (
         <span className="mn-code-kw">  and</span> crew <span className="mn-code-op">=</span> <Word w={217} />
       </div>
     </div>
-    <dl className="mn-kv">
-      <div>
-        <dt>Median clear</dt>
-        <dd>
-          <Words widths={drawn.medianClear} />
-        </dd>
-      </div>
-      <div>
-        <dt>Recurrence</dt>
-        <dd>
-          <Words widths={drawn.recurrence} />
-        </dd>
-      </div>
-      <div>
-        <dt>Created</dt>
-        <dd>
-          <Words widths={drawn.created} />
-        </dd>
-      </div>
-    </dl>
   </section>
 );
 
-/** The decision card: who petitioned it, what it does, and its buttons. */
-const DecisionShape = ({ drawn }: { drawn: Drawn }) => (
+/** The decision card: what it would hide, and its buttons. */
+const DecisionShape = () => (
   <div className="mn-decide">
-    <div className="mn-petitioner">
-      <Disc size={32} />
-      <div className="mn-petitioner-text">
-        <div className="mn-petitioner-name">
-          <Word w={104} />
-        </div>
-        <div className="mn-subtle">
-          <Word w={188} />
-        </div>
-      </div>
-    </div>
-    <div className="mn-decide-title">Decision</div>
     <p>
-      <Words widths={[200, 130, 120]} />
+      <Words widths={[180, 130]} />
     </p>
     <div className="mn-decide-actions">
       <ButtonShape />
       <ButtonShape />
     </div>
-    {drawn.low && (
-      <p>
-        <Word w={329} />
-      </p>
-    )}
-    <p className="mn-decide-foot">Every change needs a written reason.</p>
   </div>
-);
-
-const ImpactShape = () => (
-  <section className="mn-sec">
-    <h3>
-      <span>
-        <Word w={86} />
-      </span>
-      <span className="mn-subtle">
-        <Word w={81} />
-      </span>
-    </h3>
-    <div className="mn-backtest mn-impact">
-      {['breaches hidden', 'referred', 'time saved'].map((label) => (
-        <div key={label}>
-          <b>
-            <Word w={24} />
-          </b>
-          <span>{label}</span>
-        </div>
-      ))}
-    </div>
-  </section>
 );
 
 /** One entry, the petition: what every history starts with. */
@@ -388,33 +265,5 @@ const HistoryShape = ({ drawn }: { drawn: Drawn }) => (
         </p>
       </li>
     </ol>
-  </section>
-);
-
-const AlsoInShape = ({ drawn }: { drawn: Drawn }) => (
-  <section className="mn-sec">
-    <h3>
-      <span>
-        Also in <Word w={86} />
-      </span>
-      <span className="mn-subtle">
-        <Word w={7} />
-      </span>
-    </h3>
-    <div className="mn-siblings">
-      {drawn.siblings.map((width, i) => (
-        <div key={i} className="mn-sibling">
-          <Disc size={6} />
-          <span className="mn-truncate">
-            <Word w={width} />
-          </span>
-          <span className="mn-row-conf">
-            <span>
-              <Word w={26} />
-            </span>
-          </span>
-        </div>
-      ))}
-    </div>
   </section>
 );

@@ -64,7 +64,7 @@ export function ContinueAs({ toTitle, onSignedIn }: { toTitle: string; onSignedI
               </>
             ) : (
               <>
-                Continue as {USER.name} <kbd>↵</kbd>
+                Continue as {USER.name}
               </>
             )}
           </button>

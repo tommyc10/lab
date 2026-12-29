@@ -4,7 +4,7 @@
  * nothing else does, and the breaches it would have touched. */
 
 import { useRef, type CSSProperties } from 'react';
-import { ArrowUpRight, TriangleAlert } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Word, spread } from '../../../../components/Skeleton';
 import { num, pct } from '../../../../lib/format';
 import { systemName } from '../../data/mockData';
@@ -14,19 +14,15 @@ import type { Expect } from '../../model/expect';
 import type { Focus } from '../../model/narrow';
 import type { Replay } from '../../model/replay';
 import { Sparkline } from '../charts/Sparkline';
-import { Like, LikePill, Lines, Mark } from '../Shapes';
+import { Like, Lines, Mark } from '../Shapes';
 
 const isPicked = (f: Focus | null, kind: 'gap' | 'source', id: string) => !!f && f.kind === kind && (f.kind === 'gap' ? f.key : f.kind === 'source' ? f.id : '') === id;
 
 const GapsHeading = () => (
-  <h3 className="ol-ch-h">
-    Gaps to cover <span>same device, same cause</span>
-  </h3>
+  <h3 className="ol-ch-h">Gaps to cover</h3>
 );
 const WaitingHeading = () => (
-  <h3 className="ol-ch-h">
-    Directives waiting <span>petitioned or inactive</span>
-  </h3>
+  <h3 className="ol-ch-h">Directives waiting</h3>
 );
 const NoneWaiting = () => <p className="ol-empty">No petitioned or inactive directives in this scope.</p>;
 
@@ -64,7 +60,6 @@ export function TuneNext({ r, focus, onFocus }: { r: Replay; focus: Focus | null
                 return (
                   <li key={g.key} data-flip={g.key} className="ol-fade" style={{ '--i': i } as CSSProperties}>
                     <button className="ol-gap" data-picked={on || undefined} aria-pressed={on} onClick={() => onFocus(on ? null : { kind: 'gap', key: g.key })}>
-                      <span className="ol-gap-rank">{String(i + 1).padStart(2, '0')}</span>
                       <span className="ol-gap-main">
                         <span className="ol-gap-title">
                           <code>{g.device}</code>
@@ -103,27 +98,16 @@ export function TuneNext({ r, focus, onFocus }: { r: Replay; focus: Focus | null
                 return (
                   <li key={h.id} data-flip={h.id} className="ol-hypo" data-picked={on || undefined} style={{ '--i': i } as CSSProperties}>
                     <button className="ol-hypo-main ol-fade" aria-pressed={on} onClick={() => onFocus(on ? null : { kind: 'source', id: h.id })}>
-                      <span className="ol-hypo-top">
-                        <span className="ol-status" data-status={h.status}>
-                          {h.status === 'petitioned' ? 'Petitioned' : 'Inactive'}
-                        </span>
-                        <code>{h.id}</code>
-                      </span>
                       <span className="ol-hypo-name">{h.name}</span>
                       <span className="ol-hypo-figs">
-                        <span>
-                          <b>+{num(h.only)}</b> explained
-                        </span>
-                        <span>
-                          <b>{num(h.matches)}</b> would match
-                        </span>
+                        <span>{h.status === 'petitioned' ? 'Petitioned' : 'Inactive'}</span>
+                        <span>Would explain {num(h.only)} more</span>
+                        {h.breaches > 0 && (
+                          <span className="ol-bad">
+                            Would hide {num(h.breaches)} {h.breaches === 1 ? 'breach' : 'breaches'}
+                          </span>
+                        )}
                       </span>
-                      {h.breaches > 0 && (
-                        <span className="ol-hypo-warn">
-                          <TriangleAlert size={12} aria-hidden />
-                          Would have touched {num(h.breaches)} {h.breaches === 1 ? 'breach' : 'breaches'}
-                        </span>
-                      )}
                     </button>
                     <a className="mn-icon-btn ol-hypo-link" href={`#/directives/${h.id}`} aria-label={`Decide ${h.id} in Directives`} title="Decide in Directives">
                       <ArrowUpRight size={14} />
@@ -142,8 +126,7 @@ export function TuneNext({ r, focus, onFocus }: { r: Replay; focus: Focus | null
 /** The replay keeps the top eight. */
 const GAPS = 8;
 
-/** The gaps, and a card for every directive waiting in scope. They come most matches first, so all
- *  but the last two get the line about breaches they'd have touched. */
+/** The gaps, and a row for every directive waiting in scope. */
 export function TuneSkeleton({ expect: { scope, hypothetical, digits } }: { expect: Expect }) {
   return (
     <div className="ol-ch" inert>
@@ -160,9 +143,6 @@ export function TuneSkeleton({ expect: { scope, hypothetical, digits } }: { expe
             {Array.from({ length: GAPS }, (_, i) => (
               <li key={i}>
                 <div className="ol-gap">
-                  <span className="ol-gap-rank">
-                    <Like>00</Like>
-                  </span>
                   <span className="ol-gap-main">
                     <span className="ol-gap-title">
                       <code>
@@ -206,31 +186,12 @@ export function TuneSkeleton({ expect: { scope, hypothetical, digits } }: { expe
               {Array.from({ length: hypothetical }, (_, i) => (
                 <li key={i} className="ol-hypo">
                   <div className="ol-hypo-main">
-                    <span className="ol-hypo-top">
-                      <LikePill className="ol-status">Petitioned</LikePill>
-                      <code>
-                        <Like>DIR-0000</Like>
-                      </code>
-                    </span>
                     <span className="ol-hypo-name">
                       <Lines chars={Math.round(spread(i, 36, 48))} />
                     </span>
                     <span className="ol-hypo-figs">
-                      <span>
-                        <b><Like>+0</Like></b> <Like>explained</Like>
-                      </span>
-                      <span>
-                        <b><Like>0</Like></b> <Like>would match</Like>
-                      </span>
+                      <Like>Petitioned Would explain 0 more Would hide 0 breaches</Like>
                     </span>
-                    {(hypothetical < 3 || i < hypothetical - 2) && (
-                      <span className="ol-hypo-warn">
-                        <Mark size={12} />
-                        <span>
-                          <Like>Would have touched 0 breaches</Like>
-                        </span>
-                      </span>
-                    )}
                   </div>
                   <span className="mn-icon-btn ol-hypo-link">
                     <Mark size={14} />

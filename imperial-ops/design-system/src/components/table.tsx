@@ -1,5 +1,5 @@
-/* A table: quiet header, hairline rows, numbers right-aligned in tabular figures.
- * It wraps itself in a card so it has an edge, and scrolls sideways when it must. */
+/* A table: quiet header, hairline rows, numbers right-aligned in tabular figures. It sits on the
+ * page with no box, and scrolls sideways when it must. */
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -20,13 +20,13 @@ export function Table<Row>({ columns, rows, rowKey, caption, className }: {
   className?: string
 }) {
   return (
-    <div className={cn("surface-card w-full overflow-x-auto px-1 pt-1 pb-0.5", className)}>
-      <table className="w-full border-collapse text-sm tabular-nums">
+    <div className={cn("w-full overflow-x-auto", className)}>
+      <table className="w-full border-collapse text-base tabular-nums">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>
             {columns.map((col) => (
-              <th key={col.head} className={cn("px-3 py-2 text-xs font-normal whitespace-nowrap text-fg-3", col.align === "right" ? "text-right" : "text-left")}>
+              <th key={col.head} className={cn("py-2 pr-6 last:pr-0 text-xs font-normal whitespace-nowrap text-muted", col.align === "right" ? "text-right" : "text-left")}>
                 {col.head}
               </th>
             ))}
@@ -36,7 +36,7 @@ export function Table<Row>({ columns, rows, rowKey, caption, className }: {
           {rows.map((row) => (
             <tr key={rowKey(row)} className="border-t transition-colors duration-[120ms] hover:bg-tint">
               {columns.map((col) => (
-                <td key={col.head} className={cn("px-3 py-2 whitespace-nowrap text-fg-2", col.align === "right" && "text-right", col.className)}>
+                <td key={col.head} className={cn("py-3 pr-6 last:pr-0 whitespace-nowrap text-muted", col.align === "right" && "text-right", col.className)}>
                   {col.cell(row)}
                 </td>
               ))}

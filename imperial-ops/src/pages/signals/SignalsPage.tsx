@@ -38,7 +38,6 @@ import { SignalTrace, SignalTraceSkeleton } from './components/SignalTrace/Signa
 import { SignalsPalette } from './components/Palette/SignalsPalette';
 import { DirectivesAtWork, DirectivesAtWorkSkeleton } from './components/DirectivesAtWork/DirectivesAtWork';
 import { StreamBar } from './components/StreamBar/StreamBar';
-import { Tally } from './components/Tally/Tally';
 import { Waterline, WaterlineSkeleton } from './components/Waterline/Waterline';
 import { MINUTE, WINDOW } from './data/mockData';
 import { clock, useSignalStream } from './hooks/useSignalStream';
@@ -68,7 +67,7 @@ export function SignalsPage() {
   const searchRef = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   useSheen(rootRef);
-  const tour = useTour(SIGNALS_TOUR.length, { auto: false, seenKey: 'mn-signals-tour-seen' });
+  const tour = useTour(SIGNALS_TOUR.length);
 
   const live = playhead === null;
   // The hour keeps sliding while the stream is rewound; a playhead that falls off its start comes with it.
@@ -151,7 +150,6 @@ export function SignalsPage() {
       Escape: () => (selectedId ? setSelectedId(null) : directiveId ? setDirectiveId(null) : setPlayhead(null)),
       '[': () => setHideSide((hidden) => !hidden),
       ']': () => setHideList((hidden) => !hidden),
-      '?': startTour,
     },
   });
 
@@ -161,7 +159,6 @@ export function SignalsPage() {
         hidden={hideSide}
         page="signals"
         onOpenPalette={() => setPaletteOpen(true)}
-        onStartTour={startTour}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
@@ -212,7 +209,30 @@ export function SignalsPage() {
           />
 
           <div className="al-page" aria-busy={!landed}>
-            <Tally counts={landed ? counts : null} rewound={!live} />
+            {/* The hour in one sentence, or what the preview found. Always here, so switching the
+                preview changes its words and not the page's layout. */}
+            <p className="al-verdict" aria-live={preview ? 'polite' : 'off'}>
+              {!landed ? (
+                <Word w={390} />
+              ) : !preview ? (
+                <>
+                  {num(counts.hailed)} of {num(counts.total)} signals {live ? 'in the last hour' : 'up to the playhead'} reached an officer.
+                </>
+              ) : counts.wouldHide === 0 ? (
+                <>The petitioned directives would hide nothing here.</>
+              ) : (
+                <>
+                  The petitioned directives would hide {num(counts.wouldHide)} more {counts.wouldHide === 1 ? 'signal' : 'signals'}
+                  {counts.wouldHideHailed > 0 ? (
+                    <>
+                      . <strong>{num(counts.wouldHideHailed)} of them opened a breach.</strong>
+                    </>
+                  ) : (
+                    <>, none of which opened a breach.</>
+                  )}
+                </>
+              )}
+            </p>
 
             {landed ? (
               <Waterline
@@ -230,33 +250,6 @@ export function SignalsPage() {
             ) : (
               <WaterlineSkeleton clock={clock} />
             )}
-
-            {/* Always here, so switching the preview changes its words and not the page's layout. */}
-            <p className="al-verdict" data-tone={preview && counts.wouldHideHailed > 0 ? 'bad' : undefined} aria-live="polite">
-              {!preview ? (
-                <>
-                  Every dot is one signal. The ones above the line were seen by a person; the ones below were hidden by a directive. Press{' '}
-                  <kbd>P</kbd> to see what the {landed ? petitioned : <Word w={8} />} petitioned {petitioned === 1 ? 'directive' : 'directives'} would add to that, and drag across the
-                  chart to rewind.
-                </>
-              ) : counts.wouldHide === 0 ? (
-                <>The petitioned directives fit nothing in this stretch.</>
-              ) : (
-                <>
-                  <strong>
-                    With the petitioned directives on, {num(counts.wouldHide)} more {counts.wouldHide === 1 ? 'signal' : 'signals'} would be hidden.
-                  </strong>{' '}
-                  {counts.wouldHideHailed > 0 ? (
-                    <>
-                      {num(counts.wouldHideHailed)} of them opened a breach: those are pages that would stop arriving. They're the red
-                      rings.
-                    </>
-                  ) : (
-                    <>None of them opened a breach.</>
-                  )}
-                </>
-              )}
-            </p>
 
             <div className="al-below">
               {landed ? (

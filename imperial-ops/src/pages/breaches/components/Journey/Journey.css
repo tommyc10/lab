@@ -8,13 +8,13 @@
 
 /* How the journey ended colours where it ended (the mark, the gate, the rays, the ring). */
 .ic-journey-wrap[data-tone='quiet'] {
-  --ic-end: var(--fg-3);
+  --ic-end: var(--muted);
 }
 .ic-journey-wrap[data-tone='through'] {
-  --ic-end: var(--fg);
+  --ic-end: var(--text);
 }
 .ic-journey-wrap[data-tone='wait'] {
-  --ic-end: var(--amber);
+  --ic-end: var(--orange);
 }
 .ic-journey-wrap[data-tone='bad'] {
   --ic-end: var(--red);
@@ -26,14 +26,14 @@
   top: -6px;
   right: -6px;
   z-index: 1;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ic-journey {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 0;
-  padding: 26px 0 0; /* room above the line for the times between checkpoints */
+  padding: 24px 0 0; /* room above the line for the times between checkpoints */
   list-style: none;
 }
 
@@ -53,7 +53,7 @@
   right: 50%;
   width: 100%;
   height: 0;
-  border-top: 1.5px dashed var(--line-3);
+  border-top: 1.5px dashed var(--line-strong);
 }
 
 .ic-leg[data-lit]::before {
@@ -63,7 +63,7 @@
   right: 0;
   left: 0;
   height: 1.5px;
-  background: var(--fg-2);
+  background: var(--muted);
   transform-origin: left; /* it grows from the checkpoint before */
 }
 
@@ -74,9 +74,9 @@
   left: 50%;
   transform: translateX(-50%);
   font-family: 'Geist Mono Variable', ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 /* ---------- a checkpoint ---------- */
@@ -87,7 +87,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 0 8px 10px;
+  padding: 0 8px 12px;
   border: 0;
   border-radius: 10px;
   background: none;
@@ -110,29 +110,39 @@
   width: 19px;
   height: 19px;
   border-radius: 999px;
-  border: 5px solid var(--l2);
-  background: var(--fg-2);
+  border: 5px solid var(--page);
+  background: var(--muted);
 }
 
 .ic-station-name {
   margin-top: 8px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* The one whose evidence is showing. */
+.ic-station[aria-pressed='true'] {
+  background: var(--tint);
+}
+
+.ic-station[aria-pressed='true'] .ic-station-name {
+  color: var(--text);
 }
 
 .ic-station-verdict {
   max-width: 22ch;
   margin-top: 2px;
-  font-size: 12.5px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: var(--leading);
   text-wrap: balance;
-  color: var(--fg-2);
+  color: var(--muted);
 }
 
 .ic-station time {
   margin-top: 4px;
-  font-size: 11px;
-  color: var(--fg-3);
+  font-size: 12px;
+  color: var(--muted);
 }
 
 /* Where the journey ended: the mark is larger and takes the colour of how it ended. */
@@ -146,12 +156,12 @@
 
 .ic-journey li:is([data-state='stopped'], [data-state='current']) .ic-station-verdict {
   font-weight: 500;
-  color: var(--fg);
+  color: var(--text);
 }
 
 /* Still here: the mark is hollow, because it isn't finished. */
 .ic-journey li[data-state='current'] .ic-station i {
-  background: var(--l2);
+  background: var(--page);
   border-width: 4px;
   box-shadow:
     0 0 0 1.5px var(--ic-end),
@@ -164,12 +174,12 @@
 
 /* Never reached: a hollow mark and faint words. */
 .ic-journey li[data-state='unreached'] .ic-station i {
-  background: var(--l2);
-  box-shadow: inset 0 0 0 1.5px var(--line-3);
+  background: var(--page);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
 }
 
 .ic-journey li[data-state='unreached'] :is(.ic-station-name, .ic-station-verdict) {
-  color: var(--fg-3);
+  color: var(--muted);
   font-weight: 400;
 }
 
@@ -190,13 +200,13 @@
  * breach fits a directive that isn't active, so nothing stopped it here. Its colour says what
  * that directive is: waiting on a decision, a risk to a real breach, or switched off. */
 .ic-journey li[data-near='waiting'] {
-  --ic-near: var(--amber);
+  --ic-near: var(--orange);
 }
 .ic-journey li[data-near='risky'] {
   --ic-near: var(--red);
 }
 .ic-journey li[data-near='off'] {
-  --ic-near: var(--fg-3);
+  --ic-near: var(--muted);
 }
 
 .ic-gate-open {
@@ -316,8 +326,8 @@
   width: 10px;
   height: 10px;
   border-radius: 999px;
-  background: var(--fg);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--fg) 16%, transparent);
+  background: var(--text);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--text) 16%, transparent);
 }
 
 /* Its tail: the line it has just drawn, brighter for a short way behind it. */
@@ -329,7 +339,7 @@
   width: 64px;
   max-width: 100%;
   height: 2px;
-  background: linear-gradient(to left, var(--fg), transparent);
+  background: linear-gradient(to left, var(--text), transparent);
 }
 
 .ic-journey[data-play] .ic-leg[data-lit]::before {
@@ -570,10 +580,10 @@
 
 @media (hover: hover) and (pointer: fine) {
   .ic-station:hover:not(:disabled) {
-    background: var(--l3);
+    background: var(--tint);
   }
-  .ic-station:hover:not(:disabled) i {
-    border-color: var(--l3);
+  .ic-station:hover:not(:disabled) .ic-station-name {
+    color: var(--text);
   }
 }
 
@@ -592,7 +602,7 @@
   height: 11px;
   margin: 4px;
   border: 0;
-  background: var(--tint-2);
+  background: var(--tint);
 }
 
 /* Where the time between two checkpoints will sit: above the boundary between them. */
@@ -642,7 +652,7 @@
     grid-template-columns: 27px minmax(0, 1fr) auto;
     align-items: start;
     column-gap: 12px;
-    padding: 10px 8px;
+    padding: 12px 8px;
     text-align: left;
   }
   .ic-station i {
@@ -670,7 +680,7 @@
     width: 0;
     height: calc(100% - 4px);
     border-top: 0;
-    border-left: 1.5px dashed var(--line-3);
+    border-left: 1.5px dashed var(--line-strong);
   }
   /* The solid line runs down instead of across, and fills in from the top. */
   .ic-leg[data-lit]::before {

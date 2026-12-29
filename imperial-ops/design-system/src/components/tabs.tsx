@@ -1,7 +1,7 @@
 /* Tabs, in two looks.
  *   bare       a plain row, for filtering a list. A count sits beside each label.
- *   segmented  the same tabs in a sunken track, for choosing a mode (a time range, a view).
- * Either way the chosen tab is a raised chip: one rung up, with a hairline.
+ *   segmented  the same tabs in a ringed track, for choosing a mode (a time range, a view).
+ * Either way the chosen tab is raised.
  * Left and right arrows move between tabs, as a tab list should. */
 import * as React from "react"
 
@@ -42,7 +42,7 @@ export function Tabs<T extends string>({
       onKeyDown={onKeyDown}
       className={cn(
         "inline-flex w-fit items-center gap-0.5",
-        variant === "segmented" && "rounded-lg bg-well-2 p-0.5 inset-ring inset-ring-line",
+        variant === "segmented" && "rounded-lg p-0.5 inset-ring inset-ring-line",
         className
       )}
     >
@@ -61,14 +61,14 @@ export function Tabs<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(item.value)}
             className={cn(
-              "inline-flex h-7 items-center gap-1.5 rounded-md px-[9px] text-sm font-medium whitespace-nowrap text-fg-3 outline-none transition-[scale,background-color,color,box-shadow] duration-150 not-data-active:active:scale-[0.97]",
-              "hover:text-fg-2 disabled:pointer-events-none disabled:opacity-40",
-              "data-active:bg-chip data-active:text-fg data-active:shadow-chip data-active:inset-ring data-active:inset-ring-line data-active:hover:text-fg"
+              "inline-flex h-7 items-center gap-1.5 rounded-sm px-2 text-base font-medium whitespace-nowrap text-muted outline-none transition-[scale,background-color,color,box-shadow] duration-150 not-data-active:active:scale-[0.97]",
+              "hover:text-muted disabled:pointer-events-none disabled:opacity-40",
+              "data-active:bg-raised data-active:text-text data-active:inset-ring data-active:inset-ring-line data-active:hover:text-text"
             )}
           >
             {item.label}
             {item.count !== undefined && (
-              <span className={cn("text-xs font-normal tabular-nums", active ? "text-fg-2" : "text-fg-3")}>{item.count}</span>
+              <span className={cn("text-xs font-normal tabular-nums", active ? "text-muted" : "text-muted")}>{item.count}</span>
             )}
           </button>
         )

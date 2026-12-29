@@ -25,6 +25,7 @@ import { DirectivesPage } from './pages/directives/DirectivesPage';
 import { GlassDrop } from './components/GlassDrop/GlassDrop';
 import { useHandoff } from './components/Wave/useHandoff';
 import { HalloweenCard, useHalloweenCard } from './components/Halloween/HalloweenCard';
+import { Shortcuts } from './components/Shortcuts/Shortcuts';
 import { Haunting } from './components/Halloween/Haunting';
 import { land, type Fetch } from './hooks/useFetched';
 import { useHalloween } from './hooks/useHalloween';
@@ -123,6 +124,7 @@ export function App() {
       </div>
       {halloween && <Haunting />}
       <GlassDrop />
+      <Shortcuts page={route.page} titles={TITLE} />
       <Toaster position="bottom-right" theme="dark" />
     </div>
   );

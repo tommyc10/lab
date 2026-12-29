@@ -2,7 +2,7 @@
  *
  * Tesla kept the car's interface as it was and changed three things, and so does this:
  *
- *   The night     the greys lean towards moonlit blue. Same ladder, same steps.
+ *   The night     the greys lean towards moonlit blue. Same five tokens, same jobs.
  *   The costume   the thing you own wears a sheet: the brand mark is a ghost, and the one
  *                 white thing on a screen (the primary button) glows like it.
  *   The path      Tesla's route ahead turns purple. Ours is where you're about to act:
@@ -14,35 +14,21 @@
  *
  * Halloween mode always shows over dark (see hooks/useTheme.ts). */
 
-:root[data-mn-halloween] :is(.mn, .mn-menu, .mn-palette, .mn-toast, .mn-tour) {
-  --l0: #05060a;
-  --l1: #0a0b11;
-  --l2: #0e1017;
-  --l3: #14161f;
-  --l4: #1a1d27;
-  --l5: #232633;
-  --line: rgba(200, 214, 255, 0.07);
-  --line-2: rgba(200, 214, 255, 0.11);
-  --line-3: rgba(200, 214, 255, 0.18);
-  --fg: #eceff7;
-  --fg-2: #a3a8b9;
-  --fg-3: #767c90;
-  --row-name: #d5d9e5;
-  --code-val: #d8dcea;
+:root[data-mn-halloween] :is(.mn, .mn-menu, .mn-palette, .mn-toast, .mn-tour, .mn-keys) {
+  --page: #0e1017;
+  --raised: #1a1d27;
+  --line: rgba(200, 214, 255, 0.08);
+  --text: #eceff7;
+  --muted: #979db0;
   --glass: rgba(22, 24, 34, 0.78);
   --glass-menu: rgba(26, 28, 39, 0.86);
   --glass-palette: rgba(20, 22, 32, 0.6);
   --glass-toast: rgba(26, 28, 39, 0.88);
   --glass-edge: rgba(210, 225, 255, 0.08);
-  --card-edge: rgba(210, 225, 255, 0.035);
-  --tint: rgba(200, 214, 255, 0.06);
-  --tint-2: rgba(200, 214, 255, 0.07);
-  --avatar: linear-gradient(145deg, #3a3e4d, #191b24);
   --tone-1: #eceff7;
   --tone-2: #979db0;
   --tone-3: #626879;
   --tone-4: #2a2d3a;
-  --wb-bar-c: #2a2d3a;
   /* the sheet: the costume's one bright thing */
   --primary: #eaf5ff;
   --primary-hover: #d3eafa;
@@ -58,7 +44,7 @@
 /* The scene's own colours, never on a control. Declared in every theme, because the
  * banner's lantern shows them before the costume goes on. */
 
-:is(.mn, .mn-menu, .mn-palette, .mn-toast, .mn-tour) {
+:is(.mn, .mn-menu, .mn-palette, .mn-toast, .mn-tour, .mn-keys) {
   --sky-top: #070910;
   --sky-low: #1a2234;
   --moon: #e9eef6;

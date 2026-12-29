@@ -192,7 +192,7 @@ export function LoginPage({ onSignedIn }: { onSignedIn: (button: HTMLElement) =>
               `Try again in ${lockLeft}s`
             ) : (
               <>
-                Sign in <kbd>↵</kbd>
+                Sign in
               </>
             )}
           </button>

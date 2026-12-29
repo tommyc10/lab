@@ -1,7 +1,7 @@
 /* The list column: find a breach. It starts with the latest few, and the search finds
  * any other by its number, its title, the device it was raised on, the directive it fits or the crew
  * it belongs to. It never holds every breach, so it never counts them: the line under the
- * search says exactly what the rows are ("The 12 latest", "132 match, showing 50").
+ * search says what it found ("132 match, showing 50").
  * Each row's mark is drawn the way the journey draws that ending, so the list and the page
  * beside it read as one thing.
  *
@@ -95,11 +95,11 @@ export function BreachSearch({
   const shown = Math.min(limit, lives.length);
   // What the rows are, in words. Never a total of everything: only of what was asked for.
   const says = loading
-    ? `Fetching the ${loading.count} latest…`
+    ? 'Fetching the latest breaches…'
     : searching
     ? `Searching for “${query.trim()}”…`
     : !asked
-      ? `The ${lives.length} latest. Search to find any other.`
+      ? ''
       : !lives.length
         ? 'No breach matches.'
         : lives.length > shown
@@ -111,14 +111,12 @@ export function BreachSearch({
       <header className="ic-list-head">
         <div className="ic-list-title">
           <h1>Breaches</h1>
-          <span className="mn-subtle">find one</span>
         </div>
         <label className="mn-search">
           <Search size={14} />
-          <input ref={searchRef} value={query} onChange={(e) => onQuery(e.target.value)} placeholder="Find a breach, device or directive" autoFocus />
-          <kbd>/</kbd>
+          <input ref={searchRef} value={query} onChange={(e) => onQuery(e.target.value)} placeholder="Find a breach, device or directive" />
         </label>
-        <p className="ic-list-says mn-truncate" aria-live="polite">
+        <p className={query.trim() ? 'ic-list-says mn-truncate' : 'mn-sr'} aria-live="polite">
           {says}
         </p>
       </header>
@@ -156,18 +154,6 @@ export function BreachSearch({
         )}
         {!lives.length && !searching && !loading && <div className="mn-empty">Nothing fits “{asked}”. Try its number, its device or fewer words.</div>}
       </div>
-
-      <footer className="ic-list-foot">
-        <span>
-          <kbd>J</kbd> <kbd>K</kbd> Navigate
-        </span>
-        <span>
-          <kbd>/</kbd> Search
-        </span>
-        <span>
-          <kbd>⌘K</kbd> Commands
-        </span>
-      </footer>
     </aside>
   );
 }

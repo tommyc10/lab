@@ -2,7 +2,7 @@
  * it, from the colours here: red, green, blue, then how strong an edge is, from 0 to 1. */
 
 .mn-glass {
-  --glass-chip: 28 28 28; /* l4 and its line, so it leaves and lands as the chip itself */
+  --glass-chip: 28 28 28; /* the raised token, so it leaves and lands as the chip itself */
   --glass-chip-edge: 0.07;
   --glass-fill: 38 38 38;
   --glass-rim: 255 255 255;
@@ -40,9 +40,9 @@
 :root [data-glass='moving'] .mn-tab[data-active],
 :root [data-glass='moving'] .mn-tab[data-active]:not([data-bad]) span,
 :root[data-glass='moving'] .mn-side .mn-nav-item[data-active] svg {
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 :root[data-glass='moving'] .mn-side .mn-nav-item[data-active] {
-  color: var(--fg-2);
+  color: var(--muted);
 }

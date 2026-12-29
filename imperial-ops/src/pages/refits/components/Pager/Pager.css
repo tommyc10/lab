@@ -26,10 +26,10 @@
   align-items: center;
   gap: 4px;
   height: 28px;
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .cw-pager-foot > span:first-child {
@@ -37,7 +37,7 @@
 }
 
 .cw-pager-foot > span + span {
-  margin-right: 6px;
+  margin-right: 8px;
 }
 
 .cw-pager-foot .mn-icon-btn:disabled {

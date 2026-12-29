@@ -1,7 +1,7 @@
-/* The dispatch dock: every dispatch in the scope, always beside the chapters, never at the bottom
- * of a long page. It starts on the dispatches closed by hand, grouped by verdict, with each group
- * folded to one line, so the list is an overview first and a list second. Anything picked in a
- * chapter narrows it at once, and the chips along its top say what's narrowing it and let go.
+/* The dispatch dock: the dispatches behind a figure. It opens beside the report when something is
+ * picked, narrowed to exactly what the pick counted, and the chips along its top say what's
+ * narrowing it and let go. Asked for by itself, it shows every dispatch closed by hand, grouped by
+ * verdict, with each group folded to one line.
  *
  * Narrow, a dispatch is two lines. Widened (T), the dock takes the whole desk and each dispatch is
  * one row of columns. J and K walk the dispatches that are showing; Enter opens one's replay. More
@@ -17,7 +17,7 @@ import { possible, type Expect } from '../../model/expect';
 import { CAUSE_LABEL, WEEK, dayMonth } from '../../model/labels';
 import type { Replayed } from '../../model/replay';
 import { LIFECYCLE, LIFE_KEYS, VERDICT, VERDICT_SHORT, VERDICT_TONE, type LifeKey } from '../../model/words';
-import { Like, LikePill, Lines } from '../Shapes';
+import { Like, LikePill } from '../Shapes';
 import './dock.css';
 
 export const lifeKey = lifeOf;
@@ -57,6 +57,7 @@ export function Dispatches({
   stale,
   wide,
   onWide,
+  onClose,
   showSystem,
   ready,
   expect,
@@ -84,6 +85,7 @@ export function Dispatches({
   stale: boolean;
   wide: boolean;
   onWide: (e: MouseEvent) => void;
+  onClose: () => void;
   showSystem: boolean;
   ready: boolean;
   expect: Expect;
@@ -120,7 +122,6 @@ export function Dispatches({
   });
   const flat = groupBy === 'flat';
   const folded = !flat && drawn.every((d) => !d.open);
-  const biggest = Math.max(1, ...groups.map((g) => g.rows.length));
 
   return (
     <aside className="ol-dock" data-wide={wide || undefined} aria-label="Dispatches">
@@ -141,6 +142,9 @@ export function Dispatches({
           <button className="mn-icon-btn ol-dock-wide" onClick={onWide} aria-pressed={wide} aria-label={wide ? 'Dock the dispatches' : 'Widen the dispatches'} title={wide ? 'Dock  T' : 'Widen  T'}>
             {wide ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
           </button>
+          <button className="mn-icon-btn" onClick={onClose} aria-label="Close the dispatches" title="Close">
+            <X size={16} />
+          </button>
         </div>
 
         <div className="ol-dock-tools">
@@ -151,9 +155,7 @@ export function Dispatches({
               <button className="ol-clear" onClick={() => onQuery('')} aria-label="Clear search">
                 <X size={12} />
               </button>
-            ) : (
-              <kbd>/</kbd>
-            )}
+            ) : null}
           </label>
           <button className="ol-dock-hand" aria-pressed={handOnly} onClick={onHandOnly} title="Only dispatches closed by hand get a verdict">
             <i aria-hidden />
@@ -168,9 +170,6 @@ export function Dispatches({
               {b.name}
             </button>
           ))}
-          <kbd className="ol-dock-by-key" title="Next grouping">
-            B
-          </kbd>
         </div>
 
         {chips.length > 0 && (
@@ -207,12 +206,9 @@ export function Dispatches({
                       <span className="mn-truncate">{g.label}</span>
                       {g.sub && <small className="mn-truncate">{g.sub}</small>}
                     </span>
-                    <span className="ol-dock-gbar" aria-hidden>
-                      <i style={{ transform: `scaleX(${g.rows.length / biggest})` }} />
-                    </span>
                     {g.breaches > 0 && (
-                      <span className="ol-dock-ginc" title={`${num(g.breaches)} became breaches`}>
-                        {num(g.breaches)}
+                      <span className="ol-dock-ginc">
+                        {num(g.breaches)} {g.breaches === 1 ? 'breach' : 'breaches'}
                       </span>
                     )}
                     <b>{num(g.rows.length)}</b>
@@ -227,11 +223,6 @@ export function Dispatches({
                 )}
               </section>
             ))}
-            {folded && (
-              <p className="ol-dock-hint">
-                Open a group, or pick anything in a chapter and the dispatches it counted land here. A <span className="ol-dock-hint-dot" aria-hidden /> marks how many became breaches.
-              </p>
-            )}
             <div ref={endRef} className="ol-dock-end">
               {hidden > 0 && (
                 <button className="mn-btn ol-more" onClick={onMore}>
@@ -338,10 +329,9 @@ function DockSkeleton({ expect, groupBy, handOnly, wide, showSystem }: { expect:
                 </small>
               )}
             </span>
-            <span className="mn-skel ol-dock-gbar" />
-            <span className="ol-dock-ginc" data-waiting>
+            <span className="ol-dock-ginc">
               <span>
-                <Like>• 00</Like>
+                <Like>00 breaches</Like>
               </span>
             </span>
             <b>
@@ -390,11 +380,7 @@ function DockSkeleton({ expect, groupBy, handOnly, wide, showSystem }: { expect:
             </li>
           ))}
         </ul>
-      ) : (
-        <p className="ol-dock-hint">
-          <Lines chars={118} />
-        </p>
-      )}
+      ) : null}
     </div>
   );
 }

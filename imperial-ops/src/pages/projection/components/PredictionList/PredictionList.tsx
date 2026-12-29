@@ -1,13 +1,11 @@
 /* What's coming, soonest first: each pattern from the debrief, projected to the days it's
- * due, with how likely it is and what to do before then. Each links back to the pattern and
- * its evidence. Hovering one lights its days on the calendar. */
+ * due, with how likely it is and what to do before then. The evidence
+ * is how often it has come round before. */
 
 import { forwardRef, type CSSProperties } from 'react';
-import { ArrowLeft } from 'lucide-react';
 import { Word, spread } from '../../../../components/Skeleton';
-import { num, pct } from '../../../../lib/format';
+import { pct } from '../../../../lib/format';
 import { systemName } from '../../../debrief/data/mockData';
-import { CAUSE_LABEL, plural } from '../../../debrief/model/labels';
 import type { Prediction } from '../../model/types';
 import { CONFIDENT, chanceWords } from '../../../debrief/components/PatternList/PatternList';
 import './PredictionList.css';
@@ -21,9 +19,8 @@ export const PredictionList = forwardRef<
     flashId: string | null;
     lit: string | null;
     onLight: (id: string | null) => void;
-    onDebrief: (patternId: string) => void;
   }
->(function PredictionList({ predictions, flashId, lit, onLight, onDebrief }, ref) {
+>(function PredictionList({ predictions, flashId, lit, onLight }, ref) {
   if (predictions.length === 0) {
     return <p className="ol-empty">Nothing the history repeats is due in this horizon. Try eight weeks, or all systems.</p>;
   }
@@ -51,34 +48,13 @@ export const PredictionList = forwardRef<
                 <span>{pattern.title}</span>
               </div>
               <div className="ol-pred-meta mn-truncate">
-                {systemName(pattern.systemId)} · {CAUSE_LABEL[pattern.cause]}
-                {p.dates.length > 1 && ` · due ${p.dates.length} times`}
+                {systemName(pattern.systemId)} · {chanceWords(pattern, p.evidence.hits, p.evidence.chances)}
               </div>
-              <div className="ol-pred-action mn-truncate">{pattern.action}</div>
             </div>
+            <div className="ol-pred-action">{pattern.action}</div>
             <div className="ol-pred-side">
-              <div className="ol-pred-odds">
-                {p.likelyBreach && (
-                  <span className="ol-pill" data-tone="bad">
-                    Likely breach
-                  </span>
-                )}
-                {p.likelihood < CONFIDENT && (
-                  <span className="ol-pill" data-tone="warn">
-                    Low confidence
-                  </span>
-                )}
-                <b>{pct(p.likelihood)}</b>
-              </div>
-              <span className="ol-pred-meter" aria-hidden>
-                <i className="ol-grow-x" style={{ transform: `scaleX(${p.likelihood})`, '--i': i } as CSSProperties} />
-              </span>
-              <span className="ol-pred-dispatches">
-                ~{num(p.expectedDispatches)} {plural(p.expectedDispatches, 'dispatch')}
-              </span>
-              <button className="mn-link ol-pred-back" onClick={() => onDebrief(pattern.id)} title={chanceWords(pattern, p.evidence.hits, p.evidence.chances)}>
-                <ArrowLeft size={12} /> {pattern.id}
-              </button>
+              <b data-low={p.likelihood < CONFIDENT || undefined}>{pct(p.likelihood)}</b>
+              {p.likelyBreach && <span className="ol-bad">Likely breach</span>}
             </div>
           </article>
         );
@@ -112,25 +88,14 @@ export function PredictionListSkeleton({ count }: { count: number }) {
             <div className="ol-pred-meta mn-truncate">
               <Word w={spread(i + 3, 120, 220)} />
             </div>
-            <div className="ol-pred-action mn-truncate">
-              <Word w={spread(i + 5, 220, 300)} />
-            </div>
+          </div>
+          <div className="ol-pred-action">
+            <Word w={spread(i + 5, 220, 300)} />
           </div>
           <div className="ol-pred-side">
-            <div className="ol-pred-odds">
-              <b>
-                <Word w={30} />
-              </b>
-            </div>
-            <span className="mn-skel ol-pred-meter" />
-            <span className="ol-pred-dispatches">
-              <Word w={69} />
-            </span>
-            <span className="mn-link ol-pred-back">
-              <span>
-                <Word w={54} />
-              </span>
-            </span>
+            <b>
+              <Word w={30} />
+            </b>
           </div>
         </div>
       ))}

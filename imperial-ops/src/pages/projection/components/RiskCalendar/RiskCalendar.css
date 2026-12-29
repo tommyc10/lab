@@ -6,24 +6,24 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ol-cal-head,
 .ol-cal-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 3px;
+  gap: 4px;
 }
 
 .ol-cal-head {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  color: var(--fg-3);
+  color: var(--muted);
 }
 
 .ol-cal-head span {
-  padding-left: 6px;
+  padding-left: 8px;
 }
 
 .ol-cal-grid {
@@ -41,9 +41,9 @@
   align-items: start;
   gap: 2px 4px;
   min-height: 0;
-  padding: 5px 6px;
+  padding: 4px 8px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--fg) var(--ink), var(--l3));
+  background: color-mix(in srgb, var(--text) var(--ink), var(--page));
   box-shadow: inset 0 0 0 1px var(--line);
   outline: none;
   overflow: hidden;
@@ -67,7 +67,7 @@
 }
 
 .ol-cal-day[data-today] {
-  box-shadow: inset 0 0 0 1.5px var(--fg-2);
+  box-shadow: inset 0 0 0 1.5px var(--muted);
 }
 
 .ol-cal-day[data-lit],
@@ -77,21 +77,21 @@
 
 @media (hover: hover) and (pointer: fine) {
   .ol-cal-day:hover {
-    box-shadow: inset 0 0 0 1px var(--line-3);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
   }
 }
 
 .ol-cal-date {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.2;
-  color: var(--fg-2);
+  color: var(--muted);
   white-space: nowrap;
 }
 
 .ol-cal-day[data-level='4'] .ol-cal-date,
 .ol-cal-day[data-level='3'] .ol-cal-date {
-  color: var(--fg);
+  color: var(--text);
 }
 
 .ol-cal-n {
@@ -100,7 +100,7 @@
   font-weight: 600;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
-  color: var(--fg);
+  color: var(--text);
 }
 
 .ol-cal-marks {
@@ -108,7 +108,7 @@
   align-self: end;
   display: flex;
   padding: 0 0 2px 1px;
-  gap: 3px;
+  gap: 4px;
 }
 
 .ol-cal-marks i,
@@ -116,8 +116,8 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--fg);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fg) 14%, transparent);
+  background: var(--text);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 14%, transparent);
 }
 
 .ol-cal-marks i[data-breach],
@@ -131,7 +131,7 @@
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: var(--fg-3);
+  color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
 }
@@ -145,26 +145,26 @@
   width: 10px;
   height: 10px;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--fg) 4%, var(--l3));
+  background: color-mix(in srgb, var(--text) 4%, var(--page));
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .ol-cal-scale i[data-level='1'] {
-  background: color-mix(in srgb, var(--fg) 9%, var(--l3));
+  background: color-mix(in srgb, var(--text) 9%, var(--page));
 }
 .ol-cal-scale i[data-level='2'] {
-  background: color-mix(in srgb, var(--fg) 15%, var(--l3));
+  background: color-mix(in srgb, var(--text) 15%, var(--page));
 }
 .ol-cal-scale i[data-level='3'] {
-  background: color-mix(in srgb, var(--fg) 22%, var(--l3));
+  background: color-mix(in srgb, var(--text) 22%, var(--page));
 }
 .ol-cal-scale i[data-level='4'] {
-  background: color-mix(in srgb, var(--fg) 31%, var(--l3));
+  background: color-mix(in srgb, var(--text) 31%, var(--page));
 }
 
 .ol-cal-key {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-left: 6px;
+  gap: 8px;
+  margin-left: 8px;
 }
