@@ -4,12 +4,15 @@
  * Give it a `key` of the directive's id, so switching directives starts with a fresh search. */
 
 import { useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { Word } from '../../../../components/Skeleton';
+import { fetchPage } from '../../data/breachPages';
 import { allBreaches } from '../../data/mockData';
+import { usePageTurn } from '../../hooks/usePageTurn';
 import { RESOLUTION_LABEL } from '../../model/labels';
 import type { RelatedBreach, Resolution, Directive } from '../../model/types';
-import { BreachList, BreachListSkeleton } from './BreachList';
+import { BreachListSkeleton } from './BreachList';
+import { BreachPage, BreachPager, BreachPagerSkeleton } from './BreachPage';
 import './BreachBrowser.css';
 
 // Referred first: those are the real breaches a directive must not hide.
@@ -33,7 +36,6 @@ export function BreachBrowser({
   const breaches = useMemo(() => allBreaches(directive), [directive]);
   const [query, setQuery] = useState('');
   const [resolution, setResolution] = useState<Resolution | 'all'>('all');
-  const [page, setPage] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Search first, so the filter counts describe what the search found.
@@ -42,13 +44,15 @@ export function BreachBrowser({
   const matching = resolution === 'all' ? found : found.filter((i) => i.resolution === resolution);
   const countOf = (res: Resolution) => found.filter((i) => i.resolution === res).length;
 
-  const pages = Math.max(1, Math.ceil(matching.length / pageSize));
-  const first = page * pageSize;
-  const last = Math.min(first + pageSize, matching.length);
-
+  const turned = usePageTurn((page) => fetchPage(`${directive.id}/${pageSize}/${resolution}/${q}`, page));
   /** Turn to a page, starting from its top row. */
-  const turn = (to: number) => {
-    setPage(to);
+  const turn = (to: number, eased: boolean) => {
+    turned.turn(to, eased);
+    scrollRef.current?.scrollTo({ top: 0 });
+  };
+  /** The list itself changed: back to its first page. */
+  const restart = () => {
+    turned.restart();
     scrollRef.current?.scrollTo({ top: 0 });
   };
 
@@ -62,7 +66,7 @@ export function BreachBrowser({
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
-            turn(0);
+            restart();
           }}
           placeholder="Search ID, title or device"
         />
@@ -79,7 +83,7 @@ export function BreachBrowser({
             data-bad={(res === 'referred' && countOf(res) > 0) || undefined}
             onClick={() => {
               setResolution(res);
-              turn(0);
+              restart();
             }}
           >
             {res === 'all' ? 'All' : RESOLUTION_LABEL[res]}
@@ -88,29 +92,15 @@ export function BreachBrowser({
         ))}
       </div>
 
-      {/* --rows reserves a full page of height inline, so a short last page doesn't shrink the box. */}
-      <div className="mn-inc-scroll" ref={scrollRef} style={{ '--rows': pageSize } as CSSProperties}>
-        {matching.length ? (
-          <BreachList breaches={matching.slice(first, last)} wide={wide} onOpen={onOpen} />
-        ) : (
+      {matching.length ? (
+        <BreachPage breaches={matching} pageSize={pageSize} turned={turned} wide={wide} scrollRef={scrollRef} onOpen={onOpen} />
+      ) : (
+        <div className="mn-inc-scroll" style={{ '--rows': pageSize } as CSSProperties}>
           <div className="mn-empty">No breaches match</div>
-        )}
-      </div>
+        </div>
+      )}
 
-      <div className="mn-inc-pager">
-        <span className="mn-subtle" aria-live="polite">
-          {matching.length ? `${first + 1}–${last} of ${matching.length}` : '0 breaches'}
-        </span>
-        <span className="mn-subtle">
-          Page {page + 1} of {pages}
-        </span>
-        <button className="mn-icon-btn" disabled={page === 0} onClick={() => turn(page - 1)} aria-label="Previous page">
-          <ChevronLeft size={15} />
-        </button>
-        <button className="mn-icon-btn" disabled={page >= pages - 1} onClick={() => turn(page + 1)} aria-label="Next page">
-          <ChevronRight size={15} />
-        </button>
-      </div>
+      <BreachPager total={matching.length} pageSize={pageSize} page={turned.page} onTurn={turn} />
     </div>
   );
 }
@@ -137,20 +127,7 @@ export function BreachBrowserSkeleton({ pageSize, rows }: { pageSize: number; ro
       <div className="mn-inc-scroll" style={{ '--rows': pageSize } as CSSProperties}>
         <BreachListSkeleton rows={rows} wide={false} />
       </div>
-      <div className="mn-inc-pager">
-        <span className="mn-subtle">
-          <Word w={64} />
-        </span>
-        <span className="mn-subtle">
-          <Word w={62} />
-        </span>
-        <button className="mn-icon-btn" disabled>
-          <ChevronLeft size={15} />
-        </button>
-        <button className="mn-icon-btn" disabled>
-          <ChevronRight size={15} />
-        </button>
-      </div>
+      <BreachPagerSkeleton />
     </div>
   );
 }

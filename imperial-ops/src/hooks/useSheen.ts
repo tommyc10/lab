@@ -41,3 +41,16 @@ export function useSheen(root: RefObject<HTMLElement | null>) {
     };
   }, [root]);
 }
+
+/** Starts the band afresh at `el`'s left edge, for a part of the page that waits on its own: on the
+ *  page's beat, a short wait there would often be over before the band came round. Call it from a
+ *  layout effect as the shapes appear. useSheen's observer gives them the page's beat in a microtask
+ *  queued just before this one, so this one wins. */
+export function startSheen(el: HTMLElement) {
+  queueMicrotask(() => {
+    // The band's leading edge goes from 6% to 130% of the window in the first 68% of a pass (mn-sheen).
+    const reach = Math.max(0, el.getBoundingClientRect().left / window.innerWidth - 0.06) / 1.24;
+    const clock = `${-Math.round(reach * 0.68 * SHEEN_PASS)}ms`;
+    el.querySelectorAll<HTMLElement>('.mn-skel').forEach((shape) => shape.style.setProperty('--sheen-clock', clock));
+  });
+}

@@ -851,7 +851,9 @@ export function allBreaches(directive: Directive): RelatedBreach[] {
       minutesOpen: worked ? 40 + Math.round(r() * 90) : 1 + Math.round(r() * 14),
     };
   });
-  return [...directive.related, ...rest].sort((a, b) => b.openedAt.localeCompare(a.openedAt));
+  // Referred first: a real breach the directive would hide mustn't be pages down. Then the newest.
+  const real = (i: RelatedBreach) => Number(i.resolution === 'referred');
+  return [...directive.related, ...rest].sort((a, b) => real(b) - real(a) || b.openedAt.localeCompare(a.openedAt));
 }
 
 /* ---------- one breach, opened ----------

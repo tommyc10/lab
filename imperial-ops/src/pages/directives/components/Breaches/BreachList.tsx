@@ -2,6 +2,7 @@
  * Referred breaches are tinted red: those are the real ones a directive must not hide.
  * Every row is a button: clicking it opens that breach (see BreachView). */
 
+import type { CSSProperties } from 'react';
 import { Word, spread } from '../../../../components/Skeleton';
 import { duration, shortDate } from '../../../../lib/format';
 import { RESOLUTION_LABEL } from '../../model/labels';
@@ -26,7 +27,7 @@ export function BreachListSkeleton({ rows, wide }: { rows: number; wide: boolean
     <ul className="mn-breaches" data-wide={wide || undefined} aria-hidden>
       {wide && <Head />}
       {Array.from({ length: rows }, (_, i) => (
-        <li key={i}>
+        <li key={i} style={{ '--i': i } as CSSProperties}>
           <div className="mn-inc-row">
             <span className="mn-mono mn-subtle">
               <Word w={65} />
@@ -69,8 +70,8 @@ export function BreachList({
   return (
     <ul className="mn-breaches" data-wide={wide || undefined}>
       {wide && <Head />}
-      {breaches.map((breach) => (
-        <li key={breach.id}>
+      {breaches.map((breach, i) => (
+        <li key={breach.id} style={{ '--i': i } as CSSProperties}>
           <button
             className="mn-inc-row"
             data-referred={breach.resolution === 'referred' || undefined}
