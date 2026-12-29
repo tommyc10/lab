@@ -51,6 +51,8 @@
   --primary-fg: #ffffff;
   --primary-hover: #333333;
   --hold-fg: #ffffff;
+  --card: linear-gradient(to bottom right, color-mix(in srgb, var(--text) 3%, var(--raised)), var(--page) 75%); /* the few cards: lit from the top left */
+  --card-edge: transparent; /* a white edge would rub out the border */
   --glass: rgba(255, 255, 255, 0.8);
   --glass-menu: rgba(255, 255, 255, 0.88);
   --glass-palette: rgba(255, 255, 255, 0.6);
@@ -101,6 +103,8 @@
   --primary-fg: #0a0a0a;
   --primary-hover: #e2e2e2;
   --hold-fg: #1a0d05;
+  --card: linear-gradient(to bottom right, color-mix(in srgb, var(--text) 3%, var(--raised)), var(--page) 75%); /* the few cards: lit from the top left */
+  --card-edge: rgba(255, 255, 255, 0.08);
   /* glass: only what floats */
   --glass: rgba(24, 24, 24, 0.78);
   --glass-menu: rgba(28, 28, 28, 0.86);
@@ -242,6 +246,12 @@
 /* What's picked, and what you press. */
 @utility surface-raised {
   @apply bg-raised inset-ring inset-ring-line;
+}
+/* The few cards: one thing you act on, or that stands apart. Never on anything you press. */
+@utility surface-card {
+  @apply rounded-lg inset-ring inset-ring-line;
+  background: var(--card);
+  --tw-inset-shadow: inset 0 1px 0 var(--card-edge);
 }
 /* Where to type. */
 @utility surface-field {
@@ -452,5 +462,52 @@
     --glass-menu: var(--raised);
     --glass-palette: var(--raised);
     --glass-toast: var(--raised);
+  }
+}
+
+/* Scroll bars: a thin rounded thumb with no track, there only while its pane is under the pointer.
+ * Its 8px are always kept, so nothing shifts as it comes and goes. In forced colours the browser's own bars stay. */
+
+/* The thumb's colour, set on the pane itself: Chrome repaints a bar only when its pane's own style
+ * changes, so a rule that only reached the thumb would wait for the next scroll. */
+@property --bar {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@media (forced-colors: none) {
+  :hover {
+    --bar: color-mix(in srgb, currentcolor 22%, transparent);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* 4px to look at, 8px to grab: the clear border is part of the thumb. */
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    --bar: inherit;
+    background: var(--bar) content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:is(:hover, :active) {
+    background-color: color-mix(in srgb, currentcolor 45%, transparent);
+  }
+
+  /* Firefox */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--bar) transparent;
+    }
   }
 }

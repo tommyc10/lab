@@ -8,11 +8,15 @@ import './styles/base.css';
 import './styles/theme.css';
 import './styles/ui.css';
 import './styles/shell.css';
+import './styles/scroll.css';
 import './styles/palette.css';
 import './styles/halloween.css';
 import { App } from './App';
+import { markScrolling } from './lib/scrolling';
 // Loaded after the app's own styles, so these accessibility overrides win.
 import './styles/accessibility.css';
+
+markScrolling();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

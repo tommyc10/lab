@@ -1,0 +1,47 @@
+/* Scroll bars: a thin rounded thumb with no track, there only while its pane is under the pointer
+ * or scrolling (lib/scrolling.ts marks that). Its 8px are always kept, so nothing shifts as it
+ * comes and goes. In forced colours the browser's own bars stay. */
+
+/* The thumb's colour, set on the pane itself: Chrome repaints a bar only when its pane's own style
+ * changes, so a rule that only reached the thumb would wait for the next scroll. */
+@property --bar {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@media (forced-colors: none) {
+  :is(:hover, [data-scrolling]) {
+    --bar: color-mix(in srgb, currentcolor 22%, transparent);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* 4px to look at, 8px to grab: the clear border is part of the thumb. */
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    --bar: inherit;
+    background: var(--bar) content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:is(:hover, :active) {
+    background-color: color-mix(in srgb, currentcolor 45%, transparent);
+  }
+
+  /* Firefox */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--bar) transparent;
+    }
+  }
+}

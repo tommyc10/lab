@@ -136,6 +136,9 @@ function Page() {
         <Section title="Breaches it would hide">
           <WeeklyBars values={[1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2]} from="13 Jul" />
         </Section>
+        <div className="surface-card max-w-sm p-4">
+          <p className="type-detail">A card, for the one thing that stands apart: lit from the top left, in both themes.</p>
+        </div>
       </div>
       <div className="glass-bar absolute right-10 bottom-10 flex gap-2 p-2">
         <Button variant="danger">Deny</Button>

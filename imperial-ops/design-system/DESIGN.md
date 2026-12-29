@@ -262,6 +262,10 @@ column may appear, and Directives moves the decision into a rail on the right. I
 **Spacing** is 4, 8, 12, 16, 24 or 40. Down the page: 4 between a name and its detail, 12
 between rows, 24 between groups, 40 between sections.
 
+**Scroll bars** are a thin rounded thumb with no track, shown only while the pane is under the
+pointer or scrolling (`styles/scroll.css`). Nothing scrolls sideways unless it's a table or code
+that can't wrap, and a list that fits doesn't scroll at all.
+
 **Floating things anchor to their pane**, not the window, and the scroll area gets enough
 bottom padding that content can clear them.
 
@@ -269,13 +273,16 @@ bottom padding that content can clear them.
 
 | Material | Recipe | Used for |
 | --- | --- | --- |
-| Page | `page` | Everything that isn't one of the next two |
+| Page | `page` | Everything that isn't one of the next three |
+| Card | `card`: lit from the top left, fading into the page + ring, and in dark a lit top edge | The few boxes named below, never a new one for looks |
 | Raised | `raised`; a ring only on things you press | Picked rows, active tabs, buttons, tooltips |
 | Glass | tint + `backdrop-filter` + lit top edge + ring `line-strong` + drop shadow | Action bar, decision form, menus, palette, toasts |
 
-- **There is no card,** with two exceptions on Directives: the decision (the one place you act) and
-  the overnight block. If anything else seems to need one, it needs more space above it, or a
-  hairline. A chart is not in a box; neither is a table, a form, a warning or a row of numbers.
+- **A card has to earn its box.** It holds one thing you act on or that stands apart from what's
+  around it: the decision, a not-chatter note, the overnight block and sign-in. All of them use `card`, in both themes, and it stays off anything you press, because a
+  gradient can't fade on hover. If something else seems to need a card, it needs more space above
+  it, or a hairline. A chart is not in a box; neither is a table, a form, a warning or a row of
+  numbers.
 - Glass is for small things that float, never a page or a panel.
 - Fields keep a ring, because it says where to type.
 - Dialogs are solid `page` over a plain dim. The page behind is dimmed, never blurred.

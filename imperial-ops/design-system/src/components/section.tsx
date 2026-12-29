@@ -1,4 +1,4 @@
-/* What sits on the page. There is no card: a section is a heading, its content and a hairline
+/* What sits on the page. No card: a section is a heading, its content and a hairline
  * above it, and space does the rest. */
 import * as React from "react"
 

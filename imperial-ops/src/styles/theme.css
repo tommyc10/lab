@@ -32,6 +32,9 @@
   --raised-hover: color-mix(in srgb, var(--text) 5%, var(--raised));
   --orange-wash: color-mix(in srgb, var(--orange) 8%, transparent);
   --red-wash: color-mix(in srgb, var(--red) 8%, transparent);
+  /* the few cards: lit from the top left, fading into the page, with a bright top edge */
+  --card: linear-gradient(to bottom right, color-mix(in srgb, var(--text) 3%, var(--raised)), var(--page) 75%);
+  --card-edge: rgba(255, 255, 255, 0.08);
   /* body text: 14 on 20 */
   --leading: 1.43;
   /* the primary action: the one high-contrast element */
@@ -89,6 +92,7 @@
   --primary-fg: #ffffff;
   --primary-hover: #333333;
   --hold-fg: #ffffff;
+  --card-edge: transparent; /* a white edge would rub out the border */
   --glass: rgba(255, 255, 255, 0.8);
   --glass-menu: rgba(255, 255, 255, 0.88);
   --glass-palette: rgba(255, 255, 255, 0.6);

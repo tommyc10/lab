@@ -179,7 +179,7 @@
   min-height: 0;
   margin: 0 -4px;
   padding: 0 4px 8px;
-  overflow-y: auto;
+  overflow: hidden auto;
   /* Scroll edge: rows fade out rather than meeting a hard line. */
   mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent 100%);
 }

@@ -20,13 +20,19 @@
   position: relative; /* keeps its screen-reader line inside it */
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  /* The rows reach 12px past the text on both sides, and so does what scrolls them. */
+  margin: 0 -12px;
+  padding: 0 12px;
+  overflow: hidden auto;
 }
 
 /* Inline in the detail pane it is exactly one page tall: rows of 38px with 1px between
  * them, inside the table's 4px padding. */
 .mn-sec .mn-inc-scroll {
   flex: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
   height: calc(var(--rows) * 39px + 7px);
 }
 
