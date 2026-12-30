@@ -71,8 +71,8 @@ export const TOUR_STEPS: DirectiveTourStep[] = [
     title: 'Why it was petitioned',
     body: (
       <>
-        The conditions read like code, so you can see exactly what gets matched. The last line is the scope: a directive can
-        never reach outside its crew.
+        Under the reason is exactly what gets matched: a breach has to meet every line. A directive can never reach outside
+        its crew, the one under the title.
       </>
     ),
   },

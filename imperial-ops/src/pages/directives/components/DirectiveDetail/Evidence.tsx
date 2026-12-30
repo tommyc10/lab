@@ -1,13 +1,11 @@
 /* Why the directive was petitioned: the summary, a warning if it matched a real breach,
- * and the conditions it matches on, written like code. */
+ * and the conditions a breach has to meet, all of them. Its crew is one too, and is under the title. */
 
 import { AlertTriangle } from 'lucide-react';
-import { crewById } from '../../data/mockData';
 import type { RelatedBreach, Directive } from '../../model/types';
 import './Evidence.css';
 
 export function Evidence({ directive, onOpenBreach }: { directive: Directive; onOpenBreach: (breach: RelatedBreach) => void }) {
-  const crew = crewById(directive.crewId);
   const referred = directive.related.filter((i) => i.resolution === 'referred');
 
   return (
@@ -28,15 +26,9 @@ export function Evidence({ directive, onOpenBreach }: { directive: Directive; on
       <div className="mn-code">
         {directive.evidence.conditions.map((c, i) => (
           <div key={i}>
-            <span className="mn-code-kw">{i === 0 ? 'where' : '  and'}</span> {c.field}{' '}
-            <span className="mn-code-op">{c.op}</span> <span className="mn-code-val">{c.value}</span>
+            {c.field} <span className="mn-code-op">{c.op}</span> <span className="mn-code-val">{c.value}</span>
           </div>
         ))}
-        {/* Every directive is locked to one crew. */}
-        <div>
-          <span className="mn-code-kw">  and</span> crew <span className="mn-code-op">=</span>{' '}
-          <span className="mn-code-val">{crew.name}</span>
-        </div>
       </div>
     </section>
   );

@@ -130,7 +130,7 @@ function Page() {
         <Numbers className="my-10" items={[{ value: "47%", label: "Confidence", tone: "needs-you" }, { value: "76%", label: "Purity" }, { value: 11, label: "Breaches in 90 days" }]} />
         <Section title="Silences when">
           <CodeBlock>
-            device matches <b>superlaser-tributary-*</b>{"\n"}and sequence = <b>pre-charge</b>
+            device matches <b>superlaser-tributary-*</b>{"\n"}sequence = <b>pre-charge</b>
           </CodeBlock>
         </Section>
         <Section title="Breaches it would hide">

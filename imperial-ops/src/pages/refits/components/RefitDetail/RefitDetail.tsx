@@ -76,11 +76,11 @@ export function RefitDetail({
           {/* Written like a directive's conditions, because it works the same way: signals that fit are held back. */}
           <div className="cw-code">
             <div>
-              <span className="cw-code-kw">where</span> device <span className="cw-code-kw">matches</span> <span className="cw-code-val">{w.devices}</span>
+              device <span className="cw-code-kw">matches</span> <span className="cw-code-val">{w.devices}</span>
             </div>
             {grouped && (
               <div>
-                <span className="cw-code-kw">{'  and'}</span> crew <span className="cw-code-kw">=</span>{' '}
+                crew <span className="cw-code-kw">=</span>{' '}
                 <span className="cw-code-val">{crew.name}</span>
               </div>
             )}
@@ -235,11 +235,10 @@ export function RefitDetailSkeleton({ id, plan }: { id: string; plan: ReactNode 
           <h3>Covers</h3>
           <div className="cw-code">
             <div>
-              <span className="cw-code-kw">where</span> device <span className="cw-code-kw">matches</span> <Word w={90} />
+              device <span className="cw-code-kw">matches</span> <Word w={90} />
             </div>
             <div>
-              {'  '}
-              <Word w={172} />
+              <Word w={143} />
             </div>
           </div>
         </div>

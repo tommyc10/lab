@@ -40,7 +40,7 @@ export const OPENS_ON: Drawn = {
   title: [130, 131, 116, 109],
   crew: 80,
   summary: [240, 258, 99, 144, 95],
-  conditions: [278, 158],
+  conditions: [266, 151],
   breaches: 11,
   reason: [211, 140],
 };
@@ -210,7 +210,7 @@ const StatsShape = () => (
   </dl>
 );
 
-/** Evidence: the summary's two lines, the conditions (every directive ends in its crew). */
+/** Evidence: the summary's two lines, the conditions. */
 const EvidenceShape = ({ drawn }: { drawn: Drawn }) => (
   <section className="mn-sec" aria-hidden>
     <h3>Evidence</h3>
@@ -220,12 +220,9 @@ const EvidenceShape = ({ drawn }: { drawn: Drawn }) => (
     <div className="mn-code">
       {drawn.conditions.map((width, i) => (
         <div key={i}>
-          <span className="mn-code-kw">{i === 0 ? 'where' : '  and'}</span> <Word w={width} />
+          <Word w={width} />
         </div>
       ))}
-      <div>
-        <span className="mn-code-kw">  and</span> crew <span className="mn-code-op">=</span> <Word w={217} />
-      </div>
     </div>
   </section>
 );

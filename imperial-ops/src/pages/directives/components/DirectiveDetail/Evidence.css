@@ -37,7 +37,6 @@
   color: var(--text);
 }
 
-.mn-code-kw,
 .mn-code-op {
   color: var(--muted);
 }

@@ -302,6 +302,9 @@ its `title`, its `aria-keyshortcuts`, `⌘K` and the `?` sheet. Disabled is 40% 
 no spinner inside buttons, with two exceptions that wait on real work: Sign in and a directive
 decision, each ending in a wave (see Motion). Everything else resolves into a toast.
 
+**Conditions.** What a directive or refit matches, one per line in mono: `device matches x`. No
+`where` or `and`; every line has to be met. The crew is left out where it's already under the title.
+
 **Status.** A dot or a word in the status colour, never a pill. Inactive is a hollow ring; a
 directive waiting for its window is a hollow green one. Always a word or a shape with the colour.
 
