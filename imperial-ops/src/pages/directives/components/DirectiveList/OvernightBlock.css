@@ -114,6 +114,16 @@
 }
 
 /* A night: its date, then the patterns it found. */
+.mn-overnight[data-animate] :is(.mn-overnight-status, .mn-overnight-night) {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
 .mn-overnight-night + .mn-overnight-night {
   margin-top: 4px;
   padding-top: 4px;
@@ -160,6 +170,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mn-overnight[data-animate] :is(.mn-overnight-status, .mn-overnight-night) {
+    transition: opacity 150ms ease;
+    @starting-style {
+      transform: none;
+    }
+  }
   .mn-overnight-beam {
     transition: opacity 150ms ease;
   }

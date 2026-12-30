@@ -63,6 +63,9 @@ export function OvernightBlock({
   }, [collapsed, latest.at]);
   const breathing = !leaving && lookedAt !== latest.at;
 
+  // Unfolded with the pointer just now, so what's inside comes down from the heading. Otherwise it's simply there.
+  const [unfolded, setUnfolded] = useState(false);
+
   // What makes it worth opening now, for the heading when it's folded away.
   const open = items.filter((item) => item.suggestion.id !== leavingId);
   const risky = open.filter((item) => item.match.real.length > 0).length;
@@ -88,8 +91,15 @@ export function OvernightBlock({
       data-leaving={leaving || undefined}
       data-tour="overnight"
     >
-    <div className="mn-overnight" data-collapsed={collapsed || undefined} inert={leaving}>
-      <button className="mn-overnight-head" aria-expanded={!collapsed} onClick={onToggle}>
+    <div className="mn-overnight" data-collapsed={collapsed || undefined} data-animate={unfolded || undefined} inert={leaving}>
+      <button
+        className="mn-overnight-head"
+        aria-expanded={!collapsed}
+        onClick={(e) => {
+          setUnfolded(collapsed && e.detail > 0);
+          onToggle();
+        }}
+      >
         <ChevronDown size={13} />
         <span className="mn-overnight-title">
           Found overnight <b>{open.length}</b>

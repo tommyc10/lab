@@ -307,27 +307,22 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
           )}
         </div>
 
-        {summoning ? (
-          <ChangeBar
-            cancel="Discard"
-            onCancel={() => {
-              setSummon(EMPTY_SUMMON);
-              setSummoning(false);
-            }}
-            submit={sendable.length > 1 ? `Send ${sendable.length} summonses` : 'Send summons'}
-            onSubmit={send}
-            ready={readyToSend}
-          >
-            {summonNote}
-          </ChangeBar>
-        ) : (
-          dirty &&
-          selected && (
-            <ChangeBar cancel="Discard" onCancel={() => clearance.discard(selected.id)} submit="Save changes" onSubmit={saveSelected} ready>
-              {changeNote}
-            </ChangeBar>
-          )
-        )}
+        <ChangeBar
+          open={bar}
+          {...(summoning
+            ? {
+                onCancel: () => {
+                  setSummon(EMPTY_SUMMON);
+                  setSummoning(false);
+                },
+                submit: sendable.length > 1 ? `Send ${sendable.length} summonses` : 'Send summons',
+                onSubmit: send,
+                ready: readyToSend,
+              }
+            : { onCancel: () => selected && clearance.discard(selected.id), submit: 'Save changes', onSubmit: saveSelected, ready: true })}
+        >
+          {summoning ? summonNote : changeNote}
+        </ChangeBar>
       </section>
 
       <ClearancePalette

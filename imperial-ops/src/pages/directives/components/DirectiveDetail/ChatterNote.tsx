@@ -76,6 +76,7 @@ function Editor({ initial, changing, onCancel, onSave }: { initial: string; chan
     <form
       className="mn-note"
       data-editing
+      data-new={!changing || undefined}
       data-own-keys
       aria-label="Write the not-chatter note"
       onSubmit={(e) => {

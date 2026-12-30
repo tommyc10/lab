@@ -46,6 +46,25 @@
   margin-top: 2px;
 }
 
+.mn-window-times[data-animate] {
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-window-times[data-animate] {
+    transition: opacity 150ms ease;
+    @starting-style {
+      transform: none;
+    }
+  }
+}
+
 .mn-window-times label {
   display: flex;
   flex-direction: column;

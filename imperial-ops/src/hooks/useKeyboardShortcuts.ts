@@ -19,10 +19,10 @@ import { GO, navigate } from '../lib/route';
 /** Run what a key does with movement off, so its result is simply there: [ ] and the chapter keys are
  *  pressed all day, and J held down would trail fading rows. Styles that should land at once read
  *  `:root[data-mn-key]`. It covers the two frames React takes to paint the change, then clears. */
-function atOnce(run: () => void) {
+function atOnce(run?: () => void) {
   const root = document.documentElement;
   root.dataset.mnKey = '';
-  run();
+  run?.();
   requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset.mnKey));
 }
 
@@ -61,7 +61,10 @@ export function useKeyboardShortcuts(shortcuts: Shortcuts) {
         s.onTogglePalette();
         return;
       }
-      if (s.paletteOpen) return;
+      if (s.paletteOpen) {
+        if (e.key === 'Enter') atOnce();
+        return;
+      }
       if (s.decisionOpen) {
         if (e.key === 'Escape') {
           e.preventDefault();
@@ -74,7 +77,7 @@ export function useKeyboardShortcuts(shortcuts: Shortcuts) {
       }
       if (s.onSubmit && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        s.onSubmit();
+        atOnce(s.onSubmit);
         return;
       }
       const target = e.target as HTMLElement;
@@ -113,6 +116,12 @@ export function useKeyboardShortcuts(shortcuts: Shortcuts) {
     };
     // `true` = capture phase: the page hears the key before anything inside it.
     window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
+    // Enter or Space on a button is a key too: it arrives as a click with no detail.
+    const onClick = (e: MouseEvent) => e.isTrusted && e.detail === 0 && atOnce();
+    window.addEventListener('click', onClick, true);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('click', onClick, true);
+    };
   }, []);
 }

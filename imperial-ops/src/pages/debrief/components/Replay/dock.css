@@ -10,6 +10,29 @@
   border-left: 1px solid var(--line);
   background: var(--page);
   container: dock / inline-size;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+/* It arrives from the edge it sits on: the right, or the bottom once it's under the report. */
+@starting-style {
+  .ol-dock {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+
+@container analysis-bar (max-width: 980px) {
+  @starting-style {
+    .ol-dock {
+      transform: translateY(8px);
+    }
+  }
+}
+
+:root[data-mn-key] .ol-dock {
+  transition: none;
 }
 
 .ol-dock-head {
@@ -545,6 +568,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ol-dock {
+    transition: opacity 150ms ease;
+  }
+  @starting-style {
+    .ol-dock {
+      transform: none;
+    }
+  }
   .ol-dock-chips li {
     animation: none;
   }

@@ -13,6 +13,30 @@
     inset 0 0 0 1px var(--line);
 }
 
+/* Writing the first one: it comes down from under the title. Changing one happens in its place. */
+.mn-note[data-new] {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+:root[data-mn-key] .mn-note[data-new] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-note[data-new] {
+    transition: opacity 150ms ease;
+    @starting-style {
+      transform: none;
+    }
+  }
+}
+
 .mn-note:focus {
   outline: none;
 }

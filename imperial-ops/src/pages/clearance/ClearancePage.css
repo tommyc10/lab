@@ -308,6 +308,17 @@
   }
 }
 
+/* On its way out: quicker than it came, and from where it stands if it was still arriving. */
+.ac-bar[data-leaving] {
+  opacity: 0;
+  transform: translateY(8px);
+  transition-duration: 150ms;
+}
+
+:root[data-mn-key] .ac-bar {
+  transition: none;
+}
+
 .ac-bar-note {
   flex: 1;
   min-width: 0;
@@ -368,5 +379,8 @@
       transform: none;
       filter: none;
     }
+  }
+  .ac-bar[data-leaving] {
+    transform: none;
   }
 }

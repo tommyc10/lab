@@ -368,10 +368,15 @@ other series is a grey from the tone ramp.
   `@media (hover: hover) and (pointer: fine)`.
 - **Arriving:** `@starting-style { opacity: 0; transform: translateY(8px) scale(0.99);
   filter: blur(4px) }`. Menus use Base UI's `data-starting-style` / `data-ending-style`.
+  Something that opens inside the page (the overnight block, a stream, the custom times, a new
+  note) comes down 4px from what opened it, without the blur. A side panel comes 8px from its edge.
+- **Leaving:** a floating bar goes back the way it came, in 150ms and still saying what it said
+  (Clearance's changes bar). What closes many times a day (the decision form) just goes.
 - **Keyboard-opened things appear instantly;** pointer-opened things animate. The decision
   form gets `data-animate` only when opened with the mouse. A page's own keys run with
   `data-mn-key` on `<html>` for two frames (`useKeyboardShortcuts`): anything a key changes that
-  would slide or fade has a `:root[data-mn-key]` rule turning its transition off.
+  would slide or fade has a `:root[data-mn-key]` rule turning its transition off. Enter or Space on a
+  button, and Enter in the palette, set it too.
 - **Reduced motion:** movement is removed, a short opacity fade may stay.
 - **The overnight block breathes** with the Border beam package (`border-beam`,
   libraries.dev/beam): `size="pulse-inner"`, `colorVariant="mono"`, `theme` from the app's

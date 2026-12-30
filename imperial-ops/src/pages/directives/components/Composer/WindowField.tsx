@@ -2,7 +2,7 @@
  * times picked here. A sentence under the choice says exactly when it runs, so "Weekend" is never
  * a guess. The arithmetic lives in model/window.ts; the state in useDecision. */
 
-import type { KeyboardEvent } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import { NOW } from '../../../../lib/clock';
 import type { Decision } from '../../hooks/useDecision';
 import { SPANS, lengthOf, startsLater, toField, when } from '../../model/window';
@@ -11,6 +11,8 @@ import './WindowField.css';
 export function WindowField({ decision }: { decision: Decision }) {
   const { span, setSpan, picked, setPicked, directiveWindow: w, applying } = decision;
   const error = decision.check?.errors.window;
+  // Picked with the pointer, the custom times come down from the choice; with a key they're simply there.
+  const [byPointer, setByPointer] = useState(false);
 
   // A radio crew: the arrow keys move the choice, as they would between radio buttons.
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -18,6 +20,7 @@ export function WindowField({ decision }: { decision: Decision }) {
     if (!step) return;
     e.preventDefault();
     const next = SPANS[(SPANS.findIndex((s) => s.value === span) + step + SPANS.length) % SPANS.length].value;
+    setByPointer(false);
     setSpan(next);
     e.currentTarget.querySelector<HTMLElement>(`[data-span="${next}"]`)?.focus();
   };
@@ -39,7 +42,10 @@ export function WindowField({ decision }: { decision: Decision }) {
             data-span={s.value}
             data-active={span === s.value || undefined}
             disabled={applying}
-            onClick={() => setSpan(s.value)}
+            onClick={(e) => {
+              setByPointer(e.detail > 0);
+              setSpan(s.value);
+            }}
           >
             {s.label}
           </button>
@@ -47,7 +53,7 @@ export function WindowField({ decision }: { decision: Decision }) {
       </div>
 
       {span === 'custom' && (
-        <div className="mn-window-times">
+        <div className="mn-window-times" data-animate={byPointer || undefined}>
           <label>
             <span>Starts</span>
             <input type="datetime-local" value={picked.start} min={toField(NOW)} disabled={applying} onChange={(e) => setPicked({ ...picked, start: e.target.value })} />
