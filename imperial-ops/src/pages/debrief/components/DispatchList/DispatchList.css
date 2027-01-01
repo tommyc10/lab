@@ -19,6 +19,7 @@
   min-height: 0;
   margin: 0 -8px;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   mask-image: linear-gradient(to bottom, transparent, #000 8px, #000 calc(100% - 16px), transparent);
 }
 

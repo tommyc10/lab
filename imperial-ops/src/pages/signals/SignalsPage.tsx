@@ -22,7 +22,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { PaneToggles } from '../../components/PaneToggles';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
-import { Word } from '../../components/Skeleton';
+import { Words } from '../../components/Skeleton';
 import { useFetched } from '../../hooks/useFetched';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { useSheen } from '../../hooks/useSheen';
@@ -177,6 +177,7 @@ export function SignalsPage() {
         onClearDirective={() => setDirectiveId(null)}
         selectedId={shownSignal?.id ?? null}
         onSelect={setSelectedId}
+        picked={!!picked}
         preview={preview}
         live={live}
         searchRef={searchRef}
@@ -214,7 +215,7 @@ export function SignalsPage() {
                 preview changes its words and not the page's layout. */}
             <p className="al-verdict" aria-live={preview ? 'polite' : 'off'}>
               {!landed ? (
-                <Word w={390} />
+                <Words widths={[64, 78, 92, 60, 76]} />
               ) : !preview ? (
                 <>
                   {num(counts.hailed)} of {num(counts.total)} signals {live ? 'in the last hour' : 'up to the playhead'} reached an officer.

@@ -1,6 +1,7 @@
 /* Scroll bars: a thin rounded thumb with no track, there only while its pane is under the pointer
- * or scrolling (lib/scrolling.ts marks that). Its 8px are always kept, so nothing shifts as it
- * comes and goes. In forced colours the browser's own bars stay. */
+ * or scrolling (lib/scrolling.ts marks that). A pane or list whose content can grow past its height
+ * keeps the bar's 8px from the start (scrollbar-gutter: stable, beside its overflow), so nothing
+ * shifts as it comes and goes. In forced colours the browser's own bars stay. */
 
 /* The thumb's colour, set on the pane itself: Chrome repaints a bar only when its pane's own style
  * changes, so a rule that only reached the thumb would wait for the next scroll. */

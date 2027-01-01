@@ -2,6 +2,9 @@
  * and one row per signal. The dot on each row is drawn the way the chart draws that signal,
  * so the two read as one thing.
  *
+ * While someone is in the list (the pointer over it, or scrolled down), it holds still: what
+ * arrives waits behind "3 new" beside the heading, and comes in when they leave or press it.
+ *
  * It's also the chart's table view: everything the picture shows is in here as text.
  *
  * While the signals are on their way, the tab counts and the rows are shapes (RowShape); the rest
@@ -19,6 +22,8 @@ import './SignalFeed.css';
 const PAGE = 120;
 /** How many row shapes to draw while they're on their way: more than any window is tall. */
 const SHAPES = 40;
+/** How long the list stays still after the pointer leaves it, so a tap has landed before rows move. */
+const SETTLE = 400;
 /** How wide each tab's count usually is: three figures, two for the few that reach an officer. */
 const COUNT_WIDTH: Record<FeedFilter, number> = { all: 21.6, hailed: 14.4, folded: 21.6, hidden: 21.6 };
 
@@ -60,6 +65,7 @@ export function SignalFeed({
   onClearDirective,
   selectedId,
   onSelect,
+  picked,
   preview,
   live,
   searchRef,
@@ -80,6 +86,8 @@ export function SignalFeed({
   onClearDirective: () => void;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** The reader picked the selected signal, rather than the page following the latest. */
+  picked: boolean;
   preview: boolean;
   live: boolean;
   searchRef: RefObject<HTMLInputElement | null>;
@@ -92,14 +100,47 @@ export function SignalFeed({
     settled.current = !loading;
   }, [loading]);
 
+  // The newest row when the list was asked to hold still, or null when it keeps up with the stream.
+  const [heldAt, setHeldAt] = useState<string | null>(null);
+  const over = useRef(false);
+  const settle = useRef<number>(undefined);
+  const newest = signals[0]?.id ?? null;
+  const fresh = heldAt ? Math.max(0, signals.findIndex((a) => a.id === heldAt)) : 0;
+  const rows = fresh ? signals.slice(fresh) : signals;
+  const hold = () => {
+    clearTimeout(settle.current);
+    setHeldAt((at) => at ?? newest);
+  };
+  /** Keep up again, unless someone is still in the list. */
+  const release = () => {
+    clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => {
+      if (!over.current && !rowsRef.current?.scrollTop) setHeldAt(null);
+    }, SETTLE);
+  };
+  const catchUp = () => {
+    setHeldAt(null);
+    rowsRef.current?.scrollTo({ top: 0 });
+  };
+  useEffect(() => () => clearTimeout(settle.current), []);
+  // Someone may already be in the list when its rows land.
+  useEffect(() => {
+    if (over.current || rowsRef.current?.scrollTop) hold();
+  }, [newest]);
+
   // A different question starts from the top again.
   useEffect(() => {
     setLimit(PAGE);
+    setHeldAt(null);
     rowsRef.current?.scrollTo({ top: 0 });
   }, [filter, query, directive]);
 
   // Keep the selected row in sight (it may have been picked on the chart).
-  const selectedIndex = signals.findIndex((a) => a.id === selectedId);
+  const selectedIndex = rows.findIndex((a) => a.id === selectedId);
+  // Picked from the chart or the keys, and it's one of the new ones: they come in.
+  useEffect(() => {
+    if (picked && fresh && selectedIndex < 0) setHeldAt(null);
+  }, [picked, selectedId]);
   useEffect(() => {
     if (selectedIndex >= limit) setLimit(Math.ceil((selectedIndex + 1) / PAGE) * PAGE);
     else rowsRef.current?.querySelector('[data-selected]')?.scrollIntoView({ block: 'nearest' });
@@ -110,7 +151,13 @@ export function SignalFeed({
       <header className="al-list-head">
         <div className="al-list-title">
           <h1>Signals</h1>
-          {!live && <span className="mn-subtle">up to the playhead</span>}
+          {fresh > 0 ? (
+            <button className="mn-link al-fresh" onClick={catchUp}>
+              {fresh} new
+            </button>
+          ) : (
+            !live && <span className="mn-subtle mn-truncate">up to the playhead</span>
+          )}
         </div>
         <label className="mn-search">
           <Search size={14} />
@@ -142,9 +189,24 @@ export function SignalFeed({
         )}
       </header>
 
-      <div className="al-rows" ref={rowsRef} role="listbox" aria-label="Signals" aria-busy={loading}>
+      <div
+        className="al-rows"
+        ref={rowsRef}
+        role="listbox"
+        aria-label="Signals"
+        aria-busy={loading}
+        onPointerEnter={() => {
+          over.current = true;
+          hold();
+        }}
+        onPointerLeave={() => {
+          over.current = false;
+          release();
+        }}
+        onScroll={(e) => (e.currentTarget.scrollTop ? hold() : release())}
+      >
         {loading && Array.from({ length: SHAPES }, (_, i) => <RowShape key={i} i={i} />)}
-        {signals.slice(0, limit).map((signal) => {
+        {rows.slice(0, limit).map((signal) => {
           const sinking = preview && signal.wouldHide;
           return (
             <div
@@ -169,9 +231,9 @@ export function SignalFeed({
             </div>
           );
         })}
-        {signals.length > limit && (
+        {rows.length > limit && (
           <button className="al-more" onClick={() => setLimit(limit + PAGE)}>
-            Show older <span className="mn-subtle">{signals.length - limit} more</span>
+            Show older <span className="mn-subtle">{rows.length - limit} more</span>
           </button>
         )}
         {!loading && !signals.length && <div className="mn-empty">No signals match</div>}

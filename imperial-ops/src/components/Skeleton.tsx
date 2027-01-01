@@ -10,7 +10,7 @@ export const Word = ({ w }: { w: number | string }) => <span className="mn-skel"
 
 /** A sentence to come, as runs of words: they wrap where the pane is narrow, the way the real
  *  sentence will, so it takes as many lines. */
-export const Words = ({ widths }: { widths: number[] }) =>
+export const Words = ({ widths }: { widths: (number | string)[] }) =>
   widths.map((w, i) => (
     <Fragment key={i}>
       <Word w={w} />{' '}

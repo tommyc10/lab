@@ -287,7 +287,7 @@ export function ClearancePage({ initialId }: { /** Open on this person, or "summ
               animate={via === 'pointer'}
             />
           ) : !ready ? (
-            <PersonSkeleton isMe={selectedId === ME} />
+            <PersonSkeleton isMe={selectedId === ME} linked={selectedId !== null} />
           ) : selected && draft ? (
             <PersonPane
               key={selected.id}

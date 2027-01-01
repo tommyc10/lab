@@ -4,6 +4,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { Labels } from '../../../../components/Labels';
 import { Word } from '../../../../components/Skeleton';
 import './StreamBar.css';
 
@@ -82,7 +83,9 @@ export function StreamBar({
         title={live ? 'Pause  Space' : 'Back to live  Space'}
       >
         {live ? <Pause size={13} /> : <Play size={13} />}
-        <span className="al-long">{live ? 'Pause' : 'Go live'}</span>
+        <span className="al-long">
+          <Labels show={live ? 'pause' : 'live'} labels={{ pause: 'Pause', live: 'Go live' }} />
+        </span>
       </button>
     </div>
   );

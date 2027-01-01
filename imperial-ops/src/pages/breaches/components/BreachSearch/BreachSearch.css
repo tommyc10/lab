@@ -28,7 +28,7 @@
 
 /* What the rows are, in words: the latest few, or how many the search found. */
 .ic-list-says {
-  margin: -2px 2px 0;
+  margin: 0;
   font-size: 12px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -43,6 +43,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: 8px 8px 12px;
   scroll-padding: 8px;
   /* Scroll edge: rows fade under the header rather than hitting a hard line. */

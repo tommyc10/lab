@@ -1,7 +1,7 @@
 /* The list column: find a breach. It starts with the latest few, and the search finds
  * any other by its number, its title, the device it was raised on, the directive it fits or the crew
- * it belongs to. It never holds every breach, so it never counts them: the line under the
- * search says what it found ("132 match, showing 50").
+ * it belongs to. It never holds every breach, so it never counts them: the line beside
+ * the heading says what it found ("132 match, showing 50").
  * Each row's mark is drawn the way the journey draws that ending, so the list and the page
  * beside it read as one thing.
  *
@@ -111,14 +111,15 @@ export function BreachSearch({
       <header className="ic-list-head">
         <div className="ic-list-title">
           <h1>Breaches</h1>
+          {/* Beside the heading, where a search can say what it found without moving the rows. */}
+          <p className={query.trim() ? 'ic-list-says mn-truncate' : 'mn-sr'} aria-live="polite">
+            {says}
+          </p>
         </div>
         <label className="mn-search">
           <Search size={14} />
           <input ref={searchRef} value={query} onChange={(e) => onQuery(e.target.value)} placeholder="Find a breach, device or directive" />
         </label>
-        <p className={query.trim() ? 'ic-list-says mn-truncate' : 'mn-sr'} aria-live="polite">
-          {says}
-        </p>
       </header>
 
       <div className="ic-rows" ref={rowsRef} role="listbox" aria-label="Breaches" aria-busy={Boolean(loading) || searching}>

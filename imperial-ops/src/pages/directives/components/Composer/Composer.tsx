@@ -4,6 +4,8 @@
  * It floats over the page in narrow layouts and sits in the rail (`docked`) in wide ones. */
 
 import { AlertTriangle, Check, Flag, Loader } from 'lucide-react';
+import { Labels } from '../../../../components/Labels';
+import { Word } from '../../../../components/Skeleton';
 import { NOW } from '../../../../lib/clock';
 import { pct } from '../../../../lib/format';
 import { crewById } from '../../data/mockData';
@@ -23,6 +25,13 @@ const PLACEHOLDER: Record<DirectiveAction, string> = {
   deny: 'Why is this pattern not safe to silence?',
   rescind: 'Why should these breaches page the crew again?',
 };
+
+/** What the button says while the fleet computer applies the decision. */
+const doing = (verb: string) => (
+  <>
+    <Loader size={15} className="mn-composer-spin" aria-hidden /> {verb}…
+  </>
+);
 
 export function Composer({
   directive,
@@ -74,20 +83,16 @@ export function Composer({
         </div>
         {on && (
           <div className="mn-backtest" aria-live="polite">
-            {backtest ? (
-              <>
-                <div>
-                  <b>{backtest.silenced}</b>
-                  <span>hidden in 90d</span>
-                </div>
-                <div data-bad={backtest.referred > 0 || undefined}>
-                  <b>{backtest.referred}</b>
-                  <span>referred</span>
-                </div>
-              </>
-            ) : (
-              <span className="mn-backtest-wait">Fleet computer is backtesting 90 days…</span>
-            )}
+            {/* The two counts are on their way: their names are already in place, so nothing moves when they land. */}
+            {!backtest && <span className="mn-sr">Fleet computer is backtesting 90 days…</span>}
+            <div>
+              <b>{backtest ? backtest.silenced : <Word w={24} />}</b>
+              <span>hidden in 90d</span>
+            </div>
+            <div data-bad={(backtest && backtest.referred > 0) || undefined}>
+              <b>{backtest ? backtest.referred : <Word w={12} />}</b>
+              <span>referred</span>
+            </div>
           </div>
         )}
       </div>
@@ -152,15 +157,16 @@ export function Composer({
           data-applying={decision.applying || undefined}
           onClick={(e) => decision.submit(e.detail ? 'pointer' : 'key')}
         >
-          {decision.applying ? (
-            <>
-              <Loader size={15} className="mn-composer-spin" aria-hidden /> {cancelling ? 'Cancelling' : schedules ? 'Scheduling' : ACTION_DOING[action]}…
-            </>
-          ) : (
-            <>
-              {cancelling ? 'Cancel window' : `${label} directive`}
-            </>
-          )}
+          <Labels
+            show={decision.applying ? (schedules ? 'scheduling' : 'doing') : schedules ? 'schedule' : 'do'}
+            labels={{
+              do: cancelling ? 'Cancel window' : `${ACTION_LABEL[action]} directive`,
+              doing: doing(cancelling ? 'Cancelling' : ACTION_DOING[action]),
+              // Only a directive being turned on can wait for a later window.
+              schedule: on && 'Schedule directive',
+              scheduling: on && doing('Scheduling'),
+            }}
+          />
         </button>
       </div>
     </form>

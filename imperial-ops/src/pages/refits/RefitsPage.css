@@ -65,6 +65,7 @@
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: 12px 40px 64px;
   container: refits / inline-size;
 }
@@ -74,6 +75,7 @@
   position: relative;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: 24px 24px 40px;
   border-left: 1px solid var(--line);
   container: refits / inline-size;

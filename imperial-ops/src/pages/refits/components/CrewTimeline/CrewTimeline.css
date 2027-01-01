@@ -13,7 +13,7 @@
 }
 
 .cw-crews-main h2[data-mono] {
-  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-family: 'Geist Mono Variable', 'Geist Mono Fallback', ui-monospace, monospace;
   font-size: 20px;
   line-height: 28px;
   letter-spacing: -0.02em;

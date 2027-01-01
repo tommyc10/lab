@@ -55,6 +55,7 @@ import { startsNarrow } from '../../lib/window';
 import { crewById } from '../directives/data/mockData';
 import { useDirectivesStore } from '../directives/hooks/useDirectivesStore';
 import { BreachSearch } from './components/BreachSearch/BreachSearch';
+import { Word, Words } from '../../components/Skeleton';
 import { Journey, JourneySkeleton } from './components/Journey/Journey';
 import { BreachesPalette } from './components/Palette/BreachesPalette';
 import { Stage, StageSkeleton } from './components/Stages/Stages';
@@ -70,6 +71,9 @@ const SEARCH_WAIT = 220;
 /** How long a search's rows take to arrive. Fake, like the data: it stands in for the request,
  * so the waiting state can be seen. */
 const FOUND_WAIT = 600;
+
+/** A title's words on their way, in the heading's own size so they wrap as it will on a phone. */
+const TITLE = ['3.6em', '5.4em', '2.2em', '4.6em'];
 
 export function BreachesPage({ initialId }: { /** Open on this breach (a link from another page). */ initialId?: string }) {
   const directives = useDirectivesStore((s) => s.directives);
@@ -236,7 +240,7 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
             // A journey that arrives after a pointer pick rises in; from the keyboard it's simply there.
             <article className="ic-page" aria-label={shownId ? `The journey of ${shownId}` : 'The latest breach'} aria-busy={waiting} data-arrive={via === 'pointer' || undefined}>
               <header className="ic-head" data-tour="ic-head">
-                {known ? <h2>{known.breach.title}</h2> : <span className="mn-skel ic-shape-title" aria-hidden />}
+                <h2 aria-hidden={!known || undefined}>{known ? known.breach.title : <Words widths={TITLE} />}</h2>
                 <div className="ic-meta">
                   <Server size={14} />
                   {known ? (
@@ -251,20 +255,27 @@ export function BreachesPage({ initialId }: { /** Open on this breach (a link fr
                       Raised {dayAndTime(new Date(known.breach.openedAt).getTime())}
                     </>
                   ) : (
-                    <span className="mn-skel ic-shape-meta" aria-hidden />
+                    // The device, its crew and when it was raised: three pieces, which wrap as they will.
+                    <>
+                      <Word w={130} />
+                      <Word w={152} />
+                      <span className="ic-sep" aria-hidden />
+                      <Word w={150} />
+                    </>
                   )}
                 </div>
-                {/* The whole journey, as one sentence. Until it arrives, two lines of shape, and
+                {/* The whole journey, as one sentence. Until it arrives, its words as shapes, and
                     the words a screen reader hears. */}
                 {life ? (
                   <p className="ic-verdict" data-tone={tone}>
                     {life.summary}
                   </p>
                 ) : (
-                  <p className="ic-verdict ic-shape-lines" data-waiting role="status">
+                  <p className="ic-verdict" data-waiting role="status">
                     <span className="mn-sr">Fetching {shownId ? `the journey of ${shownId}` : 'the latest breach'}…</span>
-                    <span className="mn-skel" style={{ width: '92%' }} aria-hidden />
-                    <span className="mn-skel ic-shape-more" style={{ width: '56%' }} aria-hidden />
+                    <span aria-hidden>
+                      <Words widths={[76, 104, 88, 96, 72, 78]} />
+                    </span>
                   </p>
                 )}
               </header>

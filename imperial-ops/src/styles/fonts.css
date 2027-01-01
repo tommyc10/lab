@@ -1,0 +1,45 @@
+/* Stand-ins for Geist while its file is on the way: the reader's own Arial and Menlo, stretched
+ * to Geist's widths and line height, so the words are already the right size when Geist takes
+ * over. index.html asks for both files up front, so most people never see these.
+ *
+ * size-adjust is Geist's width over the stand-in's, measured on this app's own words at each
+ * weight; ascent and descent are Geist's own (1.005 and 0.295) over size-adjust. */
+
+@font-face {
+  font-family: 'Geist Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 102.09%;
+  ascent-override: 98.44%;
+  descent-override: 28.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  font-weight: 500;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 104.41%;
+  ascent-override: 96.26%;
+  descent-override: 28.25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 100.14%;
+  ascent-override: 100.36%;
+  descent-override: 29.46%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local('Menlo'), local('Menlo-Regular'), local('DejaVu Sans Mono'), local('Courier New');
+  size-adjust: 99.66%;
+  ascent-override: 100.84%;
+  descent-override: 29.6%;
+  line-gap-override: 0%;
+}

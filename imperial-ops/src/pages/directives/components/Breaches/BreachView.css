@@ -316,7 +316,7 @@
 /* Why the directive matched: the condition, then what this breach had. */
 .mn-inc-match {
   margin: 0;
-  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-family: 'Geist Mono Variable', 'Geist Mono Fallback', ui-monospace, monospace;
   font-size: 12px;
 }
 

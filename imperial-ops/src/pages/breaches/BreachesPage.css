@@ -24,6 +24,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   container: breach / inline-size;
 }
 
@@ -126,39 +127,6 @@
  * Shapes (mn-skel, styles/ui.css) where the words will land, each cut to the size of what
  * replaces it, so nothing jumps when the journey arrives. The journey's and the sections'
  * shapes live beside them (JourneySkeleton in Journey.css, StageSkeleton in Stages.css). */
-
-.ic-shape-title {
-  width: min(520px, 70%);
-  height: 24px;
-  margin: 4px 0 12px; /* the height of a one-line title */
-}
-
-.ic-shape-meta {
-  width: min(320px, 60%);
-  height: 10px;
-}
-
-/* The verdict, at its 24px line height: one line on a wide pane, two on a narrow
- * one, as most verdicts take (measured over every mock breach). */
-.ic-shape-lines {
-  display: flex;
-  flex-direction: column;
-}
-
-.ic-shape-lines .mn-skel {
-  height: 12px;
-  margin: calc((24px - 12px) / 2) 0;
-}
-
-.ic-shape-lines .ic-shape-more {
-  display: none;
-}
-
-@container breach (max-width: 760px) {
-  .ic-shape-lines .ic-shape-more {
-    display: block;
-  }
-}
 
 /* Arriving after a pointer pick: the verdict and the sections rise in as the journey plays.
  * Only what replaces the waiting state animates; the heading was there all along. */

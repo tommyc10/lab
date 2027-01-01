@@ -412,7 +412,7 @@
 .ol-gap code,
 .ol-hypo code {
   flex: none;
-  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-family: 'Geist Mono Variable', 'Geist Mono Fallback', ui-monospace, monospace;
   font-size: 12px;
   font-weight: 400;
   color: var(--muted);

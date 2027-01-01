@@ -47,6 +47,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: 8px 8px 12px;
   scroll-padding: 8px;
   /* Scroll edge: content fades under the header rather than hitting a hard line. */

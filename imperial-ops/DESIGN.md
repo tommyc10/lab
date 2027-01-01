@@ -53,8 +53,8 @@ colors:
 
 typography:
   families:
-    sans: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
-    mono: "'Geist Mono Variable', ui-monospace, monospace"
+    sans: "'Geist Variable', 'Geist Fallback', ui-sans-serif, system-ui, sans-serif"
+    mono: "'Geist Mono Variable', 'Geist Mono Fallback', ui-monospace, monospace"
   weights: [400, 500, 600] # never 700
   scale: # five sizes; nothing between them
     detail: { size: 12px, line-height: 16px, weight: 400, use: "labels, meta, times, IDs, axis text; muted" }
@@ -213,6 +213,8 @@ One family, Geist; Geist Mono for identifiers and code. Five sizes, three weight
 
 - The size between two of these doesn't exist. Change the weight or the tone instead.
 - Home's greeting and the sign-in screens are the only places with a size of their own.
+- `index.html` asks for both font files before the scripts. If they're late, `styles/fonts.css` draws
+  the words in Arial and Menlo at Geist's own widths and line height, so nothing resizes when it lands.
 - **Numbers in a column use `font-variant-numeric: tabular-nums`** and are right-aligned.
 - **Body copy stops at 68ch.** Titles use `text-wrap: balance`, sentences `pretty`.
 - **One line with an ellipsis** needs `min-width: 0` on its flex or grid parent.
@@ -456,6 +458,15 @@ other series is a grey from the tone ramp.
   when the content lands. Keys that need the data do nothing yet, a linked item stays in the
   address, and a tour waits for something to point at. The page a sign-in opens was fetched behind its
   loading screen, so it lands whole.
+- **Nothing moves unless the reader asked it to,** after the page has loaded too:
+  - A sentence on its way is a run of words (`Words`), not a count of lines, so it wraps to as many
+    lines as the real one.
+  - A button that changes what it says holds every label it can show (`Labels`), so it never changes width.
+  - A message that may come has its place from the start: a field's error has its line, and a sign-in
+    that fails takes the line under the heading. What a search found is said beside the list's heading.
+  - A pane or list that can outgrow its height keeps the scroll bar's 8px (`scrollbar-gutter: stable`).
+  - A live list holds still while someone is in it, pointer over it or scrolled down. What arrived
+    waits behind "3 new" beside the heading, and comes in when they leave or press it.
 - **Turning to a page that's fetched** (a directive's breaches; `BreachPage.tsx`, `usePageTurn.ts`) is
   answered by the pager at once. The old rows sit back to 35% for 120ms, so a quick answer never
   flashes shapes; then shapes, as many as will land. The band starts at the table's left edge

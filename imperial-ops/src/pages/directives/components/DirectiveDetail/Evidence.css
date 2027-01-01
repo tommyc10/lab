@@ -29,7 +29,7 @@
 }
 
 .mn-code {
-  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-family: 'Geist Mono Variable', 'Geist Mono Fallback', ui-monospace, monospace;
   font-size: 12px;
   line-height: var(--leading);
   white-space: pre;

@@ -243,8 +243,7 @@ export function RefitsPage({ initialId }: { /** Open on this refit (a link: its 
         <div className="cw-frame" data-rail={selected || awaited ? true : undefined}>
           <div className="cw-frame-main" ref={mainRef}>
             <CrewTimeline
-              // Every refit has a handful of lanes; a linked one's crew has one or two.
-              loading={landed ? null : { lanes: awaited ? 2 : 5 }}
+              loading={landed ? null : awaited ? 'linked' : 'every'}
               crew={crew}
               now={now}
               selectedKey={selected?.key ?? null}

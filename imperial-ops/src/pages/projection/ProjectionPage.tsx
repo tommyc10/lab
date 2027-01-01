@@ -20,7 +20,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Sidebar } from '../../components/Sidebar/Sidebar';
-import { Word } from '../../components/Skeleton';
+import { Words } from '../../components/Skeleton';
 import { useFetched } from '../../hooks/useFetched';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { useSheen } from '../../hooks/useSheen';
@@ -60,17 +60,11 @@ function Lead({ fc }: { fc: Projection }) {
   );
 }
 
-/** How long the sentence is on one line, in px. */
-const LEAD = 900;
-
-/** The sentence on its way: a shape for each line it will wrap to at this width. The last is as long as
- *  what's left over; past that they have no width, and take no line. */
+/** The sentence on its way: as many runs of words as it has, so it wraps to as many lines. */
 function LeadSkeleton() {
   return (
     <p className="ol-lead" data-area="lead" aria-hidden>
-      {[0, 1, 2, 3, 4].map((line) => (
-        <Word key={line} w={`clamp(0px, ${LEAD}px - ${line} * 97.5%, 97.5%)`} />
-      ))}
+      <Words widths={[88, 104, 76, 92, 84, 100, 72, 96, 88, 104, 80, 74]} />
     </p>
   );
 }

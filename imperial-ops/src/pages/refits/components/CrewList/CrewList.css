@@ -20,6 +20,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: 8px 8px 12px;
   scroll-padding: 8px;
   /* Scroll edge: rows fade under the header rather than hitting a hard line. */
@@ -77,7 +78,7 @@
 }
 
 .cw-crew b[data-mono] {
-  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-family: 'Geist Mono Variable', 'Geist Mono Fallback', ui-monospace, monospace;
   font-size: 14px;
 }
 

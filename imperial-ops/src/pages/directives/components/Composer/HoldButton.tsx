@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
+import { Labels } from '../../../../components/Labels';
 import './HoldButton.css';
 
 export function HoldButton({ done, onDone }: { done: boolean; onDone: () => void }) {
@@ -23,7 +24,6 @@ export function HoldButton({ done, onDone }: { done: boolean; onDone: () => void
   };
   useEffect(() => () => clearTimeout(timer.current), []); // no timer left running after unmount
 
-  const label = done ? 'Override confirmed' : 'Hold to override';
   return (
     <button
       type="button"
@@ -43,13 +43,20 @@ export function HoldButton({ done, onDone }: { done: boolean; onDone: () => void
       onKeyUp={(e) => (e.key === ' ' || e.key === 'Enter') && stop()}
       aria-label={done ? 'Override confirmed' : 'Hold for two seconds to confirm the override'}
     >
-      <span className="mn-hold-label">
-        {done && <Check size={13} strokeWidth={2.5} />}
-        {label}
-      </span>
+      <Labels
+        show={done ? 'done' : 'hold'}
+        labels={{
+          hold: 'Hold to override',
+          done: (
+            <>
+              <Check size={13} strokeWidth={2.5} /> Override confirmed
+            </>
+          ),
+        }}
+      />
       {/* A solid copy of the button on top, revealed left to right while you hold. */}
       <span className="mn-hold-fill" aria-hidden>
-        <span className="mn-hold-label">{label}</span>
+        Hold to override
       </span>
     </button>
   );

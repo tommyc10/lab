@@ -217,7 +217,7 @@ export function Waterline({
       ctx.clearRect(0, 0, width, height);
 
       // The time axis: a faint directive and a label every ten minutes.
-      ctx.font = "11px 'Geist Variable', system-ui, sans-serif";
+      ctx.font = "11px 'Geist Variable', 'Geist Fallback', system-ui, sans-serif";
       ctx.textBaseline = 'alphabetic';
       for (let m = Math.ceil(start / (10 * MINUTE)) * 10 * MINUTE; m < now - 4 * MINUTE; m += 10 * MINUTE) {
         const x = Math.round(xOf(m)) + 0.5;

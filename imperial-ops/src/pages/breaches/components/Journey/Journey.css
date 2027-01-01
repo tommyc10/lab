@@ -73,7 +73,7 @@
   bottom: 9px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-family: 'Geist Mono Variable', 'Geist Mono Fallback', ui-monospace, monospace;
   font-size: 12px;
   white-space: nowrap;
   color: var(--muted);
@@ -133,10 +133,18 @@
 .ic-station-verdict {
   max-width: 22ch;
   margin-top: 2px;
+  /* Two lines, whether it needs them or not: the times under the stations stay level, and what's
+   * below the journey stays put from one breach to the next. */
+  min-height: calc(2 * 1em * var(--leading));
   font-size: 12px;
   line-height: var(--leading);
   text-wrap: balance;
   color: var(--muted);
+}
+
+/* A number in the code face sits in the line without making it taller. */
+.ic-station-verdict .mn-mono {
+  line-height: 1;
 }
 
 .ic-station time {
@@ -615,28 +623,12 @@
   transform: translateX(-50%);
 }
 
-/* A verdict's two lines, at its 12.5px type's line height. */
-.ic-skel-lines {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.ic-skel-lines .mn-skel {
-  height: 9px;
-  margin: 4px 0;
-}
-
 @container breach (max-width: 760px) {
   .ic-journey-wrap[data-skeleton] .ic-skel-took {
     display: none;
   }
-  .ic-skel-lines {
-    align-items: flex-start;
-  }
-  /* On its side a verdict has the width for one line. */
-  .ic-skel-lines .mn-skel + .mn-skel {
-    display: none;
+  .ic-station-verdict {
+    min-height: 0;
   }
   .ic-journey {
     grid-template-columns: minmax(0, 1fr);

@@ -10,6 +10,7 @@
 .mn-detail-scroll {
   flex: 1;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: 24px 40px 40px;
 }
 
@@ -193,6 +194,7 @@
   align-self: start;
   max-height: calc(100vh - 56px);
   overflow-y: auto;
+  scrollbar-gutter: stable;
   padding-bottom: 96px;
   scrollbar-width: none;
 }

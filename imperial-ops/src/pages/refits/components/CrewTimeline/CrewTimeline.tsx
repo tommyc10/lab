@@ -87,6 +87,14 @@ const KEY = (
 );
 
 /** The detail pane: the picked category's refits on a timeline. */
+/** What's drawn while the refits are on their way. Every refit has a handful of lanes, the strip over
+ *  them, all five tabs and a few sentences; a linked one's crew nearly always has one of its own, no
+ *  strip, one sentence, and tabs that depend on it. */
+const SHAPE = {
+  every: { lanes: 5, strip: true, says: [72, 88, 60, 84, 64, 76, 92, 58], tabs: ['open', 'late', 'upcoming', 'ended', 'all'] },
+  linked: { lanes: 1, strip: false, says: [72, 88, 60, 66], tabs: ['open'] },
+} satisfies Record<string, { lanes: number; strip: boolean; says: number[]; tabs: Tab[] }>;
+
 export function CrewTimeline({
   loading,
   crew,
@@ -96,8 +104,8 @@ export function CrewTimeline({
   onOrder,
   plans,
 }: {
-  /** The refits haven't landed yet: draw this many lanes to come. */
-  loading: { lanes: number } | null;
+  /** The refits haven't landed yet: every refit is on its way, or the one a link opened. */
+  loading: keyof typeof SHAPE | null;
   crew?: Crew;
   now: number;
   /** Each window's refit plan, by its key: a chip by its name and a line under its bar. */
@@ -151,7 +159,7 @@ export function CrewTimeline({
     <div className="cw-crews-tools" data-tour="cw-tools">
       <div className="mn-tabs" role="tablist" aria-label="Which refits">
         {/* A tab with nothing under it isn't offered, unless it's the one showing. */}
-        {TABS.filter((t) => loading || counts[t.key] || t.key === tab || t.key === 'open').map((t) => (
+        {TABS.filter((t) => (loading && (SHAPE[loading].tabs as Tab[]).includes(t.key)) || counts[t.key] || t.key === tab || t.key === 'open').map((t) => (
           <button
             key={t.key}
             role="tab"
@@ -164,6 +172,12 @@ export function CrewTimeline({
             {t.label} <span>{loading ? <Word w={7.2} /> : counts[t.key]}</span>
           </button>
         ))}
+        {/* Which others a linked refit's crew has isn't known, so they aren't there to press yet. */}
+        {loading === 'linked' && (
+          <span className="mn-tab" aria-hidden>
+            <Word w={92} />
+          </span>
+        )}
       </div>
       <div className="cw-range" role="radiogroup" aria-label="How much time the timeline shows">
         <div className="mn-tabs">
@@ -188,9 +202,9 @@ export function CrewTimeline({
   if (loading) {
     return (
       <section className="cw-crews-main" aria-busy>
-        <HeadingSkeleton />
+        <HeadingSkeleton says={SHAPE[loading].says} />
         {tools}
-        <PlotSkeleton lanes={loading.lanes} />
+        <PlotSkeleton lanes={SHAPE[loading].lanes} strip={SHAPE[loading].strip} />
       </section>
     );
   }
@@ -354,14 +368,14 @@ export function CrewTimeline({
 }
 
 /** The category's name and its sentence, on their way. */
-const HeadingSkeleton = () => (
+const HeadingSkeleton = ({ says }: { says: number[] }) => (
   <header aria-hidden>
     <div>
       <h2>
         <Word w={130} />
       </h2>
       <p>
-        <Words widths={[270, 90]} />
+        <Words widths={says} />
       </p>
     </div>
   </header>
@@ -370,7 +384,7 @@ const HeadingSkeleton = () => (
 /** The timeline on its way, in its own grid. How much time it covers and where the bars start and
  *  stop are the refits' to say, so the axis has a few labels' shapes, and each lane one plain bar
  *  most of the way across. The rules and "Now" wait for the time they mark. */
-const PlotSkeleton = ({ lanes }: { lanes: number }) => (
+const PlotSkeleton = ({ lanes, strip }: { lanes: number; strip: boolean }) => (
   <div className="cw-gl-plot" aria-hidden>
     <div className="cw-gl cw-gl-head">
       <span />
@@ -381,6 +395,15 @@ const PlotSkeleton = ({ lanes }: { lanes: number }) => (
       </span>
       <span />
     </div>
+    {strip && (
+      <div className="cw-gl cw-gl-strip">
+        <span>
+          <Words widths={[92, 74]} />
+        </span>
+        <span />
+        <span />
+      </div>
+    )}
     <div className="cw-gl-lanes">
       {Array.from({ length: lanes }, (_, i) => (
         <div key={i} className="cw-gl">

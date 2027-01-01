@@ -64,7 +64,7 @@
 .ic-match {
   max-width: 620px;
   margin: 16px 0 0;
-  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-family: 'Geist Mono Variable', 'Geist Mono Fallback', ui-monospace, monospace;
   font-size: 12px;
   line-height: var(--leading);
 }

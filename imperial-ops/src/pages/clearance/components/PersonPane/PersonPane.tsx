@@ -115,7 +115,15 @@ export function PersonPane({
 const OwnNote = () => <p className="ac-note">This is you. Another commander can change your clearance, so nobody can lock themselves out.</p>;
 
 /** A person on their way: the same header and sections, with shapes for what only they decide. */
-export function PersonSkeleton({ isMe }: { /** Known before they land: whoever is signed in. */ isMe: boolean }) {
+export function PersonSkeleton({
+  isMe,
+  linked,
+}: {
+  /** Known before they land: whoever is signed in. */
+  isMe: boolean;
+  /** A link opened them. The first in the list, who opens otherwise, starts with every stream closed. */
+  linked: boolean;
+}) {
   return (
     <div className="ac-doc">
       <header className="ac-head" aria-hidden>
@@ -152,7 +160,7 @@ export function PersonSkeleton({ isMe }: { /** Known before they land: whoever i
 
       <section className="ac-sec">
         <h3>What they can see</h3>
-        <ScopePickerSkeleton open={!isMe} />
+        <ScopePickerSkeleton open={linked && !isMe} />
       </section>
 
       <section className="ac-sec">

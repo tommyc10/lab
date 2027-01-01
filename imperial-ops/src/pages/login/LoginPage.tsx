@@ -102,18 +102,21 @@ export function LoginPage({ onSignedIn }: { onSignedIn: (button: HTMLElement) =>
           Imperial Ops
         </div>
         <h1 className="lg-title">Sign in</h1>
-        <p className="lg-lead">Use your Imperial ident to see what needs an officer.</p>
-
-        <form className="lg-form" onSubmit={submit} noValidate>
-          {note && (
+        {/* What went wrong takes the line under the heading, which is already as tall, so the fields stay put. */}
+        <div className="lg-says">
+          {note ? (
             <div className="lg-note" data-status={note.status} role="alert">
               <TriangleAlert size={15} aria-hidden />
               <p>
                 <strong>{note.title}</strong> {note.body}
               </p>
             </div>
+          ) : (
+            <p className="lg-lead">Use your Imperial ident to see what needs an officer.</p>
           )}
+        </div>
 
+        <form className="lg-form" onSubmit={submit} noValidate>
           <div className="lg-field">
             <label htmlFor="lg-email">Comm address</label>
             <input
@@ -135,11 +138,9 @@ export function LoginPage({ onSignedIn }: { onSignedIn: (button: HTMLElement) =>
                 setErrors((s) => ({ ...s, email: undefined }));
               }}
             />
-            {errors.email && (
-              <p className="lg-err" id="lg-email-err">
-                {errors.email}
-              </p>
-            )}
+            <p className="lg-err" id="lg-email-err">
+              {errors.email}
+            </p>
           </div>
 
           <div className="lg-field">
@@ -172,11 +173,9 @@ export function LoginPage({ onSignedIn }: { onSignedIn: (button: HTMLElement) =>
                 {reveal ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
             </div>
-            {errors.password && (
-              <p className="lg-err" id="lg-password-err">
-                {errors.password}
-              </p>
-            )}
+            <p className="lg-err" id="lg-password-err">
+              {errors.password}
+            </p>
           </div>
 
           <button ref={submitRef} className="mn-btn lg-submit" data-variant="primary" type="submit" disabled={locked} data-status={status}>
